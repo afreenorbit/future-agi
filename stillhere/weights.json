@@ -1,0 +1,43 @@
+{
+ "points": {
+  "name": {
+   "exact": 7,
+   "close": 4.88,
+   "alike": -1.8,
+   "weak": -3.52,
+   "no": -3.52,
+   "missing": 0.0
+  },
+  "relation_name": {
+   "exact": 6.92,
+   "close": 4.91,
+   "alike": 1.7,
+   "weak": -2.03,
+   "no": -5.33,
+   "missing": 0.0
+  },
+  "birth_year": {
+   "exact": 6.81,
+   "near": 3.72,
+   "5": 2.55,
+   "10": 0.02,
+   "far": -7,
+   "missing": 0.0
+  },
+  "place": {
+   "exact": 0.12,
+   "close": 0.12,
+   "alike": 0.12,
+   "weak": 0.12,
+   "no": 0.12,
+   "missing": 0.0
+  },
+  "sex": {
+   "exact": 0.61,
+   "no": -7,
+   "missing": 0.0
+  }
+ },
+ "same_at": 7.68,
+ "different_at": -0.41
+}
