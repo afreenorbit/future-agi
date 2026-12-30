@@ -1,0 +1,95 @@
+{
+ "people": 14852,
+ "test_people": 7507,
+ "names_shared_by_several_people": 154,
+ "ours": {
+  "same_person": {
+   "pairs": 3082,
+   "unsure": 792,
+   "same": 2258,
+   "different": 32
+  },
+  "other_person": {
+   "pairs": 12950,
+   "different": 12417,
+   "unsure": 509,
+   "same": 24
+  }
+ },
+ "ours_when_father_or_spouse_is_known": {
+  "same_person": {
+   "pairs": 427,
+   "unsure": 89,
+   "same": 334,
+   "different": 4
+  },
+  "other_person": {
+   "pairs": 370,
+   "different": 369,
+   "unsure": 1
+  }
+ },
+ "brothers_and_sisters": {
+  "pairs": 158,
+  "ours": {
+   "unsure": 74,
+   "different": 82,
+   "same": 2
+  },
+  "before_the_name_rule": {
+   "unsure": 61,
+   "different": 82,
+   "same": 15
+  }
+ },
+ "before_the_name_rule": {
+  "same_person": {
+   "pairs": 3082,
+   "unsure": 604,
+   "same": 2446,
+   "different": 32
+  },
+  "other_person": {
+   "pairs": 12950,
+   "different": 12417,
+   "unsure": 503,
+   "same": 30
+  }
+ },
+ "same_name_only": {
+  "same_person": {
+   "pairs": 3082,
+   "different": 2067,
+   "same": 1015
+  },
+  "other_person": {
+   "pairs": 12950,
+   "different": 12920,
+   "same": 30
+  }
+ },
+ "similar_name_only": {
+  "same_person": {
+   "pairs": 3082,
+   "different": 354,
+   "same": 2728
+  },
+  "other_person": {
+   "pairs": 12950,
+   "same": 1559,
+   "different": 11391
+  }
+ },
+ "similar_name_and_age_within_5": {
+  "same_person": {
+   "pairs": 3082,
+   "different": 506,
+   "same": 2576
+  },
+  "other_person": {
+   "pairs": 12950,
+   "different": 12847,
+   "same": 103
+  }
+ }
+}
