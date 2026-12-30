@@ -1,0 +1,498 @@
+{
+ "note": "Made-up people. No real pensioner, number or village.",
+ "cases": [
+  {
+   "id": "101",
+   "name": "Kamla Devi",
+   "name_hi": "कमला देवी",
+   "sex": "F",
+   "relation": "husband",
+   "relation_name": "Ram Prasad",
+   "relation_name_hi": "राम प्रसाद",
+   "birth_year": 1946,
+   "village": "Rampur Kalan",
+   "months_unpaid": 0,
+   "flag": {
+    "kind": "field_report",
+    "by": "Worker 7",
+    "date": "2026-12-10",
+    "claimed_date": "2026-11-20",
+    "note": "Not found at home. Neighbour said she is no more.",
+    "list_published": "2026-12-14"
+   },
+   "death_record": null,
+   "household": [],
+   "activity": [],
+   "contacts": [
+    {
+     "id": "1011",
+     "who": "daughter-in-law",
+     "name": "Sunita",
+     "name_hi": "सुनीता",
+     "number": "0000001011",
+     "lang": "hi",
+     "persona": "alive"
+    },
+    {
+     "id": "1012",
+     "who": "neighbour",
+     "name": "Mahesh",
+     "name_hi": "महेश",
+     "number": "0000001012",
+     "lang": "hi",
+     "persona": "dead",
+     "reported_death": true
+    }
+   ],
+   "truth": {
+    "living": true,
+    "died": "2026-11-20",
+    "mixup": false
+   },
+   "amount": 1000,
+   "village_hi": "रामपुर कलाँ"
+  },
+  {
+   "id": "102",
+   "name": "Parvati Bai",
+   "name_hi": "पार्वती बाई",
+   "sex": "F",
+   "relation": "husband",
+   "relation_name": "Nathu Lal",
+   "relation_name_hi": "नाथू लाल",
+   "birth_year": 1958,
+   "village": "Bhojpura",
+   "months_unpaid": 2,
+   "flag": {
+    "kind": "certificate",
+    "by": "Block office",
+    "date": "2026-10-28",
+    "claimed_date": "2026-10-02"
+   },
+   "death_record": {
+    "reg_no": "D-4471",
+    "name": "Parvati Bai",
+    "relation_name": "Kishan Das",
+    "birth_year": 1935,
+    "village": "Bhojpura",
+    "sex": "F",
+    "date": "2026-10-02"
+   },
+   "household": [
+    {
+     "name": "Gulab Bai",
+     "name_hi": "गुलाब बाई",
+     "relation": "mother",
+     "birth_year": 1935,
+     "sex": "F",
+     "relation_name": "Kishan Das"
+    }
+   ],
+   "activity": [],
+   "contacts": [
+    {
+     "id": "1021",
+     "who": "self",
+     "name": "Parvati Bai",
+     "name_hi": "पार्वती बाई",
+     "number": "0000001021",
+     "lang": "hi",
+     "persona": "alive"
+    },
+    {
+     "id": "1022",
+     "who": "son",
+     "name": "Dinesh",
+     "name_hi": "दिनेश",
+     "number": "0000001022",
+     "lang": "hi",
+     "persona": "alive"
+    }
+   ],
+   "truth": {
+    "living": true,
+    "died": "2026-10-02",
+    "mixup": true,
+    "who_died": "Gulab Bai"
+   },
+   "amount": 1000,
+   "village_hi": "भोजपुरा"
+  },
+  {
+   "id": "103",
+   "name": "Ramesh Singh",
+   "name_hi": "रमेश सिंह",
+   "sex": "M",
+   "relation": "father",
+   "relation_name": "Bhagwan Singh",
+   "relation_name_hi": "भगवान सिंह",
+   "birth_year": 1951,
+   "village": "Naya Gaon",
+   "months_unpaid": 1,
+   "flag": {
+    "kind": "data_match",
+    "by": "Database link",
+    "date": "2026-11-15",
+    "claimed_date": "2026-09-03"
+   },
+   "death_record": {
+    "reg_no": "D-3902",
+    "name": "Rameshwar Singh",
+    "relation_name": "Lakhan Singh",
+    "birth_year": 1938,
+    "village": "Naya Gaon",
+    "sex": "M",
+    "date": "2026-09-03"
+   },
+   "household": [],
+   "activity": [
+    {
+     "date": "2026-11-06",
+     "what": "Collected ration with a fingerprint",
+     "in_person": true
+    }
+   ],
+   "contacts": [
+    {
+     "id": "1031",
+     "who": "self",
+     "name": "Ramesh Singh",
+     "name_hi": "रमेश सिंह",
+     "number": "0000001031",
+     "lang": "hi",
+     "persona": "alive"
+    }
+   ],
+   "truth": {
+    "living": true,
+    "died": "2026-09-03",
+    "mixup": true
+   },
+   "amount": 1000,
+   "village_hi": "नया गाँव"
+  },
+  {
+   "id": "104",
+   "name": "Hariram Das",
+   "name_hi": "हरिराम दास",
+   "sex": "M",
+   "relation": "father",
+   "relation_name": "Mohan Das",
+   "relation_name_hi": "मोहन दास",
+   "birth_year": 1940,
+   "village": "Sundarpur",
+   "months_unpaid": 0,
+   "flag": {
+    "kind": "certificate",
+    "by": "Block office",
+    "date": "2026-12-05",
+    "claimed_date": "2026-11-11",
+    "list_published": "2026-12-10"
+   },
+   "death_record": {
+    "reg_no": "D-5120",
+    "name": "Hari Ram Das",
+    "relation_name": "Mohan Das",
+    "birth_year": 1941,
+    "village": "Sundarpur",
+    "sex": "M",
+    "date": "2026-11-11"
+   },
+   "household": [],
+   "activity": [],
+   "contacts": [
+    {
+     "id": "1041",
+     "who": "son",
+     "name": "Prakash",
+     "name_hi": "प्रकाश",
+     "number": "0000001041",
+     "lang": "hi",
+     "persona": "dead"
+    },
+    {
+     "id": "1042",
+     "who": "daughter",
+     "name": "Usha",
+     "name_hi": "उषा",
+     "number": "0000001042",
+     "lang": "hi",
+     "persona": "dead"
+    }
+   ],
+   "truth": {
+    "living": false,
+    "died": "2026-11-11",
+    "mixup": false
+   },
+   "amount": 1000,
+   "village_hi": "सुंदरपुर"
+  },
+  {
+   "id": "105",
+   "name": "Babulal Prasad",
+   "name_hi": "बाबूलाल प्रसाद",
+   "sex": "M",
+   "relation": "father",
+   "relation_name": "Girdhari Prasad",
+   "relation_name_hi": "गिरधारी प्रसाद",
+   "birth_year": 1945,
+   "village": "Rampur Kalan",
+   "months_unpaid": 5,
+   "flag": {
+    "kind": "field_report",
+    "by": "Worker 7",
+    "date": "2026-07-18",
+    "claimed_date": "2026-06-30"
+   },
+   "death_record": null,
+   "household": [],
+   "activity": [
+    {
+     "date": "2026-08-14",
+     "what": "Withdrew money at the bank with a fingerprint",
+     "in_person": true
+    }
+   ],
+   "contacts": [
+    {
+     "id": "1051",
+     "who": "daughter",
+     "name": "Rekha",
+     "name_hi": "रेखा",
+     "number": "0000001051",
+     "lang": "hi",
+     "persona": "alive"
+    }
+   ],
+   "truth": {
+    "living": true,
+    "died": "2026-06-30",
+    "mixup": false
+   },
+   "amount": 1000,
+   "village_hi": "रामपुर कलाँ"
+  },
+  {
+   "id": "106",
+   "name": "Savitri Devi",
+   "name_hi": "सावित्री देवी",
+   "sex": "F",
+   "relation": "husband",
+   "relation_name": "Dayaram Lal",
+   "relation_name_hi": "दयाराम लाल",
+   "birth_year": 1943,
+   "village": "Khedi",
+   "months_unpaid": 0,
+   "flag": {
+    "kind": "missed_check",
+    "by": "Yearly check",
+    "date": "2026-12-01",
+    "claimed_date": null,
+    "list_published": "2026-12-14"
+   },
+   "death_record": null,
+   "household": [],
+   "activity": [],
+   "contacts": [
+    {
+     "id": "1061",
+     "who": "self",
+     "name": "Savitri Devi",
+     "name_hi": "सावित्री देवी",
+     "number": "0000001061",
+     "lang": "hi",
+     "persona": "wrong"
+    },
+    {
+     "id": "1062",
+     "who": "son",
+     "name": "Mukesh",
+     "name_hi": "मुकेश",
+     "number": "0000001062",
+     "lang": "hi",
+     "persona": "silent"
+    }
+   ],
+   "truth": {
+    "living": true,
+    "died": "2026-11-01",
+    "mixup": false
+   },
+   "amount": 1000,
+   "village_hi": "खेड़ी"
+  },
+  {
+   "id": "107",
+   "name": "Phoolmati Devi",
+   "name_hi": "फूलमती देवी",
+   "sex": "F",
+   "relation": "husband",
+   "relation_name": "Sohan Ram",
+   "relation_name_hi": "सोहन राम",
+   "birth_year": 1938,
+   "village": "Piprauli",
+   "months_unpaid": 0,
+   "flag": {
+    "kind": "field_report",
+    "by": "Worker 3",
+    "date": "2026-12-08",
+    "claimed_date": "2026-10-15",
+    "list_published": "2026-12-14"
+   },
+   "death_record": null,
+   "household": [],
+   "activity": [],
+   "contacts": [
+    {
+     "id": "1071",
+     "who": "daughter",
+     "name": "Meena",
+     "name_hi": "मीना",
+     "number": "0000001071",
+     "lang": "hi",
+     "persona": "dead"
+    },
+    {
+     "id": "1072",
+     "who": "brother",
+     "name": "Ganesh",
+     "name_hi": "गणेश",
+     "number": "0000001072",
+     "lang": "hi",
+     "persona": "dead"
+    }
+   ],
+   "truth": {
+    "living": false,
+    "died": "2026-10-15",
+    "mixup": false
+   },
+   "amount": 1000,
+   "village_hi": "पिपरौली"
+  },
+  {
+   "id": "108",
+   "name": "Shivcharan Lal",
+   "name_hi": "शिवचरण लाल",
+   "sex": "M",
+   "relation": "father",
+   "relation_name": "Jagdish Lal",
+   "relation_name_hi": "जगदीश लाल",
+   "birth_year": 1949,
+   "village": "Mahua Tola",
+   "months_unpaid": 3,
+   "flag": {
+    "kind": "missed_check",
+    "by": "Yearly check",
+    "date": "2026-09-30",
+    "claimed_date": null
+   },
+   "death_record": null,
+   "household": [],
+   "activity": [],
+   "contacts": [
+    {
+     "id": "1081",
+     "who": "son",
+     "name": "Vijay",
+     "name_hi": "विजय",
+     "number": "0000001081",
+     "lang": "hi",
+     "persona": "later"
+    }
+   ],
+   "truth": {
+    "living": true,
+    "died": "2026-09-01",
+    "mixup": false
+   },
+   "amount": 1000,
+   "village_hi": "महुआ टोला"
+  },
+  {
+   "id": "109",
+   "name": "Nathu Ram",
+   "name_hi": "नाथू राम",
+   "sex": "M",
+   "relation": "father",
+   "relation_name": "Bhola Ram",
+   "relation_name_hi": "भोला राम",
+   "birth_year": 1944,
+   "village": "Dhanwar",
+   "amount": 1000,
+   "months_unpaid": 4,
+   "flag": {
+    "kind": "certificate",
+    "by": "Block office",
+    "date": "2026-08-20",
+    "claimed_date": "2026-07-28"
+   },
+   "death_record": {
+    "reg_no": "D-4016",
+    "name": "Nathu Ram",
+    "relation_name": "Bhola Ram",
+    "birth_year": 1944,
+    "village": "Dhanwar",
+    "sex": "M",
+    "date": "2026-07-28"
+   },
+   "household": [],
+   "activity": [],
+   "contacts": [
+    {
+     "id": "1091",
+     "who": "daughter-in-law",
+     "name": "Kiran",
+     "number": "0000001091",
+     "lang": "hi",
+     "persona": "alive",
+     "knows": {
+      "who": "neighbour",
+      "name": "Harish",
+      "number": "0000012109",
+      "persona": "alive"
+     }
+    }
+   ],
+   "truth": {
+    "living": true,
+    "died": "2026-07-28",
+    "mixup": false
+   },
+   "village_hi": "धनवार"
+  }
+ ],
+ "history": [
+  [
+   "Worker 7",
+   "91",
+   "living"
+  ],
+  [
+   "Worker 7",
+   "92",
+   "living"
+  ],
+  [
+   "Worker 7",
+   "93",
+   "dead"
+  ],
+  [
+   "Worker 7",
+   "94",
+   "living"
+  ],
+  [
+   "Worker 3",
+   "95",
+   "dead"
+  ],
+  [
+   "Worker 3",
+   "96",
+   "dead"
+  ]
+ ]
+}
