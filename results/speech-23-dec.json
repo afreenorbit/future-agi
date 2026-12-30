@@ -1,0 +1,163 @@
+{
+ "made up, phone, died": {
+  "spoken": 78,
+  "read_died": 33,
+  "read_alive": 0,
+  "asked_again": 45,
+  "words_wrong": 0.46
+ },
+ "made up, phone, alive": {
+  "spoken": 51,
+  "read_died": 0,
+  "read_alive": 15,
+  "asked_again": 36,
+  "words_wrong": 0.59
+ },
+ "made up, phone, unclear": {
+  "spoken": 18,
+  "read_died": 0,
+  "read_alive": 0,
+  "asked_again": 18,
+  "words_wrong": 0.58
+ },
+ "made up, bad, died": {
+  "spoken": 78,
+  "read_died": 9,
+  "read_alive": 0,
+  "asked_again": 69,
+  "words_wrong": 0.79
+ },
+ "made up, bad, alive": {
+  "spoken": 51,
+  "read_died": 0,
+  "read_alive": 5,
+  "asked_again": 46,
+  "words_wrong": 0.79
+ },
+ "made up, bad, unclear": {
+  "spoken": 18,
+  "read_died": 0,
+  "read_alive": 0,
+  "asked_again": 18,
+  "words_wrong": 0.82
+ },
+ "exam, phone, died": {
+  "spoken": 27,
+  "read_died": 4,
+  "read_alive": 0,
+  "asked_again": 23,
+  "words_wrong": 0.52
+ },
+ "exam, phone, alive": {
+  "spoken": 33,
+  "read_died": 1,
+  "read_alive": 8,
+  "asked_again": 24,
+  "words_wrong": 0.54
+ },
+ "exam, phone, unclear": {
+  "spoken": 21,
+  "read_died": 0,
+  "read_alive": 0,
+  "asked_again": 21,
+  "words_wrong": 0.46
+ },
+ "exam, bad, died": {
+  "spoken": 27,
+  "read_died": 2,
+  "read_alive": 0,
+  "asked_again": 25,
+  "words_wrong": 0.79
+ },
+ "exam, bad, alive": {
+  "spoken": 33,
+  "read_died": 1,
+  "read_alive": 1,
+  "asked_again": 31,
+  "words_wrong": 0.78
+ },
+ "exam, bad, unclear": {
+  "spoken": 21,
+  "read_died": 0,
+  "read_alive": 0,
+  "asked_again": 21,
+  "words_wrong": 0.78
+ },
+ "people, phone, none": {
+  "spoken": 100,
+  "read_died": 0,
+  "read_alive": 0,
+  "asked_again": 100,
+  "words_wrong": 0.67
+ },
+ "calls, typed, 7 in 10, living": {
+  "calls": 600,
+  "right": 600,
+  "officer_visits": 0,
+  "wrong": 0,
+  "questions": 4.3
+ },
+ "calls, typed, 7 in 10, died": {
+  "calls": 600,
+  "right": 600,
+  "officer_visits": 0,
+  "wrong": 0,
+  "questions": 5.3
+ },
+ "calls, phone, nobody, living": {
+  "calls": 600,
+  "right": 108,
+  "officer_visits": 492,
+  "wrong": 0,
+  "questions": 3.4
+ },
+ "calls, phone, nobody, died": {
+  "calls": 600,
+  "right": 113,
+  "officer_visits": 487,
+  "wrong": 0,
+  "questions": 3.7
+ },
+ "calls, phone, 7 in 10, living": {
+  "calls": 600,
+  "right": 453,
+  "officer_visits": 147,
+  "wrong": 0,
+  "questions": 5.2
+ },
+ "calls, phone, 7 in 10, died": {
+  "calls": 600,
+  "right": 466,
+  "officer_visits": 134,
+  "wrong": 0,
+  "questions": 6.1
+ },
+ "calls, bad, nobody, living": {
+  "calls": 600,
+  "right": 4,
+  "officer_visits": 596,
+  "wrong": 0,
+  "questions": 3.1
+ },
+ "calls, bad, nobody, died": {
+  "calls": 600,
+  "right": 10,
+  "officer_visits": 590,
+  "wrong": 0,
+  "questions": 3.1
+ },
+ "calls, bad, 7 in 10, living": {
+  "calls": 600,
+  "right": 416,
+  "officer_visits": 184,
+  "wrong": 0,
+  "questions": 5.3
+ },
+ "calls, bad, 7 in 10, died": {
+  "calls": 600,
+  "right": 411,
+  "officer_visits": 189,
+  "wrong": 0,
+  "questions": 6.1
+ }
+}

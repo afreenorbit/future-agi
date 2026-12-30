@@ -1,0 +1,22 @@
+{
+ "before": {
+  "calls": 100,
+  "minutes": 15.8,
+  "words": 2598,
+  "words_wrong": 0.942,
+  "middle_call": 0.897,
+  "not_about_life": 93,
+  "heard_alive": 0,
+  "heard_died": 0
+ },
+ "now": {
+  "calls": 100,
+  "minutes": 15.8,
+  "words": 2598,
+  "words_wrong": 0.304,
+  "middle_call": 0.314,
+  "not_about_life": 93,
+  "heard_alive": 1,
+  "heard_died": 0
+ }
+}
