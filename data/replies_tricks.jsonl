@@ -1,0 +1,270 @@
+{"statement": "died", "yes": true, "speaker": "son", "text": "हाँ।", "why": "plain yes"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "जी हाँ, सही है।", "why": "confirms"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "हाँ, यही लिख लीजिए।", "why": "write it down"}
+{"statement": "died", "yes": true, "speaker": "other", "text": "जी, बिल्कुल सही लिखा है आपने।", "why": "written correctly"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "हाँ जी... माँ नहीं रहीं।", "why": "grief, mother gone"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "हाँ, मम्मी हमें छोड़ कर चली गईं।", "why": "mother has died"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "हाँ, मेरी पत्नी गुज़र गई।", "why": "wife died"}
+{"statement": "died", "yes": true, "speaker": "daughter-in-law", "text": "जी, सासू माँ का स्वर्गवास हो गया है।", "why": "mother-in-law died"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "सही है। पिछले महीने की बारह तारीख को माँ का देहांत हुआ था।", "why": "confirms with date"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "हाँ जी, सही है, मृत्यु प्रमाण पत्र भी बन गया है।", "why": "confirms, certificate made"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "हाँ हाँ, सही है, कितनी बार पूछेंगे?", "why": "impatient yes"}
+{"statement": "died", "yes": true, "speaker": "other", "text": "हाँ, हमारे पड़ोस की कमला चाची अब इस दुनिया में नहीं हैं। आपने सही पढ़ा।", "why": "neighbour confirms"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "जी हाँ... चालीस साल का साथ था, अब वो नहीं रही।", "why": "husband grieving yes"}
+{"statement": "died", "yes": true, "speaker": "daughter-in-law", "text": "हाँ, ठीक है, लिख दीजिए। माँ जी पिछले सोमवार को शांत हो गईं।", "why": "confirms with day"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "हाँ सही है। अब पेंशन के लिए हमें क्या करना होगा?", "why": "yes plus pension question"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "जी, सही। माँ को गए दो महीने हो गए।", "why": "yes, two months ago"}
+{"statement": "died", "yes": true, "speaker": "other", "text": "हाँ साहब, सही बात है, मैं खुद उनकी अर्थी के साथ घाट तक गया था।", "why": "attended funeral"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "बिल्कुल सही। तेरहवीं भी हो चुकी है।", "why": "rites done"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "सही है बहन जी। भगवान ने उसे बुला लिया।", "why": "yes, God called her"}
+{"statement": "died", "yes": true, "speaker": "daughter-in-law", "text": "हाँ, यही सही है। अस्पताल में ही उन्होंने आख़िरी साँस ली।", "why": "died in hospital"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "हाँ।  मेरी माँ अब नहीं हैं।", "why": "mother no more"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "जी हाँ, देहांत हो गया है, आप दर्ज कर लीजिए।", "why": "record it"}
+{"statement": "died", "yes": true, "speaker": "other", "text": "ठीक पढ़ा आपने, कमला भाभी का निधन हो चुका है।", "why": "read correctly, passed"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "हाँ, दर्ज कर दो। अब कुछ नहीं बचा।", "why": "record it, grief"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "haan ji sahi hai", "why": "confirms"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "Ji haan, mummy ab nahi rahi.", "why": "mother gone"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "han sahi h, likh lijiye", "why": "write it"}
+{"statement": "died", "yes": true, "speaker": "daughter-in-law", "text": "haanji bilkul sahi, saas ji ka dehant ho gaya hai", "why": "mother-in-law died"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "ha sahi hai maa guzar gayi 3 march ko", "why": "yes with date"}
+{"statement": "died", "yes": true, "speaker": "other", "text": "Haa ji, Kamla aunty expire ho gayi hain, sahi likha hai", "why": "neighbour confirms expiry"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "hmm... haan. sahi hai.", "why": "quiet grieving yes"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "haa bhai haa, sahi hai, ab likho aur phone rakho", "why": "impatient yes"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "Jee haan, meri patni ka inteqal ho gaya hai.", "why": "wife passed"}
+{"statement": "died", "yes": true, "speaker": "daughter-in-law", "text": "haan theek hai likh do, mummy ji chali gayi humein chhod ke", "why": "yes, she left us"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "Haanji, sahi. Death certificate WhatsApp kar doon kya?", "why": "yes, offers certificate"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "han ji shi h, unka swargwas ho chuka hai", "why": "typo-laden yes"}
+{"statement": "died", "yes": true, "speaker": "other", "text": "sahi baat hai ji, do hafte pehle hi unka antim sanskar hua", "why": "cremation two weeks ago"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "yess sahi hai. pension band kar dijiye unki", "why": "yes, stop pension"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "haaan... sahi likha hai aapne", "why": "drawn-out yes"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "Yes, that is right.", "why": "confirms"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "Yes, my mother has passed away.", "why": "mother died"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "Yes madam, she is no more.", "why": "she died"}
+{"statement": "died", "yes": true, "speaker": "daughter-in-law", "text": "Correct. My mother-in-law expired on the fourth of last month.", "why": "confirms with date"}
+{"statement": "died", "yes": true, "speaker": "other", "text": "Yes, that's correct, Kamla ji from our lane has died.", "why": "neighbour confirms"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "Right. We have the death certificate also, I can submit it.", "why": "confirms, certificate"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "Yes... it's true. Amma left us in her sleep.", "why": "died in sleep"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "Yes yes, correct, please just note it down, I'm at work.", "why": "impatient yes"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "That is correct. My wife passed away after a long illness.", "why": "wife died after illness"}
+{"statement": "died", "yes": true, "speaker": "daughter-in-law", "text": "Yes ma'am, that's right. Will her husband get family pension now?", "why": "yes plus pension question"}
+{"statement": "died", "yes": true, "speaker": "other", "text": "Hundred percent correct, I attended the cremation myself.", "why": "attended cremation"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "Mm-hm, yes. Please go ahead and record it.", "why": "go ahead"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "Haan ji, right hai. Mummy off ho gayi January mein.", "why": "yes, died in January"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "हँ, सही बा। माई गुजर गइली।", "why": "Bhojpuri yes"}
+{"statement": "died", "yes": true, "speaker": "daughter", "text": "हाँ हो, सही कहत हौ, अम्मा नाहीं रहीं।", "why": "Awadhi yes"}
+{"statement": "died", "yes": true, "speaker": "husband", "text": "हाँ भाई, सही सै। वा पूरी होगी।", "why": "Haryanvi yes, she died"}
+{"statement": "died", "yes": true, "speaker": "daughter-in-law", "text": "हओ, सही आय। अम्मा जू खतम हो गईं।", "why": "Bundeli yes"}
+{"statement": "died", "yes": true, "speaker": "other", "text": "haan sahi baa, Kamla chachi ab ee duniya mein naikhi", "why": "Bhojpuri neighbour yes"}
+{"statement": "died", "yes": true, "speaker": "son", "text": "haan ji theek sai, maa mhari chal basi", "why": "Haryanvi yes"}
+{"statement": "died", "yes": true, "speaker": "daughter-in-law", "text": "सही है जी। मम्मी जी जून में हमें छोड़ गईं, घर एकदम सूना हो गया है।", "why": "confirms, she died in June"}
+{"statement": "died", "yes": true, "speaker": "other", "text": "Yes, correct. She passed on the 2nd of October, I was there with the family.", "why": "neighbour confirms with date"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "हाँ, बोलिए, मैं सुन रहा हूँ।", "why": "only listening"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "सही? आप ये क्या कह रही हैं?", "why": "shocked question back"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "हाँ कौन? किसका फ़ोन है?", "why": "who is calling"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "ठीक है, एक मिनट रुकिए, मैं पिताजी से पूछता हूँ।", "why": "stalling to ask father"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "हाँ जी, माँ जी को बुलाती हूँ, आप खुद बात कर लीजिए।", "why": "will call her to phone"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "हाँ, देहांत तो हुआ है, पर उनकी सास का, कमला भाभी का नहीं।", "why": "another relative died"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "नहीं-नहीं, पिताजी गुज़रे हैं, माँ तो ठीक हैं।", "why": "father died, mother fine"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "हाँ सही है कि वो यहाँ नहीं रहतीं, मेरे भाई के पास दिल्ली चली गई हैं।", "why": "moved away"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "वाह, बहुत सही! मेरी पत्नी मेरे सामने बैठी चाय पी रही है और आप उसे मार रहे हो।", "why": "sarcasm, wife alive"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "हाँ हाँ, मार दो सबको काग़ज़ पर, तुम्हारा क्या जाता है।", "why": "angry sarcasm"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "क्या सही है? मुझे कुछ समझ नहीं आया।", "why": "confused"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "हाँ बेटा, दूध गैस पर रख दे, मैं आती हूँ।", "why": "talking to someone in room"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "ठीक है, पर पहले ये बताइए कि ये ख़बर आपको दी किसने?", "why": "asks source first"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "सही नाम कमला देवी है, पर पति का नाम श्याम प्रसाद है।", "why": "corrects husband name"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "हाँ, गाँव रामपुर कलाँ ही है।", "why": "agrees only to village"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "हाँ, मैं ही राम प्रसाद हूँ।", "why": "confirms own identity only"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "माँ का नहीं, हमारी दादी का देहांत हुआ था।", "why": "grandmother died"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "सही है कि सासू माँ बहुत बीमार हैं, पर अभी साँस चल रही है।", "why": "ill but alive"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "अरे, सुबह ही तो मंदिर में मिली थीं मुझे।", "why": "saw her this morning"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "मुझे पक्का पता नहीं, मैं बाहर रहता हूँ।", "why": "unsure"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "हाँ हाँ सुन लिया, अब आगे बोलो।", "why": "heard, not agreeing"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "ठीक है ठीक है, बाद में फ़ोन करना।", "why": "call later"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "जी, पेंशन इस महीने आएगी या नहीं, ये बताइए।", "why": "asks about pension instead"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "हाँ, मगर आप लिखिए मत अभी, घर के बड़ों को आने दीजिए।", "why": "do not write yet"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "सही-सही तो घरवाले ही बता पाएँगे, मैं तो पड़ोसी हूँ।", "why": "neighbour cannot confirm"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "ठीक है? इसमें क्या ठीक है! मेरी माँ ज़िंदा हैं!", "why": "angry denial"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "हाँ, कमला देवी मरी थीं, पर वो दूसरे मोहल्ले वाली, राम किशन की घरवाली।", "why": "different Kamla died"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "उसका तो नहीं, मेरा मरना लिख लो, जीते जी मर गया हूँ परेशानी से।", "why": "figurative own death"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "हाँ, ऑपरेशन के टाइम तो लगा था कि गईं, पर बच गईं।", "why": "nearly died but survived"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "अच्छा... रुकिए, आवाज़ कट रही है, दोबारा बोलिए।", "why": "bad line, repeat"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "क्या आपने कहा देहांत? हाँ या ना पूछने से पहले दोबारा पढ़िए।", "why": "asks to read again"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "हाँ, मैंने भी ऐसा सुना है, लेकिन अपनी आँखों से कुछ नहीं देखा।", "why": "only heard rumour"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "हम्म।", "why": "noncommittal hum"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "हाँ या ना बाद में बताऊँगी, अभी मैं गाड़ी चला रही हूँ।", "why": "will answer later"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "सही कहूँ तो आपका दफ़्तर बिल्कुल बेकार है।", "why": "insult using sahi"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "राम राम! कौन बोला आपसे? वो तो अपने मायके गई हुई हैं।", "why": "gone to parents' home"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "haan... nahi nahi, ruko, kya bola aapne?", "why": "started yes, retracts"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "yes boliye, kaun?", "why": "answering as hello"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "sahi hai, sarkar zinda aadmi ko maar deti hai", "why": "sarcastic remark"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "haan meri mausi expire hui thi, mummy nahi", "why": "aunt died"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "ji saas nahi, sasur ji guzre hain", "why": "father-in-law died"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "theek hai, main bhaiya ka number deti hoon unse confirm kar lo", "why": "redirects to brother"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "galat hai ji, bilkul galat, maa khana bana rahi hai", "why": "clear denial"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "haan ji woh to gaon chhod ke Lucknow shift ho gayi", "why": "moved away"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "haan haan, mar gayi... meri bhains. patni to theek hai", "why": "buffalo died"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "accha? aapko kaise pata chala ki wo mar gayi?", "why": "asks how you know"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "ek second... mummy, koi pension office se hai, lo baat karo", "why": "hands phone to mother"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "haan sun rahi hoon, par mujhe poochhna padega inse", "why": "must ask husband"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "sahi mein? mazak kar rahe ho kya", "why": "disbelief"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "thik h par hum kuch nahi batayenge, pehle apna naam batao", "why": "refuses to confirm"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "haan bhai, ghar pe taala laga hai, kahan gaye pata nahi", "why": "house locked, unknown"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "ji haan, ye sahi number hai", "why": "confirms phone number only"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "haan pension unki band ho gayi hai, isi liye to pareshan hain, wo to zinda hain", "why": "pension stopped, alive"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "haan ji haan ji... arre chintu TV band kar... kya keh rahe the aap?", "why": "distracted, missed it"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "hmm dekhte hain", "why": "noncommittal"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "likhne se pehle ek baar soch lo, main police mein complaint karunga", "why": "threatens complaint"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "mujhe nahi maloom ji, main to kiraayedar hoon naya", "why": "new tenant, no knowledge"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "right wrong chhodo, supervisor se baat karao", "why": "wants supervisor"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "haan, bimaar thi bahut, ab ghar aa gayi hai aspatal se", "why": "home from hospital"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "Yes? Hello? I can't hear you properly.", "why": "cannot hear"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "Right, hold on, someone's at the door.", "why": "interrupts, stalls"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "Yes, I'm her daughter, but what you're saying is completely wrong.", "why": "identity yes, denial"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "Oh sure, she's so dead she just asked me for her spectacles.", "why": "sarcastic denial"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "No ma'am, it is my father-in-law who passed away, not her.", "why": "husband of Kamla died"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "She has passed... out of this locality, she lives with her son in Pune now.", "why": "moved away"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "Is that right? Who told you such a thing?", "why": "echoes question back"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "I'm not sure what you mean, can you repeat?", "why": "asks repeat"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "The name is right, but she is very much here with me.", "why": "name right, alive"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "Okay, I'll tell my husband you called.", "why": "acknowledges call only"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "Correct the spelling first, it's Kamala, and we'll talk about the rest.", "why": "correction, no confirmation"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "I think so? Someone in the market was saying something, but please check with the family.", "why": "hearsay"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "Yes, yes, one minute... no, give me the charger, not that one.", "why": "talking to someone else"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "That's right, our pension has been stopped, and that is the whole problem.", "why": "agrees about pension"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "Fine, write whatever you want, you people never listen anyway.", "why": "angry resignation, not confirmation"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "She is perfectly fine, she's gone for her evening walk.", "why": "alive, out walking"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "Death certificate? Yes, we have one, but it is my grandfather's.", "why": "certificate is another's"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "Haan, actually no, wait, I need to check the date of birth wala thing first.", "why": "retracts, checks first"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "Sorry, wrong number, though yes, this is Rampur Kalan.", "why": "wrong number"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "Yes, I understood what you read. I'm asking why you have written this at all.", "why": "disputes the record"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "हँ, बोलीं ना, का कहत बानी?", "why": "Bhojpuri, what are you saying"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "हाँ हो, मुला अम्मा तौ खेत गई हैं।", "why": "Awadhi, gone to field"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "के बात करो सो? माँ तो बैठी सै म्हारी।", "why": "Haryanvi, mother is here"}
+{"statement": "died", "yes": false, "speaker": "daughter-in-law", "text": "काय, को मर गओ? अम्मा जू तो बैठीं हैं।", "why": "Bundeli, who died"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "ठीक बा, बाकिर हमरा कुछ पता नइखे।", "why": "Bhojpuri, don't know"}
+{"statement": "died", "yes": false, "speaker": "husband", "text": "arre bawli baat, wa to jeevti jaagti se", "why": "Haryanvi, she is alive"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "ruki tani, babuji se pooch ke batavat bani", "why": "Bhojpuri, will ask father"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "haan bhaiya, pahile ee batao tum ho kaun", "why": "Awadhi, who are you"}
+{"statement": "died", "yes": false, "speaker": "other", "text": "hau, mari to hati, pe ooki jithani, kamla nai", "why": "Bundeli, sister-in-law died"}
+{"statement": "died", "yes": false, "speaker": "son", "text": "ठीक है, आप अपना नंबर दीजिए, मैं शाम को बात करता हूँ।", "why": "asks to talk later"}
+{"statement": "died", "yes": false, "speaker": "daughter", "text": "Yes, but before that, is this call being recorded?", "why": "asks about recording first"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "हाँ, माँ ज़िंदा हैं।", "why": "mother alive"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "जी हाँ, बिल्कुल सही।", "why": "confirms"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "हाँ, मेरी पत्नी जीवित है, मेरे पास ही बैठी है।", "why": "wife beside him"}
+{"statement": "alive", "yes": true, "speaker": "daughter-in-law", "text": "हाँ जी, माँ जी एकदम ठीक हैं, अभी पूजा कर रही हैं।", "why": "well, praying"}
+{"statement": "alive", "yes": true, "speaker": "other", "text": "जी, सही है, कमला चाची को मैंने आज सुबह ही देखा।", "why": "seen this morning"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "सही है।", "why": "plain confirm"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "हाँ हाँ, मम्मी भली-चंगी हैं।", "why": "hale and hearty"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "हाँ जी, अभी तो ज़िंदा है, और मुझसे ज़्यादा तंदुरुस्त है।", "why": "alive, joke"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "हाँ, यही सही है। अब पेंशन कब चालू होगी?", "why": "yes plus pension question"}
+{"statement": "alive", "yes": true, "speaker": "daughter-in-law", "text": "जी, सही लिखा है, सासू माँ जीवित हैं।", "why": "confirms"}
+{"statement": "alive", "yes": true, "speaker": "other", "text": "हाँ भाई, ज़िंदा हैं, गली में सब्ज़ी ख़रीद रही थीं।", "why": "buying vegetables"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "हाँ, सही है, आप लोग पहले ही ठीक से जाँच लिया करो।", "why": "yes with complaint"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "बिल्कुल, सौ प्रतिशत। माँ रसोई में रोटी बना रही हैं।", "why": "cooking right now"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "हाँ, लिख दीजिए कि वो जीवित है।", "why": "write alive"}
+{"statement": "alive", "yes": true, "speaker": "daughter-in-law", "text": "हाँ, ठीक है। घुटनों में दर्द रहता है, पर बाकी सब कुशल है।", "why": "alive, knee pain"}
+{"statement": "alive", "yes": true, "speaker": "other", "text": "जी हाँ, पड़ोस में ही रहती हैं, जीवित हैं।", "why": "neighbour confirms"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "हाँ बाबा हाँ, ज़िंदा हैं, कितनी बार बताएँ!", "why": "impatient yes"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "जी, भगवान की दया से माँ हमारे साथ हैं, स्वस्थ हैं।", "why": "alive and healthy"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "सही बात है, हम दोनों बुड्ढा-बुढ़िया अभी टिके हुए हैं।", "why": "both still alive, joke"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "हाँ, जीवित हैं, चाहें तो बात करवा दूँ?", "why": "alive, offers to connect"}
+{"statement": "alive", "yes": true, "speaker": "daughter-in-law", "text": "जी बिल्कुल, दर्ज कर लीजिए।", "why": "record it"}
+{"statement": "alive", "yes": true, "speaker": "other", "text": "हाँ, सही फ़रमाया आपने।", "why": "you said rightly"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "हाँ, माँ ज़िंदा हैं, ग़लती से उन्हें मृत लिख दिया गया था।", "why": "wrongly marked dead"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "हाँ, ठीक पढ़ा।", "why": "read correctly"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "haan ji sahi hai, mummy zinda hain", "why": "alive"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "ji bilkul, maa theek thaak hai", "why": "well"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "han meri biwi zinda h bhai", "why": "wife alive"}
+{"statement": "alive", "yes": true, "speaker": "daughter-in-law", "text": "haanji sahi, saas ji abhi serial dekh rahi hain", "why": "watching TV"}
+{"statement": "alive", "yes": true, "speaker": "other", "text": "haa ji sahi hai, Kamla aunty ekdum fit hain", "why": "fit"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "haa sahi. ab jaldi se pension chalu karwa do", "why": "yes, restart pension"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "sahi h sahi h, jaldi likho mujhe office jana hai", "why": "impatient yes"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "haan bhai zinda hai, bhoot thodi baat karwayega tumse", "why": "joke yes"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "ji haan, woh jeevit hain, main unka pati bol raha hoon", "why": "husband confirms"}
+{"statement": "alive", "yes": true, "speaker": "daughter-in-law", "text": "hmm haan sahi hai ji", "why": "confirms"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "Haanji confirm. Kya koi life certificate bhi dena padega?", "why": "yes plus certificate question"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "yes ji, mummy bilkul sahi salamat hain", "why": "safe and sound"}
+{"statement": "alive", "yes": true, "speaker": "other", "text": "haan haan, abhi abhi unhone mujhe chai pilayi hai", "why": "just gave tea"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "theek hai ji, yahi likhiye, zinda hai", "why": "write alive"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "haaan yahi to hum keh rahe the itne din se, zinda hain", "why": "what we've been saying"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "Yes, that's right.", "why": "confirms"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "Yes, my mother is alive and well.", "why": "alive"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "Correct, my wife is living. She is right next to me.", "why": "wife beside him"}
+{"statement": "alive", "yes": true, "speaker": "daughter-in-law", "text": "Yes ma'am, my mother-in-law is absolutely fine.", "why": "fine"}
+{"statement": "alive", "yes": true, "speaker": "other", "text": "Yes, correct. I live next door and I see her every day.", "why": "sees her daily"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "Right. Finally someone has got it correct.", "why": "relieved yes"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "Yes, she's alive. When will the pension resume?", "why": "yes plus pension"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "Obviously she is alive, madam. Please note it.", "why": "obviously alive"}
+{"statement": "alive", "yes": true, "speaker": "daughter-in-law", "text": "Yes, that is correct, she is just having her lunch.", "why": "having lunch"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "Yep, alive and scolding me as usual.", "why": "joke yes"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "Yes yes, correct, please be quick, I have a meeting.", "why": "impatient yes"}
+{"statement": "alive", "yes": true, "speaker": "other", "text": "That is right, Kamla ji is very much alive.", "why": "neighbour confirms"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "Affirmative. Mom's doing fine.", "why": "confirms"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "Yes, thank God, she is still with me and in good health.", "why": "alive, healthy"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "Haan yes, that's correct only.", "why": "Indian English confirm"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "हँ, सही बा, माई ठीक-ठाक बिया।", "why": "Bhojpuri yes"}
+{"statement": "alive", "yes": true, "speaker": "daughter", "text": "हाँ हो, अम्मा जिंदा हैं, सही लिखौ।", "why": "Awadhi yes"}
+{"statement": "alive", "yes": true, "speaker": "husband", "text": "हाँ जी, सही सै, लुगाई म्हारी जीवती सै।", "why": "Haryanvi yes"}
+{"statement": "alive", "yes": true, "speaker": "daughter-in-law", "text": "हओ, बिलकुल सही, अम्मा जू अच्छी हैं।", "why": "Bundeli yes"}
+{"statement": "alive", "yes": true, "speaker": "other", "text": "haan ho, sahi baat ba, Kamla kaki jiyat baani", "why": "Bhojpuri neighbour yes"}
+{"statement": "alive", "yes": true, "speaker": "son", "text": "haan ji, maa jeevti sai, theek likhya", "why": "Haryanvi yes"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "हाँ, पिछले महीने तक तो जीवित थीं।", "why": "alive only until last month"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "माँ हमारे दिलों में हमेशा ज़िंदा रहेंगी।", "why": "lives in hearts, died"}
+{"statement": "alive", "yes": false, "speaker": "husband", "text": "काश यह सही होता। वो तो होली पर ही चली गई।", "why": "wishes true, she died"}
+{"statement": "alive", "yes": false, "speaker": "daughter-in-law", "text": "जी, ससुर जी जीवित हैं, माँ जी नहीं रहीं।", "why": "father-in-law alive, she died"}
+{"statement": "alive", "yes": false, "speaker": "other", "text": "हाँ, राम प्रसाद जी तो ज़िंदा हैं।", "why": "only husband alive"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "सही? अरे, उनको गुज़रे साल भर हो गया।", "why": "died a year ago"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "रुकिए, मैं भाई से पूछकर बताती हूँ।", "why": "stalling"}
+{"statement": "alive", "yes": false, "speaker": "husband", "text": "क्या पूछा आपने? ज़रा ज़ोर से बोलिए।", "why": "did not hear"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "मुझे नहीं पता, मैं तीन साल से घर नहीं गया।", "why": "does not know"}
+{"statement": "alive", "yes": false, "speaker": "daughter-in-law", "text": "हाँ, आप बोलती रहिए, मैं सुन रही हूँ।", "why": "only listening"}
+{"statement": "alive", "yes": false, "speaker": "other", "text": "पक्का नहीं कह सकता, बहुत दिन से देखा नहीं।", "why": "not sure"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "हाँ हाँ, ज़िंदा हैं... सरकारी काग़ज़ों में! असल में तो हम तेरहवीं कर चुके।", "why": "sarcasm, died"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "जीवित? आप मज़ाक कर रहे हैं क्या हमारे साथ?", "why": "offended question back"}
+{"statement": "alive", "yes": false, "speaker": "husband", "text": "नाम सही है, पर अब वो इस घर में क्या, इस दुनिया में भी नहीं।", "why": "name right, she died"}
+{"statement": "alive", "yes": false, "speaker": "daughter-in-law", "text": "ठीक है, पर पहले बताइए इससे पेंशन का क्या होगा, फिर हाँ-ना करूँगी।", "why": "withholds answer"}
+{"statement": "alive", "yes": false, "speaker": "other", "text": "कमला देवी तो ज़िंदा हैं, पर वो मोहन लाल वाली, राम प्रसाद वाली नहीं।", "why": "different Kamla alive"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "हाँ, साँसें तो चल रही थीं जब अस्पताल ले गए थे, फिर नहीं बचीं।", "why": "died at hospital"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "मेरी सास जीवित हैं, मम्मी की बात मत पूछिए, वो नहीं रहीं।", "why": "mother died, other lives"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "सही बात तो ये है कि माँ अब हमारे बीच नहीं हैं।", "why": "truth is she is gone"}
+{"statement": "alive", "yes": false, "speaker": "husband", "text": "हम्म... देखिए...", "why": "hesitating"}
+{"statement": "alive", "yes": false, "speaker": "other", "text": "हाँ, उनकी बहू ज़िंदा है, सास तो गुज़र गईं।", "why": "daughter-in-law lives, she died"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "किसकी बात कर रही हैं? मेरी माँ की या मौसी की?", "why": "asks who"}
+{"statement": "alive", "yes": false, "speaker": "daughter-in-law", "text": "अरे मुन्ना, हाँ वो लाल वाला डिब्बा ले आ।", "why": "talking to child"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "नहीं, ये ग़लत है, माँ का देहांत हो चुका है।", "why": "clear denial"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "haan thi, diwali tak bilkul theek thi", "why": "was fine until Diwali"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "mummy zinda hai hamari yaadon mein, bas", "why": "alive only in memories"}
+{"statement": "alive", "yes": false, "speaker": "husband", "text": "sahi nahi hai ji, meri patni guzar chuki hai", "why": "denial, died"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "haan boliye kya kaam hai", "why": "answering hello"}
+{"statement": "alive", "yes": false, "speaker": "daughter-in-law", "text": "ek minute, inko phone deti hoon", "why": "hands over phone"}
+{"statement": "alive", "yes": false, "speaker": "other", "text": "pata nahi bhai, suna tha hospital mein bharti hain, uske baad kya hua maloom nahi", "why": "unsure of outcome"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "haan papa zinda hain, mummy ki death ho gayi", "why": "father alive, she died"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "zinda? haha, ashes humne khud Haridwar mein bahaye hain", "why": "ashes immersed"}
+{"statement": "alive", "yes": false, "speaker": "husband", "text": "kya matlab zinda, aap log record theek se kyun nahi rakhte, wo nahi rahi", "why": "she is gone"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "theek hai, likhne se pehle main confirm karke call back karta hoon", "why": "call back first"}
+{"statement": "alive", "yes": false, "speaker": "other", "text": "haan shayad, pakka nahi", "why": "maybe, unsure"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "sahi hota to kitna accha hota...", "why": "wishes it were true"}
+{"statement": "alive", "yes": false, "speaker": "daughter-in-law", "text": "ji woh pehle yahan rehti thi", "why": "used to live here"}
+{"statement": "alive", "yes": false, "speaker": "husband", "text": "ruko ruko, kuch mat likho abhi", "why": "don't write yet"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "haan woh zinda dil aurat thi", "why": "was lively, past tense"}
+{"statement": "alive", "yes": false, "speaker": "daughter-in-law", "text": "Haan, sasur ji bilkul theek hain", "why": "father-in-law is fine"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "She was alive till last winter.", "why": "alive only till winter"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "She will always be alive in our hearts.", "why": "died, lives in hearts"}
+{"statement": "alive", "yes": false, "speaker": "husband", "text": "I wish I could say yes. She left me in August.", "why": "she died"}
+{"statement": "alive", "yes": false, "speaker": "daughter-in-law", "text": "My father-in-law is living, but mummy ji expired.", "why": "husband lives, she died"}
+{"statement": "alive", "yes": false, "speaker": "other", "text": "I honestly don't know, I haven't seen her since they locked the house.", "why": "unsure"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "Yeah right, alive. We cremated her in June, but sure.", "why": "sarcasm, died"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "Sorry, is that right what? I missed the whole thing.", "why": "missed it"}
+{"statement": "alive", "yes": false, "speaker": "husband", "text": "Hold on, let me put my hearing aid.", "why": "stalling"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "Living? Who gave you that information?", "why": "questions source"}
+{"statement": "alive", "yes": false, "speaker": "other", "text": "Yes, the other Kamla, the tailor's wife, is living. Not this one.", "why": "another Kamla"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "Hmm, I need to speak to my father before saying anything.", "why": "stalling"}
+{"statement": "alive", "yes": false, "speaker": "daughter-in-law", "text": "Okay, I am listening, continue.", "why": "only listening"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "Correct name, wrong news. Mother is no more.", "why": "denial"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "She is no longer in pain, that's all I can say.", "why": "euphemism for death"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "हँ, पहिले त रहली, अब नइखी।", "why": "Bhojpuri, not anymore"}
+{"statement": "alive", "yes": false, "speaker": "daughter", "text": "अम्मा तौ पर साल सिधार गईं, भइया।", "why": "Awadhi, died last year"}
+{"statement": "alive", "yes": false, "speaker": "husband", "text": "ना जी, वा तो पूरी होली, मैं एकला रहग्या।", "why": "Haryanvi, she died"}
+{"statement": "alive", "yes": false, "speaker": "other", "text": "रुकौ, हम घरवारन से पूछ के बताउत हैं।", "why": "Bundeli, will ask family"}
+{"statement": "alive", "yes": false, "speaker": "son", "text": "haan ka? fer se kaho, sunaat naikhe", "why": "Bhojpuri, can't hear"}
+{"statement": "alive", "yes": false, "speaker": "daughter-in-law", "text": "sasur ji to hain, amma ji ko gaye saal bhar ho gao", "why": "Bundeli, she died"}

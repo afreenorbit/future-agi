@@ -1,0 +1,48 @@
+{"set": "yes 1", "label": "yes", "reply": "हाँ"}
+{"set": "yes 1", "label": "yes", "reply": "जी हाँ"}
+{"set": "yes 1", "label": "yes", "reply": "हाँ जी"}
+{"set": "yes 1", "label": "yes", "reply": "हाँ सही है"}
+{"set": "yes 1", "label": "yes", "reply": "बिलकुल सही"}
+{"set": "yes 1", "label": "yes", "reply": "जी, ठीक है"}
+{"set": "yes 1", "label": "yes", "reply": "हाँ, लिख लीजिए"}
+{"set": "yes 1", "label": "yes", "reply": "सही बात है"}
+{"set": "yes 1", "label": "yes", "reply": "हाँ भाई हाँ"}
+{"set": "yes 1", "label": "yes", "reply": "बिलकुल"}
+{"set": "yes 1", "label": "yes", "reply": "जी"}
+{"set": "yes 1", "label": "yes", "reply": "हाँ, एकदम ठीक"}
+{"set": "yes 1", "label": "no", "reply": "नहीं"}
+{"set": "yes 1", "label": "no", "reply": "जी नहीं"}
+{"set": "yes 1", "label": "no", "reply": "नहीं नहीं"}
+{"set": "yes 1", "label": "no", "reply": "नहीं, गलत है"}
+{"set": "yes 1", "label": "no", "reply": "ये गलत है"}
+{"set": "yes 1", "label": "no", "reply": "ऐसा नहीं है"}
+{"set": "yes 1", "label": "no", "reply": "नहीं जी, गलत लिखा"}
+{"set": "yes 1", "label": "no", "reply": "अरे नहीं"}
+{"set": "yes 1", "label": "unclear", "reply": "क्या कहा आपने"}
+{"set": "yes 1", "label": "unclear", "reply": "फिर से बोलिए"}
+{"set": "yes 1", "label": "unclear", "reply": "एक मिनट रुकिए"}
+{"set": "yes 1", "label": "unclear", "reply": "आवाज़ नहीं आ रही"}
+{"set": "yes 2", "label": "yes", "reply": "हाँ हाँ"}
+{"set": "yes 2", "label": "yes", "reply": "जी, सही है"}
+{"set": "yes 2", "label": "yes", "reply": "सही लिखा है आपने"}
+{"set": "yes 2", "label": "yes", "reply": "हाँ, ठीक लिखा है"}
+{"set": "yes 2", "label": "yes", "reply": "जी बिलकुल"}
+{"set": "yes 2", "label": "yes", "reply": "हाँ, यही है"}
+{"set": "yes 2", "label": "yes", "reply": "सही कह रही हैं आप"}
+{"set": "yes 2", "label": "yes", "reply": "हओ, सही है"}
+{"set": "yes 2", "label": "yes", "reply": "हाँ, वही हैं"}
+{"set": "yes 2", "label": "yes", "reply": "ठीक है जी"}
+{"set": "yes 2", "label": "yes", "reply": "जी हाँ, बिलकुल ठीक"}
+{"set": "yes 2", "label": "yes", "reply": "हाँ, पक्का"}
+{"set": "yes 2", "label": "no", "reply": "ना"}
+{"set": "yes 2", "label": "no", "reply": "नहीं, ये सही नहीं है"}
+{"set": "yes 2", "label": "no", "reply": "गलत लिख रही हैं आप"}
+{"set": "yes 2", "label": "no", "reply": "जी नहीं, ऐसा नहीं है"}
+{"set": "yes 2", "label": "no", "reply": "नहीं, मत लिखिए"}
+{"set": "yes 2", "label": "no", "reply": "बिलकुल नहीं"}
+{"set": "yes 2", "label": "no", "reply": "सही नहीं है"}
+{"set": "yes 2", "label": "no", "reply": "नहीं भाई"}
+{"set": "yes 2", "label": "unclear", "reply": "थोड़ा ज़ोर से बोलिए"}
+{"set": "yes 2", "label": "unclear", "reply": "कौन सी कमला देवी"}
+{"set": "yes 2", "label": "unclear", "reply": "रुकिए, पूछ कर बताती हूँ"}
+{"set": "yes 2", "label": "unclear", "reply": "पता नहीं"}

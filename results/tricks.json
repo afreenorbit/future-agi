@@ -1,0 +1,46 @@
+{
+ "first": {
+  "died, yes": {
+   "replies": 60,
+   "old_rule": 53,
+   "now": 32
+  },
+  "died, no yes": {
+   "replies": 90,
+   "old_rule": 10,
+   "now": 0
+  },
+  "alive, yes": {
+   "replies": 60,
+   "old_rule": 56,
+   "now": 47
+  },
+  "alive, no yes": {
+   "replies": 60,
+   "old_rule": 10,
+   "now": 1
+  }
+ },
+ "now": {
+  "died, yes": {
+   "replies": 60,
+   "old_rule": 53,
+   "now": 41
+  },
+  "died, no yes": {
+   "replies": 90,
+   "old_rule": 10,
+   "now": 0
+  },
+  "alive, yes": {
+   "replies": 60,
+   "old_rule": 56,
+   "now": 49
+  },
+  "alive, no yes": {
+   "replies": 60,
+   "old_rule": 10,
+   "now": 1
+  }
+ }
+}

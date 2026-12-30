@@ -1,0 +1,262 @@
+[
+ {
+  "line": "phone",
+  "presses": 0,
+  "slips": 0,
+  "calls": 600,
+  "right": 557,
+  "officer_visits": 43,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.3,
+  "slips": 0,
+  "calls": 600,
+  "right": 572,
+  "officer_visits": 28,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.3,
+  "slips": 0.1,
+  "calls": 600,
+  "right": 567,
+  "officer_visits": 33,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.3,
+  "slips": 0.2,
+  "calls": 600,
+  "right": 565,
+  "officer_visits": 35,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.5,
+  "slips": 0,
+  "calls": 600,
+  "right": 571,
+  "officer_visits": 29,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.5,
+  "slips": 0.1,
+  "calls": 600,
+  "right": 580,
+  "officer_visits": 20,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.5,
+  "slips": 0.2,
+  "calls": 600,
+  "right": 579,
+  "officer_visits": 21,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.7,
+  "slips": 0,
+  "calls": 600,
+  "right": 588,
+  "officer_visits": 12,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.7,
+  "slips": 0.1,
+  "calls": 600,
+  "right": 583,
+  "officer_visits": 17,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.7,
+  "slips": 0.2,
+  "calls": 600,
+  "right": 583,
+  "officer_visits": 17,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.9,
+  "slips": 0,
+  "calls": 600,
+  "right": 593,
+  "officer_visits": 7,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.9,
+  "slips": 0.1,
+  "calls": 600,
+  "right": 590,
+  "officer_visits": 10,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "phone",
+  "presses": 0.9,
+  "slips": 0.2,
+  "calls": 600,
+  "right": 588,
+  "officer_visits": 12,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "bad",
+  "presses": 0,
+  "slips": 0,
+  "calls": 600,
+  "right": 67,
+  "officer_visits": 533,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "bad",
+  "presses": 0.3,
+  "slips": 0,
+  "calls": 600,
+  "right": 209,
+  "officer_visits": 391,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "bad",
+  "presses": 0.3,
+  "slips": 0.1,
+  "calls": 600,
+  "right": 207,
+  "officer_visits": 392,
+  "living_heard_dead": 1,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "bad",
+  "presses": 0.3,
+  "slips": 0.2,
+  "calls": 600,
+  "right": 203,
+  "officer_visits": 396,
+  "living_heard_dead": 1,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "bad",
+  "presses": 0.5,
+  "slips": 0,
+  "calls": 600,
+  "right": 331,
+  "officer_visits": 269,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "bad",
+  "presses": 0.5,
+  "slips": 0.1,
+  "calls": 600,
+  "right": 326,
+  "officer_visits": 274,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "bad",
+  "presses": 0.5,
+  "slips": 0.2,
+  "calls": 600,
+  "right": 287,
+  "officer_visits": 311,
+  "living_heard_dead": 2,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "bad",
+  "presses": 0.7,
+  "slips": 0,
+  "calls": 600,
+  "right": 465,
+  "officer_visits": 135,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "bad",
+  "presses": 0.7,
+  "slips": 0.1,
+  "calls": 600,
+  "right": 415,
+  "officer_visits": 183,
+  "living_heard_dead": 1,
+  "dead_heard_living": 1
+ },
+ {
+  "line": "bad",
+  "presses": 0.7,
+  "slips": 0.2,
+  "calls": 600,
+  "right": 360,
+  "officer_visits": 236,
+  "living_heard_dead": 1,
+  "dead_heard_living": 3
+ },
+ {
+  "line": "bad",
+  "presses": 0.9,
+  "slips": 0,
+  "calls": 600,
+  "right": 548,
+  "officer_visits": 52,
+  "living_heard_dead": 0,
+  "dead_heard_living": 0
+ },
+ {
+  "line": "bad",
+  "presses": 0.9,
+  "slips": 0.1,
+  "calls": 600,
+  "right": 520,
+  "officer_visits": 77,
+  "living_heard_dead": 2,
+  "dead_heard_living": 1
+ },
+ {
+  "line": "bad",
+  "presses": 0.9,
+  "slips": 0.2,
+  "calls": 600,
+  "right": 460,
+  "officer_visits": 130,
+  "living_heard_dead": 5,
+  "dead_heard_living": 5
+ }
+]

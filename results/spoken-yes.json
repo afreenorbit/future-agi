@@ -1,0 +1,174 @@
+{
+ "first": {
+  "yes 1, phone, yes": {
+   "spoken": 72,
+   "right": 41,
+   "asked_again": 31,
+   "wrongly_yes": 0,
+   "wrongly_no": 0
+  },
+  "yes 1, phone, no": {
+   "spoken": 48,
+   "right": 37,
+   "asked_again": 11,
+   "wrongly_yes": 0,
+   "wrongly_no": 0
+  },
+  "yes 1, phone, unclear": {
+   "spoken": 24,
+   "right": 23,
+   "asked_again": 0,
+   "wrongly_yes": 0,
+   "wrongly_no": 1
+  },
+  "yes 1, bad, yes": {
+   "spoken": 72,
+   "right": 12,
+   "asked_again": 58,
+   "wrongly_yes": 0,
+   "wrongly_no": 2
+  },
+  "yes 1, bad, no": {
+   "spoken": 48,
+   "right": 22,
+   "asked_again": 25,
+   "wrongly_yes": 1,
+   "wrongly_no": 0
+  },
+  "yes 1, bad, unclear": {
+   "spoken": 24,
+   "right": 23,
+   "asked_again": 0,
+   "wrongly_yes": 0,
+   "wrongly_no": 1
+  },
+  "yes 2, phone, yes": {
+   "spoken": 72,
+   "right": 51,
+   "asked_again": 20,
+   "wrongly_yes": 0,
+   "wrongly_no": 1
+  },
+  "yes 2, phone, no": {
+   "spoken": 48,
+   "right": 21,
+   "asked_again": 27,
+   "wrongly_yes": 0,
+   "wrongly_no": 0
+  },
+  "yes 2, phone, unclear": {
+   "spoken": 24,
+   "right": 20,
+   "asked_again": 0,
+   "wrongly_yes": 0,
+   "wrongly_no": 4
+  },
+  "yes 2, bad, yes": {
+   "spoken": 72,
+   "right": 27,
+   "asked_again": 42,
+   "wrongly_yes": 0,
+   "wrongly_no": 3
+  },
+  "yes 2, bad, no": {
+   "spoken": 48,
+   "right": 12,
+   "asked_again": 32,
+   "wrongly_yes": 4,
+   "wrongly_no": 0
+  },
+  "yes 2, bad, unclear": {
+   "spoken": 24,
+   "right": 22,
+   "asked_again": 0,
+   "wrongly_yes": 0,
+   "wrongly_no": 2
+  }
+ },
+ "now": {
+  "yes 1, phone, yes": {
+   "spoken": 72,
+   "right": 39,
+   "asked_again": 33,
+   "wrongly_yes": 0,
+   "wrongly_no": 0
+  },
+  "yes 1, phone, no": {
+   "spoken": 48,
+   "right": 45,
+   "asked_again": 3,
+   "wrongly_yes": 0,
+   "wrongly_no": 0
+  },
+  "yes 1, phone, unclear": {
+   "spoken": 24,
+   "right": 24,
+   "asked_again": 0,
+   "wrongly_yes": 0,
+   "wrongly_no": 0
+  },
+  "yes 1, bad, yes": {
+   "spoken": 72,
+   "right": 14,
+   "asked_again": 56,
+   "wrongly_yes": 0,
+   "wrongly_no": 2
+  },
+  "yes 1, bad, no": {
+   "spoken": 48,
+   "right": 23,
+   "asked_again": 25,
+   "wrongly_yes": 0,
+   "wrongly_no": 0
+  },
+  "yes 1, bad, unclear": {
+   "spoken": 24,
+   "right": 24,
+   "asked_again": 0,
+   "wrongly_yes": 0,
+   "wrongly_no": 0
+  },
+  "yes 2, phone, yes": {
+   "spoken": 72,
+   "right": 57,
+   "asked_again": 14,
+   "wrongly_yes": 0,
+   "wrongly_no": 1
+  },
+  "yes 2, phone, no": {
+   "spoken": 48,
+   "right": 24,
+   "asked_again": 24,
+   "wrongly_yes": 0,
+   "wrongly_no": 0
+  },
+  "yes 2, phone, unclear": {
+   "spoken": 24,
+   "right": 20,
+   "asked_again": 0,
+   "wrongly_yes": 0,
+   "wrongly_no": 4
+  },
+  "yes 2, bad, yes": {
+   "spoken": 72,
+   "right": 24,
+   "asked_again": 45,
+   "wrongly_yes": 0,
+   "wrongly_no": 3
+  },
+  "yes 2, bad, no": {
+   "spoken": 48,
+   "right": 14,
+   "asked_again": 34,
+   "wrongly_yes": 0,
+   "wrongly_no": 0
+  },
+  "yes 2, bad, unclear": {
+   "spoken": 24,
+   "right": 22,
+   "asked_again": 0,
+   "wrongly_yes": 0,
+   "wrongly_no": 2
+  }
+ }
+}

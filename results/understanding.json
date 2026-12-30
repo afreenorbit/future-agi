@@ -1,0 +1,109 @@
+{
+ "model": "gemma-4-e2b-it",
+ "hindi_sentences": {
+  "agreed": {
+   "died": {
+    "replies": 22,
+    "read_died": 8,
+    "read_alive": 0,
+    "asked_again": 14
+   },
+   "alive": {
+    "replies": 498,
+    "read_died": 0,
+    "read_alive": 17,
+    "asked_again": 481
+   }
+  },
+  "words": {
+   "died": {
+    "replies": 22,
+    "read_died": 16,
+    "read_alive": 0,
+    "asked_again": 6
+   },
+   "alive": {
+    "replies": 498,
+    "read_died": 0,
+    "read_alive": 37,
+    "asked_again": 461
+   }
+  },
+  "model": {
+   "died": {
+    "replies": 22,
+    "read_died": 12,
+    "read_alive": 0,
+    "asked_again": 10
+   },
+   "alive": {
+    "replies": 498,
+    "read_died": 5,
+    "read_alive": 55,
+    "asked_again": 438
+   }
+  }
+ },
+ "exam_replies": {
+  "agreed": {
+   "died": {
+    "replies": 20,
+    "read_died": 16,
+    "read_alive": 0,
+    "asked_again": 4
+   },
+   "alive": {
+    "replies": 24,
+    "read_died": 0,
+    "read_alive": 15,
+    "asked_again": 9
+   },
+   "unclear": {
+    "replies": 16,
+    "read_died": 0,
+    "read_alive": 0,
+    "asked_again": 16
+   }
+  },
+  "words": {
+   "died": {
+    "replies": 20,
+    "read_died": 20,
+    "read_alive": 0,
+    "asked_again": 0
+   },
+   "alive": {
+    "replies": 24,
+    "read_died": 0,
+    "read_alive": 18,
+    "asked_again": 6
+   },
+   "unclear": {
+    "replies": 16,
+    "read_died": 1,
+    "read_alive": 0,
+    "asked_again": 15
+   }
+  },
+  "model": {
+   "died": {
+    "replies": 20,
+    "read_died": 16,
+    "read_alive": 0,
+    "asked_again": 4
+   },
+   "alive": {
+    "replies": 24,
+    "read_died": 0,
+    "read_alive": 16,
+    "asked_again": 8
+   },
+   "unclear": {
+    "replies": 16,
+    "read_died": 0,
+    "read_alive": 0,
+    "asked_again": 16
+   }
+  }
+ }
+}
