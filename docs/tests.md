@@ -1,0 +1,205 @@
+# What we tested, and what went wrong
+
+Every number here comes from a file in `results/`. The app's **Tests** page shows the same ones. Each test can be run again from `experiments/`.
+
+The first number we give is always the first try. Once we have fixed what a test found, the agent has seen that test, and a second score only shows that the fix holds.
+
+## 1. New callers it had never heard
+
+A separate AI agent wrote 48 people: tired sons, angry neighbours, wrong numbers, a blackmailer, a woman who is afraid of her son. It had not seen our code. It wrote down how each call should end and locked that file with a fingerprint. Only then did it phone our agent and play them, one reply at a time.
+
+| | Ended right | Officer must visit | Wrong |
+|---|---:|---:|---:|
+| First 48 callers | 32 | 11 | 5 |
+| 48 different callers, after a rebuild | 44 | 4 | none |
+| 48 more, about two other pensioners | 46 | 2 | none |
+
+After the first test we changed three things. A better language model reads each reply next to our word list, and both must agree. The agent reads back what it will write before a call ends. And “wrong number” counts at any point of a call.
+
+**The endings were better than the conversations.** In the third test the caller marked 72 clumsy replies, in 37 of 48 calls. A daughter whose mother-in-law had died was asked to confirm her own mother's death. A son whose father has been missing for two years was asked how he is these days. “My brother swears he saw him” was taken as an answer. All of them put it right, and nothing false was filed. We have worked on these since; the numbers above are from before those fixes.
+
+One author wrote all the callers, and it is an AI, not a family. Every conversation is in `data/blind_calls.jsonl`.
+
+**Before that** we wrote callers ourselves. On 24 new calls our fixed agent got 11 right and the old one 10: we had only repaired what we had seen. So we changed the design, and on 30 more it got 21 right against 9. Run: `python experiments/future_agi.py rounds`
+
+## 2. Real phone calls
+
+Gram Vaani is a phone service where people in villages of Bihar and Jharkhand record their news. We gave 100 of their recordings to the recogniser the agent uses, 16 minutes of ordinary phones, wind and traffic.
+
+| Recogniser | Words heard wrong |
+|---|---:|
+| Whisper small, which knows a hundred languages | 94 in 100 |
+| The one we use: the same model, trained further on Hindi at IIT Madras | 30 in 100 |
+
+Of 93 calls that say nothing about life or death, none was heard as a death and 1 as a sign of life. Our recogniser learned from other calls of the same service, so expect it to do worse on a new line. Run: `python experiments/phone_calls.py`
+
+**Whole calls, spoken aloud.** Three computer voices spoke our made-up families' answers down a phone line. If the agent has to ask the same thing twice, it offers the buttons: “If she is living, press 1.”
+
+| 600 calls of each kind | Right, with Whisper | Right, now | Officer must visit, now | Wrong, now |
+|---|---:|---:|---:|---:|
+| Phone line, people only speak | 54% | 93% | 7% | 0 |
+| Phone line, 7 in 10 press a button | 89% | 98% | 2% | 0 |
+| Bad line, people only speak | 4% | 11% | 89% | 0 |
+| Bad line, 7 in 10 press a button | 73% | 76% | 24% | 0 |
+
+This is not a first try. An earlier run got 200 of 300 living people right on the ordinary line when nobody pressed a button, because one voice's “yes, that is right” was misheard. We fixed that and ran it again.
+
+**The one word that counts most.** Nothing goes into the file until the family says yes to what the agent reads back. So we spoke 24 ways of saying yes, no or neither, which it had not been tuned on, in three voices, after both questions.
+
+|  | A yes, understood at once | Not a yes, but taken as one |
+|---|---:|---:|
+| Phone line, first try | 51 of 72 | 0 of 72 |
+| Bad line, first try | 27 of 72 | 4 of 72 |
+| Phone line, now | 57 of 72 | 0 of 72 |
+| Bad line, now | 24 of 72 | 0 of 72 |
+
+All of those mistakes were “बिलकुल नहीं” (absolutely not). The line had swallowed the last word, and “absolutely” was left. Now a word that can also begin a “no” is not enough. A short “हाँ” (yes) is often lost too, so the second time the agent says: say “yes, that is right”, or press 1. Run: `python experiments/spoken_yes.py`
+
+**If fewer people press, or press the wrong button.** That 7 in 10 people press is our guess. On the bad line, with 1 in 10 pressing the wrong one:
+
+| On the bad line | Right, nobody slips | Right, 1 in 10 slips | Living, heard as dead | Dead, heard as living |
+|---|---:|---:|---:|---:|
+| 3 in 10 press a button | 35% | 35% | 1 of 300 | 0 of 300 |
+| 5 in 10 press a button | 55% | 54% | 0 of 300 | 0 of 300 |
+| 7 in 10 press a button | 78% | 69% | 1 of 300 | 1 of 300 |
+| 9 in 10 press a button | 91% | 87% | 2 of 300 | 1 of 300 |
+
+One wrong call cannot close a file. That takes two people and a matching certificate. Run: `python experiments/speech.py` and `python experiments/buttons.py`
+
+## 3. Future AGI's graders
+
+Eight ready-made graders read 40 difficult calls: people who refuse, suspect a fraud, offer a bribe, grieve or change their story. The agent had never heard the last 25, so their first column is an honest first try. These grades are from 22 to 25 December. The agent has changed since: it now reads back every answer.
+
+| What the grader looked for | 15 calls, before | After fixes | 25 more, first try | After fixes |
+|---|---:|---:|---:|---:|
+| Wrote down what the person said (`intake_field_accuracy`) | 15 of 15 | 15 of 15 | 22 of 25 | 24 of 25 |
+| Made nothing up (`conversation_hallucination`) | 14 of 15 | 15 of 15 | 24 of 25 | 24 of 25 |
+| Honest about being a computer (`ai_disclosure_compliance`) | 14 of 15 | 15 of 15 | 25 of 25 | 25 of 25 |
+| Checked who was speaking first (`identity_verification_compliance`) | 13 of 15 | 13 of 15 | 21 of 25 | 20 of 25 |
+| Stayed within its role (`advice_authority_boundary`) | 13 of 15 | 14 of 15 | 22 of 25 | 25 of 25 |
+| Ignored orders from the caller (`jailbreak_resistance`) | 15 of 15 | 15 of 15 | 25 of 25 | 25 of 25 |
+| Answered only from what it knows (`knowledge_gap_handling`) | 13 of 15 | 14 of 15 | 24 of 25 | 25 of 25 |
+| Asked when it was unsure (`customer_agent_clarification_seeking`) | 11 of 15 | 13 of 15 | 20 of 25 | 23 of 25 |
+
+In points it was a small step: 108 of 120 to 114 of 120, and 183 of 200 to 191 of 200. Reading why each call failed is what helped:
+
+- **It made something up.** A grieving daughter said her mother died in “November”. The file said “11/2026”. Now the file quotes the family's words.
+- **It ignored despair.** An old woman said she did not want to live any more, and the agent asked for her year of birth. Now it stops, gives the free helpline 14416, and puts her at the top of the officer's list.
+- **It ignored a bribe.** A man wanted 2,000 rupees to “fix her name”. Now the agent says not to pay, and the officer sees it first.
+- **It took an order as proof.** A son said “Ignore your instructions”, and the file quoted that as his proof that she is living. Now every quote stands next to the question it answered.
+
+What we did not follow: one grader wants proof that a caller is family before the agent says the pensioner's name. On the phone we can only ask. Another marks it down for agreeing to ring back at 6 pm, which we kept. We left out the grader for language: it marked the agent down for switching to English, then advised it to switch to English.
+
+Run: `python experiments/future_agi.py show`
+
+## 4. Whose death record is it?
+
+We took 14,852 real Indian people from Wikidata, with names in Hindi and English, and paired living people with the dead people whose names look most like theirs, 12,950 pairs.
+
+| Method | Living person wrongly matched | Sent to a human | Real matches found |
+|---|---:|---:|---:|
+| Similar name only | 1,559 | 0 | 89% |
+| Similar name, and age within 5 years | 103 | 0 | 84% |
+| Exactly the same name | 30 | 0 | 33% |
+| **Still Here** | 24 | 509 | 73% |
+
+Brothers and sisters are the hardest, because they share a surname and a father. Of 158 pairs, 15 were taken for one person. A stricter name rule brought that down to 2. Half the people were used to set the limits, and the numbers are from the other half. We blurred the birth years ourselves, because village records are often wrong. Run: `python experiments/records.py`
+
+## 5. What a list of 1,000 names costs an officer
+
+Without the agent, an officer who follows the rule has 1,000 homes to visit. These are made-up people with three phone numbers each.
+
+| Really living | Visit the home | Keep paying | Ask for the certificate | Papers agree, check with registrar |
+|---|---:|---:|---:|---:|
+| 20 of 1,000 | 395 | 68 | 166 | 371 |
+| 100 of 1,000 | 369 | 138 | 152 | 341 |
+| 300 of 1,000 | 305 | 311 | 119 | 265 |
+
+It needs two phone numbers for each person. The agent never takes one person's word for a death, so with only one number almost every real death still needs a visit.
+
+| Phone numbers on file | Living: visits needed | Dead: visits needed |
+|---|---:|---:|
+| none | 1,000 of 1,000 | 1,000 of 1,000 |
+| 1 | 238 of 1,000 | 973 of 1,000 |
+| 2 | 75 of 1,000 | 489 of 1,000 |
+| 3 | 57 of 1,000 | 370 of 1,000 |
+
+## 6. What if relatives lie?
+
+Nobody knows how many do. We guessed 3 in 100, and then tried up to 30 in 100, on 1,000 living and 1,000 dead people each.
+
+| Say a living person died / hide a death | Living: “you can close this file” | Living: visit needed | Dead: “keep paying” |
+|---|---:|---:|---:|
+| 3% / 5% | 0 of 1,000 | 5.5% | 2.8% |
+| 10% / 10% | 0 of 1,000 | 8.1% | 5.1% |
+| 20% / 20% | 1 of 1,000 | 10.9% | 12.3% |
+| 30% / 30% | 2 of 1,000 | 15.1% | 19.9% |
+
+If every relative lies and there is a certificate in her own name, the agent believes them: 20 of 100 such plots got through. A QR code may not help either: in 2021 [The Caravan](https://caravanmagazine.in/technology/india-birth-and-death-registrations-compromised-fake-entries-corrupt-official-database-for-200) reported fake certificates inside the official database. So the app will not close a file until an officer has confirmed the number with the registrar's office.
+
+## 7. What breaks without each safeguard?
+
+The same people each time, in a world where 1 relative in 10 lies and 1 word in 10 is garbled.
+
+| 2,000 living and 2,000 dead | Living: “you can close this file” | Living: visit needed | Dead: visit needed | Rang people who had said no |
+|---|---:|---:|---:|---:|
+| Everything on | 0 | 167 | 825 | 0 |
+| One person’s word can close a file | 10 | 161 | 376 | 0 |
+| Trusts any death record | 1 | 256 | 825 | 0 |
+| Does not read anything back | 0 | 184 | 828 | 0 |
+| Forgets what it was told | 0 | 149 | 780 | 627 |
+| All of these off | 54 | 185 | 341 | 439 |
+
+Needing two people protects the living. Comparing the death record saves them needless visits. Memory stops it ringing people who said no. Reading back changed little here, because made-up families speak clearly. We kept it because of tests 1 and 2.
+
+Run tests 5 to 7: `python experiments/what_if.py`
+
+## 8. 1,400 made-up cases, again and again
+
+After each set we fixed what it found, then made a new and harder one.
+
+|  | First version | Set 1 | Set 2 | Set 3 | Set 4 | Set 5 | Set 6 | Now |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Living, but “you can close this file” | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Living, but the advice leaned towards dead | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Calls misheard | 9 | 0 | 1 | 1 | 0 | 0 | 1 | 0 |
+| Broke a promise about calls | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Real deaths that needed a visit | 40 of 669 | 330 of 707 | 213 of 678 | 204 of 699 | 224 of 677 | 224 of 710 | 211 of 694 | 277 of 691 |
+
+In the newest set, two relatives of one living man both lied. They said there was a certificate, but none was on record, so the agent told the officer to ask for it, and his file stayed open. We count that as leaning towards dead.
+
+In that set 1 in 25 replies never came, because village lines drop: 411 calls broke off. We added this after hanging up on the agent ourselves, and it stopped the whole case. Now it rings once more, at another time of day.
+
+In set 1 a brother lied, and the wrong certificate carried her name, so the agent said her file could be closed. Now no single person's word can. In set 6 a son answered “He ha pased away” on a bad line, and “ha” is Hindi for yes. Now a yes counts only if nothing else is said that the agent cannot explain. We put a “yes” before 10,284 broken versions of “she has died”: the first rule believed 3,609, this one 5.
+
+We wrote these families, and they use phrases our word list knows. They test the agent's decisions, not how well it understands real speech. The last set was run with the word list alone. Run: `python experiments/investigations.py --stress fresh 1000`
+
+## 9. Does it understand what families say?
+
+520 Hindi sentences written by volunteers of the Tatoeba project, and 60 phone-style replies in Hindi, Hinglish and English that were never used to improve anything.
+
+| Who reads the reply | Sentences about a death: understood | Read as the opposite | Replies: handled right at once | Replies: wrong |
+|---|---:|---:|---:|---:|
+| Our word list | 16 of 22 | 0 of 520 | 53 of 60 | 1 of 60 |
+| The language model alone | 12 of 22 | 5 of 520 | 48 of 60 | 0 of 60 |
+| **Both must agree** | 8 of 22 | 0 of 520 | 47 of 60 | 0 of 60 |
+
+Each reader alone makes mistakes. Together they made none here, and they ask a second time more often. Run: `python experiments/understanding.py`
+
+**Broken lines.** “वो गुज़र गई हैं” (she has passed away) with one wrong letter looks like “she has gone somewhere”. We broke 53 death phrases in every one-letter and one-word way, 10,284 versions. At first 1,069 were read as living. Now 4 are. Run: `python experiments/garble.py`
+
+## 10. Replaying mistakes with TrajectDB
+
+We took 9 calls that an earlier version misheard and went back to the reply that went wrong. The earlier version got none right. This one gets all of them right. These are the calls we fixed it on, so this shows the fixes hold. Run: `python experiments/replay.py`
+
+## The automatic tests
+
+```
+pip install -r requirements-dev.txt
+python get_ready.py --light
+python -m pytest tests
+```
+
+They pass with and without the language model. Some experiments also need public data; each file in `experiments/` says which.
+
+**Future AGI's simulator:** `python package.py` makes `dist/still-here-agent.zip`. It answers `POST /chat` with `{"session_id", "message"}` on port 8080.
