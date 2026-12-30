@@ -1,0 +1,62 @@
+[
+ {
+  "set": "third",
+  "old_version": {
+   "calls": 24,
+   "right": 10,
+   "wrote_something_false": [],
+   "officer_must_visit": 12,
+   "lost_a_detail": 2
+  },
+  "first_time": {
+   "calls": 24,
+   "right": 11,
+   "wrote_something_false": [],
+   "officer_must_visit": 11,
+   "lost_a_detail": 2
+  },
+  "now": {
+   "calls": 24,
+   "right": 23,
+   "wrote_something_false": [],
+   "officer_must_visit": 1,
+   "lost_a_detail": 0
+  }
+ },
+ {
+  "set": "fourth",
+  "old_version": {
+   "calls": 30,
+   "right": 9,
+   "wrote_something_false": [],
+   "officer_must_visit": 19,
+   "lost_a_detail": 2
+  },
+  "first_time": {
+   "calls": 30,
+   "right": 21,
+   "wrote_something_false": [
+    "a prank"
+   ],
+   "officer_must_visit": 8,
+   "lost_a_detail": 0
+  },
+  "now": {
+   "calls": 30,
+   "right": 27,
+   "wrote_something_false": [],
+   "officer_must_visit": 3,
+   "lost_a_detail": 0
+  },
+  "compared_by_trajectdb": {
+   "pairs": 30,
+   "version_2": 0.3,
+   "version_3": 0.7,
+   "better": 14,
+   "worse": [
+    "a prank",
+    "the pensioner does not trust phones"
+   ]
+  }
+ }
+]
