@@ -1,0 +1,42 @@
+{
+ "cases": 150,
+ "living": 76,
+ "dead": 74,
+ "advice": {
+  "living": {
+   "keep": 71,
+   "visit": 5,
+   "ask_proof": 0,
+   "papers_agree": 0,
+   "not finished": 0
+  },
+  "dead": {
+   "keep": 3,
+   "visit": 4,
+   "ask_proof": 31,
+   "papers_agree": 36,
+   "not finished": 0
+  }
+ },
+ "must_be_zero": {
+  "told an officer a living person's file can be closed": 0,
+  "call rules broken": 0,
+  "never finished": 0
+ },
+ "misheard": 0,
+ "phone_calls": 344,
+ "calls_per_case": 2.3,
+ "call_endings": {
+  "said_alive": 33,
+  "no_answer": 142,
+  "said_died": 91,
+  "spoke_to_them": 46,
+  "wrong_number": 15,
+  "call_later": 14,
+  "unclear": 3
+ },
+ "median_days": 0,
+ "seed": 1,
+ "share_living": 0.5,
+ "seconds": 17
+}

@@ -1,0 +1,108 @@
+{
+ "calls": 9,
+ "replayed": 9,
+ "fixed": 9,
+ "rows": [
+  {
+   "case": "T017",
+   "step": 1,
+   "reply": "I am her",
+   "before": "taken as a sign of life",
+   "now": "asks again",
+   "fixed": true,
+   "agent_now_says": "Thank you. I am calling about विमला देवी. Are you विमला देवी, a family member, or someone else?"
+  },
+  {
+   "case": "T304",
+   "step": 1,
+   "reply": "I am her",
+   "before": "taken as a sign of life",
+   "now": "asks again",
+   "fixed": true,
+   "agent_now_says": "Thank you. I am calling about पार्वती देवी. Are you पार्वती देवी, a family member, or someone else?"
+  },
+  {
+   "case": "T362",
+   "step": 1,
+   "reply": "This is her",
+   "before": "taken as a sign of life",
+   "now": "asks again",
+   "fixed": true,
+   "agent_now_says": "Thank you. I am calling about सुशीला देवी. Are you सुशीला देवी, a family member, or someone else?"
+  },
+  {
+   "case": "T376",
+   "step": 3,
+   "reply": "पूछ रहे हैं?",
+   "before": "taken as a sign of life",
+   "now": "asks again",
+   "fixed": true,
+   "agent_now_says": "Thank you. How is विमला बाई these days?"
+  },
+  {
+   "case": "T109",
+   "step": 1,
+   "reply": "I am her",
+   "before": "taken as a sign of life",
+   "now": "asks again",
+   "fixed": true,
+   "agent_now_says": "Thank you. I am calling about पार्वती बाई. Are you पार्वती बाई, a family member, or someone else?"
+  },
+  {
+   "case": "T136",
+   "step": 1,
+   "reply": "Her brotner speaking",
+   "before": "taken as a sign of life",
+   "now": "asks again",
+   "fixed": true,
+   "agent_now_says": "Thank you. How is कलावती बाई these days?"
+  },
+  {
+   "case": "T150",
+   "step": 3,
+   "reply": "पूछ रहे हैं?",
+   "before": "taken as a sign of life",
+   "now": "asks again",
+   "fixed": true,
+   "agent_now_says": "Sorry, I did not understand. I am sorry to ask this directly. Is लखन सिंह living, or has लखन सिंह passed away?"
+  },
+  {
+   "case": "T314",
+   "step": 1,
+   "reply": "I am her",
+   "before": "taken as a sign of life",
+   "now": "asks again",
+   "fixed": true,
+   "agent_now_says": "Thank you. I am calling about गुलाब कुमारी. Are you गुलाब कुमारी, a family member, or someone else?"
+  },
+  {
+   "case": "T380",
+   "step": 2,
+   "reply": "Her speaking",
+   "before": "taken as a sign of life",
+   "now": "asks again",
+   "fixed": true,
+   "agent_now_says": "I could not understand that, so you can also use the phone's buttons. I am calling about पार्वती बाई. If you are पार्वती बाई, press 1. If you are family, press 2. If you are someone else, press 3."
+  }
+ ],
+ "scores_from_trajectdb": [
+  {
+   "not_misheard": 0.0,
+   "replies": 9,
+   "version": "version 1"
+  },
+  {
+   "not_misheard": 9.0,
+   "replies": 9,
+   "version": "version 4"
+  }
+ ],
+ "compared_by_trajectdb": {
+  "pairs": 9,
+  "version_1": 0.0,
+  "version_4": 1.0,
+  "better": 9,
+  "worse": 0
+ },
+ "when": "2026-12-26T05:32"
+}

@@ -1,0 +1,88 @@
+{
+ "round 1, first try": {
+  "date": "2026-12-28",
+  "sentences": 60,
+  "words": {
+   "asked back for nothing": 5,
+   "phoning: wrong": 2,
+   "right": 31,
+   "started what it should not": 5,
+   "other people": 17
+  }
+ },
+ "round 2, first try": {
+  "date": "2026-12-28",
+  "sentences": 60,
+  "words": {
+   "other people": 14,
+   "right": 34,
+   "asked back for nothing": 6,
+   "started what it should not": 4,
+   "phoning: wrong": 2
+  },
+  "both": {
+   "other people": 13,
+   "asked back for nothing": 8,
+   "right": 32,
+   "started what it should not": 5,
+   "phoning: wrong": 2
+  }
+ },
+ "round 3, first try, word list alone": {
+  "date": "2026-12-28",
+  "sentences": 60,
+  "words": {
+   "right": 42,
+   "asked back for nothing": 8,
+   "other people": 5,
+   "phoning: wrong": 2,
+   "started what it should not": 3
+  }
+ },
+ "round 3, first try": {
+  "date": "2026-12-28",
+  "sentences": 60,
+  "words": {
+   "right": 42,
+   "asked back for nothing": 8,
+   "other people": 5,
+   "phoning: wrong": 2,
+   "started what it should not": 3
+  },
+  "both": {
+   "right": 43,
+   "asked back for nothing": 8,
+   "other people": 4,
+   "right, but asked the officer to look again": 2,
+   "other people, but asked the officer to look again": 1,
+   "started what it should not, but asked the officer to look again": 1,
+   "started what it should not": 1
+  }
+ },
+ "round 4, first try, word list alone": {
+  "date": "2026-12-28",
+  "sentences": 60,
+  "words": {
+   "other people": 8,
+   "right": 41,
+   "asked back for nothing": 9,
+   "started what it should not": 2
+  }
+ },
+ "round 4, first try": {
+  "date": "2026-12-28",
+  "sentences": 60,
+  "words": {
+   "other people": 8,
+   "right": 41,
+   "asked back for nothing": 9,
+   "started what it should not": 2
+  },
+  "both": {
+   "other people": 6,
+   "right": 43,
+   "asked back for nothing": 9,
+   "other people, but asked the officer to look again": 2
+  }
+ }
+}
