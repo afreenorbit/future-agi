@@ -1,0 +1,9 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+PLAN.md
+# The Tests page needs these, whatever a folder above says
+!results/

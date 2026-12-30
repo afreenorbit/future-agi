@@ -1,0 +1,10 @@
+# Only for a call with a voice to a second phone. The app works without these.
+-r requirements.txt
+espeakng-loader==0.2.4
+faster-whisper==1.2.1
+numpy==2.5.5
+onnxruntime==1.32.0
+# The two below are used once, by "python get_ready.py --voice", and can be removed afterwards.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0
+transformers==5.27.1
