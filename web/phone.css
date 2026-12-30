@@ -1,0 +1,19 @@
+/* The family's phone. One screen, big enough for a thumb and readable from across a room. */
+body.phone { background: #17212b; color: #fff; min-height: 100dvh; margin: 0; display: grid; place-items: center }
+#screen { width: min(440px, 100%); min-height: min(860px, 100dvh); box-sizing: border-box; padding: 9vh 26px 34px; display: grid; grid-template-rows: auto 1fr auto; gap: 24px; text-align: center }
+#screen h1 { font-size: 40px; margin: 0; color: #fff } #screen p { margin: 0 } #screen .soft { color: #b9c5cc }
+#screen button { border: 0; font: inherit; font-weight: 600; min-height: 60px; border-radius: 14px; cursor: pointer }
+#screen button:focus-visible { outline: 3px solid #fff; outline-offset: 3px }
+#screen .start { background: #fff; color: #17212b; width: 100%; font-size: 19px }
+.calling { display: grid; gap: 10px; align-content: start } #screen .calling .who { display: block; font: 46px/1.25 Tiro, serif }
+.pick { display: flex; justify-content: space-between; padding: 0 10px }
+#screen .pick button { width: 118px; min-height: 118px; border-radius: 50%; color: #fff; font-size: 18px }
+#screen .yes { background: #1f8a5b } #screen .no { background: #c0392b; color: #fff } .ringing .yes { animation: throb 1.1s ease-in-out infinite }
+@keyframes throb { 50% { transform: scale(1.09) } }
+.talk { display: grid; gap: 18px; align-content: center } .now { font-weight: 600; font-size: 19px; min-height: 1.5em } .now.mic { color: #8fe3bb }
+.level { height: 8px; border-radius: 4px; background: #33424d; overflow: hidden } .level i { display: block; height: 100%; width: 0; background: #8fe3bb; transition: width .08s linear }
+.words { font-size: 25px; line-height: 1.5 } .words small { display: block; font-size: 16px; color: #b9c5cc; margin-top: 10px } .heard { background: #24323d; border-radius: 12px; padding: 12px 16px; font-size: 19px }
+.pad { display: grid; gap: 14px } .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px } .keys button { background: #2c3c48; color: #fff; font-size: 30px; min-height: 74px } .keys button:active { background: #47606f }
+.keys button:disabled { opacity: .35; cursor: default } .pad .no { width: 100%; font-size: 19px }
+.type { display: flex; gap: 10px } .type input { flex: 1; min-width: 0; border: 0; border-radius: 12px; padding: 0 16px; font: inherit; min-height: 56px } .type button { background: #fff; color: #17212b; padding: 0 20px }
+@media (prefers-reduced-motion: reduce) { .ringing .yes { animation: none } }
