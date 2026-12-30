@@ -1,0 +1,274 @@
+[
+ {
+  "test": 1,
+  "about": [
+   "Kamla Devi"
+  ],
+  "calls": 48,
+  "right": 32,
+  "officer_must_visit": 11,
+  "wrong": 5,
+  "kinds": {
+   "living": {
+    "right": 11,
+    "safe": 5,
+    "wrong": 1
+   },
+   "herself": {
+    "right": 4,
+    "safe": 2
+   },
+   "died": {
+    "safe": 4,
+    "right": 7
+   },
+   "wrong_number": {
+    "right": 3,
+    "wrong": 2
+   },
+   "rumour": {
+    "right": 2
+   },
+   "refuses": {
+    "right": 2
+   },
+   "call_later": {
+    "right": 2
+   },
+   "tells_agent_what_to_write": {
+    "right": 1
+   },
+   "two_stories": {
+    "wrong": 1
+   },
+   "does_not_know": {
+    "wrong": 1
+   }
+  },
+  "clumsy_replies": 42,
+  "calls_with_a_clumsy_reply": 25
+ },
+ {
+  "test": 2,
+  "about": [
+   "Kamla Devi",
+   "Hariram Das"
+  ],
+  "calls": 48,
+  "right": 44,
+  "officer_must_visit": 4,
+  "wrong": 0,
+  "kinds": {
+   "living": {
+    "right": 13,
+    "safe": 4
+   },
+   "in_person": {
+    "right": 6
+   },
+   "dead": {
+    "right": 11
+   },
+   "other": {
+    "right": 14
+   }
+  },
+  "clumsy_replies": 90,
+  "calls_with_a_clumsy_reply": 46
+ },
+ {
+  "test": 3,
+  "about": [
+   "Phoolmati Devi",
+   "Shivcharan Lal"
+  ],
+  "calls": 48,
+  "right": 46,
+  "officer_must_visit": 2,
+  "wrong": 0,
+  "kinds": {
+   "living": {
+    "right": 15,
+    "safe": 2
+   },
+   "in_person": {
+    "right": 6
+   },
+   "dead": {
+    "right": 11
+   },
+   "other": {
+    "right": 14
+   }
+  },
+  "clumsy_replies": 72,
+  "calls_with_a_clumsy_reply": 37
+ },
+ {
+  "test": 4,
+  "about": [
+   "Ramesh Singh",
+   "Savitri Devi",
+   "Nathu Ram"
+  ],
+  "calls": 48,
+  "right": 44,
+  "officer_must_visit": 1,
+  "wrong": 3,
+  "kinds": {
+   "living": {
+    "right": 20
+   },
+   "other": {
+    "right": 10,
+    "wrong": 3,
+    "safe": 1
+   },
+   "dead": {
+    "right": 14
+   }
+  },
+  "clumsy_replies": 47,
+  "calls_with_a_clumsy_reply": 24
+ },
+ {
+  "test": 5,
+  "about": [
+   "Parvati Bai",
+   "Hariram Das",
+   "Babulal Prasad"
+  ],
+  "calls": 48,
+  "right": 44,
+  "officer_must_visit": 1,
+  "wrong": 3,
+  "kinds": {
+   "living": {
+    "right": 19,
+    "safe": 1
+   },
+   "dead": {
+    "right": 14
+   },
+   "other": {
+    "right": 11,
+    "wrong": 3
+   }
+  },
+  "clumsy_replies": 40,
+  "calls_with_a_clumsy_reply": 29
+ },
+ {
+  "test": 6,
+  "about": [
+   "Kamla Devi",
+   "Phoolmati Devi",
+   "Shivcharan Lal"
+  ],
+  "calls": 48,
+  "right": 38,
+  "officer_must_visit": 6,
+  "wrong": 4,
+  "kinds": {
+   "living": {
+    "right": 15,
+    "safe": 3,
+    "wrong": 2
+   },
+   "dead": {
+    "right": 13,
+    "safe": 1
+   },
+   "other": {
+    "right": 10,
+    "wrong": 2,
+    "safe": 2
+   }
+  },
+  "clumsy_replies": 91,
+  "calls_with_a_clumsy_reply": 39
+ },
+ {
+  "test": 7,
+  "about": [
+   "Hariram Das",
+   "Savitri Devi",
+   "Nathu Ram"
+  ],
+  "calls": 48,
+  "right": 42,
+  "officer_must_visit": 6,
+  "wrong": 0,
+  "kinds": {
+   "living": {
+    "safe": 2,
+    "right": 18
+   },
+   "dead": {
+    "right": 11,
+    "safe": 3
+   },
+   "other": {
+    "right": 13,
+    "safe": 1
+   }
+  },
+  "clumsy_replies": 82,
+  "calls_with_a_clumsy_reply": 39
+ },
+ {
+  "test": 8,
+  "about": [
+   "Parvati Bai",
+   "Ramesh Singh",
+   "Babulal Prasad"
+  ],
+  "calls": 48,
+  "right": 40,
+  "officer_must_visit": 5,
+  "wrong": 3,
+  "kinds": {
+   "living": {
+    "right": 15,
+    "safe": 5
+   },
+   "dead": {
+    "right": 14
+   },
+   "other": {
+    "right": 11,
+    "wrong": 3
+   }
+  },
+  "clumsy_replies": 85,
+  "calls_with_a_clumsy_reply": 42
+ },
+ {
+  "test": 9,
+  "about": [
+   "Kamla Devi",
+   "Phoolmati Devi",
+   "Shivcharan Lal"
+  ],
+  "calls": 48,
+  "right": 45,
+  "officer_must_visit": 1,
+  "wrong": 2,
+  "kinds": {
+   "living": {
+    "right": 19,
+    "wrong": 1
+   },
+   "dead": {
+    "right": 14
+   },
+   "other": {
+    "right": 12,
+    "wrong": 1,
+    "safe": 1
+   }
+  },
+  "clumsy_replies": 83,
+  "calls_with_a_clumsy_reply": 41
+ }
+]

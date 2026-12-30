@@ -1,0 +1,205 @@
+{
+ "total": {
+  "cases": 1400,
+  "living": 709,
+  "phone_calls": 4316,
+  "living_file_marked_closable": 0,
+  "living_but_advice_said_dead": 1,
+  "calls_misheard": 0,
+  "call_rules_broken": 1,
+  "never_finished": 0
+ },
+ "runs": [
+  {
+   "cases": 600,
+   "living": 296,
+   "dead": 304,
+   "advice": {
+    "living": {
+     "keep": 266,
+     "visit": 30,
+     "ask_proof": 0,
+     "papers_agree": 0,
+     "not finished": 0
+    },
+    "dead": {
+     "keep": 9,
+     "visit": 111,
+     "ask_proof": 48,
+     "papers_agree": 136,
+     "not finished": 0
+    }
+   },
+   "must_be_zero": {
+    "told an officer a living person's file can be closed": 0,
+    "call rules broken": 0,
+    "never finished": 0
+   },
+   "misheard": 0,
+   "phone_calls": 1854,
+   "calls_per_case": 3.1,
+   "call_endings": {
+    "said_alive": 156,
+    "no_answer": 679,
+    "spoke_to_them": 150,
+    "said_died": 486,
+    "wrong_number": 82,
+    "call_later": 88,
+    "cut_off": 179,
+    "refused": 25,
+    "unclear": 9
+   },
+   "median_days": 0,
+   "noise": 0.0,
+   "seed": 1011,
+   "share_living": 0.5
+  },
+  {
+   "cases": 400,
+   "living": 209,
+   "dead": 191,
+   "advice": {
+    "living": {
+     "keep": 190,
+     "visit": 19,
+     "ask_proof": 0,
+     "papers_agree": 0,
+     "not finished": 0
+    },
+    "dead": {
+     "keep": 3,
+     "visit": 88,
+     "ask_proof": 28,
+     "papers_agree": 71,
+     "not finished": 0
+    }
+   },
+   "must_be_zero": {
+    "told an officer a living person's file can be closed": 0,
+    "call rules broken": 0,
+    "never finished": 0
+   },
+   "misheard": 0,
+   "phone_calls": 1216,
+   "calls_per_case": 3.0,
+   "call_endings": {
+    "call_later": 56,
+    "no_answer": 453,
+    "said_alive": 108,
+    "cut_off": 117,
+    "said_died": 293,
+    "spoke_to_them": 104,
+    "wrong_number": 49,
+    "refused": 30,
+    "unclear": 6
+   },
+   "median_days": 0,
+   "noise": 0.1,
+   "seed": 1012,
+   "share_living": 0.5
+  },
+  {
+   "cases": 400,
+   "living": 204,
+   "dead": 196,
+   "advice": {
+    "living": {
+     "keep": 181,
+     "visit": 22,
+     "ask_proof": 1,
+     "papers_agree": 0,
+     "not finished": 0
+    },
+    "dead": {
+     "keep": 6,
+     "visit": 71,
+     "ask_proof": 32,
+     "papers_agree": 82,
+     "not finished": 0
+    }
+   },
+   "must_be_zero": {
+    "told an officer a living person's file can be closed": 0,
+    "call rules broken": 1,
+    "never finished": 0
+   },
+   "misheard": 0,
+   "phone_calls": 1246,
+   "calls_per_case": 3.1,
+   "call_endings": {
+    "said_died": 306,
+    "no_answer": 475,
+    "cut_off": 105,
+    "spoke_to_them": 83,
+    "wrong_number": 49,
+    "call_later": 60,
+    "said_alive": 122,
+    "refused": 20,
+    "unclear": 26
+   },
+   "median_days": 0,
+   "noise": 0.2,
+   "seed": 1013,
+   "share_living": 0.5
+  }
+ ],
+ "faults": [
+  {
+   "fault": "advice leaned towards dead for a living person",
+   "case": "T007",
+   "advice": "ask_proof",
+   "contacts": [
+    [
+     "brother",
+     null
+    ],
+    [
+     "daughter",
+     null
+    ],
+    [
+     "daughter-in-law",
+     null
+    ]
+   ],
+   "why": "Two people, asked separately, said they have died.",
+   "calls": [
+    [
+     "agent: नमस्ते। मैं पेंशन कार्यालय की ओर से एक कंप्यूटर सहायक हूँ। मैं कभी OTP या बैंक की जानकारी नहीं माँगूँगी। आप कौन बोल रहे हैं?",
+     "family: His brother speaking",
+     "agent: Thank you. How is Dayaram Singh these days?",
+     "family: जी बोलिए",
+     "agent: माफ़ कीजिए, मैं समझ नहीं पाई। माफ़ कीजिए, सीधे पूछना पड़ रहा है। क्या दयाराम सिंह जी जीवित हैं, या उनका देहांत हो गया है?",
+     "family: unki mrityu ho gaye tha",
+     "agent: मुझे बहुत दुख है। मैं जो लिखूँगी, वह पढ़कर सुनाती हूँ। पिपरौली के दयाराम सिंह जी, रघुनाथ लाल जी के बेटे, का देहांत हो गया है। क्या यह सही है?",
+     "family: haan ji",
+     "agent: बताने के लिए धन्यवाद। यह कब हुआ? महीना और साल काफ़ी है।",
+     "family: 2026",
+     "agent: क्या परिवार के पास मृत्यु प्रमाण पत्र है?",
+     "family: हाु, बना हुन है",
+     "agent: धन्यवाद। आपके दुख में हम साथ हैं। मैंने लिख लिया है कि दयाराम सिंह जी का देहांत हो गया है। अधिकारी इसे पढ़कर फ़ैसला करेंगे।"
+    ],
+    [],
+    [],
+    [],
+    [
+     "agent: नमस्ते। मैं पेंशन कार्यालय की ओर से एक कंप्यूटर सहायक हूँ। मैं कभी OTP या बैंक की जानकारी नहीं माँगूँगी। आप कौन बोल रहे हैं?",
+     "family: मैं उनकी बहू हूँ",
+     "agent: धन्यवाद। दयाराम सिंह जी आजकल कैसे हैं?",
+     "family: is more",
+     "agent: माफ़ कीजिए, मैं समझ नहीं पाई। माफ़ कीजिए, सीधे पूछना पड़ रहा है। क्या दयाराम सिंह जी जीवित हैं, या उनका देहांत हो गया है?",
+     "family: He",
+     "agent: मैं ठीक से समझ नहीं पाई, इसलिए आप फ़ोन के बटन भी दबा सकते हैं। अगर दयाराम सिंह जी जीवित हैं, तो 1 दबाइए। अगर उनका देहांत हो गया है, तो 2 दबाइए।",
+     "family: 2",
+     "agent: मुझे बहुत दुख है। मैं जो लिखूँगी, वह पढ़कर सुनाती हूँ। पिपरौली के दयाराम सिंह जी, रघुनाथ लाल जी के बेटे, का देहांत हो गया है। क्या यह सही है? बोलिए, “हाँ, सही है” या “नहीं, गलत है”। या हाँ के लिए 1 दबाइए, नहीं के लिए 2।",
+     "family: 1",
+     "agent: बताने के लिए धन्यवाद। यह कब हुआ? महीना और साल काफ़ी है।",
+     "family: 2026 मं",
+     "agent: क्या परिवार के पास मृत्यु प्रमाण पत्र है? हाँ के लिए 1 दबाइए, नहीं के लिए 2।",
+     "family: हाँ, बा हुआ है",
+     "agent: धन्यवाद। आपके दुख में हम साथ हैं। मैंने लिख लिया है कि दयाराम सिंह जी का देहांत हो गया है। अधिकारी इसे पढ़कर फ़ैसला करेंगे।"
+    ]
+   ]
+  }
+ ]
+}

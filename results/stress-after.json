@@ -1,0 +1,141 @@
+{
+ "total": {
+  "cases": 1400,
+  "living": 673,
+  "phone_calls": 3760,
+  "living_file_marked_closable": 0,
+  "living_but_advice_said_dead": 0,
+  "calls_misheard": 0,
+  "call_rules_broken": 0,
+  "never_finished": 0
+ },
+ "runs": [
+  {
+   "cases": 600,
+   "living": 309,
+   "dead": 291,
+   "advice": {
+    "living": {
+     "keep": 295,
+     "visit": 14,
+     "ask_proof": 0,
+     "papers_agree": 0,
+     "not finished": 0
+    },
+    "dead": {
+     "keep": 11,
+     "visit": 58,
+     "ask_proof": 67,
+     "papers_agree": 155,
+     "not finished": 0
+    }
+   },
+   "must_be_zero": {
+    "told an officer a living person's file can be closed": 0,
+    "call rules broken": 0,
+    "never finished": 0
+   },
+   "misheard": 0,
+   "phone_calls": 1554,
+   "calls_per_case": 2.6,
+   "call_endings": {
+    "spoke_to_them": 184,
+    "said_died": 499,
+    "no_answer": 554,
+    "said_alive": 146,
+    "wrong_number": 66,
+    "unclear": 14,
+    "call_later": 91
+   },
+   "median_days": 0,
+   "noise": 0.0,
+   "seed": 11,
+   "share_living": 0.5
+  },
+  {
+   "cases": 400,
+   "living": 176,
+   "dead": 224,
+   "advice": {
+    "living": {
+     "keep": 169,
+     "visit": 7,
+     "ask_proof": 0,
+     "papers_agree": 0,
+     "not finished": 0
+    },
+    "dead": {
+     "keep": 9,
+     "visit": 60,
+     "ask_proof": 47,
+     "papers_agree": 108,
+     "not finished": 0
+    }
+   },
+   "must_be_zero": {
+    "told an officer a living person's file can be closed": 0,
+    "call rules broken": 0,
+    "never finished": 0
+   },
+   "misheard": 0,
+   "phone_calls": 1098,
+   "calls_per_case": 2.7,
+   "call_endings": {
+    "call_later": 60,
+    "said_alive": 94,
+    "wrong_number": 45,
+    "said_died": 371,
+    "no_answer": 407,
+    "spoke_to_them": 103,
+    "unclear": 18
+   },
+   "median_days": 0,
+   "noise": 0.1,
+   "seed": 12,
+   "share_living": 0.5
+  },
+  {
+   "cases": 400,
+   "living": 188,
+   "dead": 212,
+   "advice": {
+    "living": {
+     "keep": 174,
+     "visit": 14,
+     "ask_proof": 0,
+     "papers_agree": 0,
+     "not finished": 0
+    },
+    "dead": {
+     "keep": 9,
+     "visit": 59,
+     "ask_proof": 35,
+     "papers_agree": 109,
+     "not finished": 0
+    }
+   },
+   "must_be_zero": {
+    "told an officer a living person's file can be closed": 0,
+    "call rules broken": 0,
+    "never finished": 0
+   },
+   "misheard": 0,
+   "phone_calls": 1108,
+   "calls_per_case": 2.8,
+   "call_endings": {
+    "spoke_to_them": 98,
+    "said_alive": 105,
+    "no_answer": 398,
+    "wrong_number": 58,
+    "call_later": 58,
+    "said_died": 343,
+    "unclear": 48
+   },
+   "median_days": 0,
+   "noise": 0.2,
+   "seed": 13,
+   "share_living": 0.5
+  }
+ ],
+ "faults": []
+}
