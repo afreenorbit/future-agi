@@ -751,12 +751,18 @@ def omega_program() -> Path:
     return one if one.exists() and one.stat().st_mtime >= max(p.stat().st_mtime for p in parts) else OMEGA / "desk.ts"
 
 
+def omega_env(worker: str) -> dict:
+    """Two of Omega's agents read what people said. Whatever is set on this computer, Omega may send none of that out, only the names of its steps, the times and the tokens."""
+    return os.environ | {"STILLHERE_URL": f"http://127.0.0.1:{os.environ.get('PORT', '8090')}", "STILLHERE_WORKER": worker, "STILLHERE_RUNS": str(mem.HOME / "omega.sqlite"),
+                         "NODE_NO_WARNINGS": "1", "FI_PROJECT_NAME": record.PROJECT, "OMEGA_FI_CAPTURE_CONTENT": "off"}
+
+
 def keep_omega(desk: Desk, stop: threading.Event) -> None:
     """Runs Omega next to the app, and starts it again whenever it is gone. It goes on where it was: its own file says where."""
     node = omega_ready()
     if not node or os.environ.get("STILLHERE_OMEGA") == "0":
         return
-    env = os.environ | {"STILLHERE_URL": f"http://127.0.0.1:{os.environ.get('PORT', '8090')}", "STILLHERE_WORKER": desk.jobs.worker, "STILLHERE_RUNS": str(mem.HOME / "omega.sqlite"), "NODE_NO_WARNINGS": "1", "FI_PROJECT_NAME": record.PROJECT}
+    env = omega_env(desk.jobs.worker)
     p = None
     with open(mem.HOME / "omega.log", "a", encoding="utf-8") as log:
         while not stop.wait(0.3):

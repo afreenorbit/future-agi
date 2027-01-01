@@ -15,7 +15,8 @@
  * Every step is saved in omega.sqlite before the next one starts. If this process or the whole computer stops, the next start goes on from
  * the last saved step of every person. The step that was running is asked for once more, so every step on the other side can be asked for twice.
  *
- * Omega only sees case numbers. The exceptions are the two agents: they need the officer's words, or a call. So they run without any tracing.
+ * Omega only sees case numbers. The exceptions are the two agents: they need the officer's words, or a call. Of what they do, only the names of the steps, the times and the
+ * number of tokens may go to Future AGI, never a word. ../stillhere/app.py sees to that (OMEGA_FI_CAPTURE_CONTENT).
  */
 import {
   agentStep, approvalStep, createOmega, createWorkflowCheckpointer, defineWorkflow, inputStep, outputStep, SqliteWorkflowRunStore, tool, toolStep, waitStep, workflowEdge,
@@ -169,7 +170,7 @@ async function look_around(): Promise<void> {
   const now = await ask("open");
   if (now.model && !warm && !now.jobs.length && now.line_free) {           // the model is slow the first time it sees its instructions, so show them to it before the officer needs it
     warm = true;
-    createOmega({ trace: quiet, providers: [gemma(now.model)] }).runWorkflow(readOnce({ wants: ["yes", "no"] }), { ask: "Check everyone" }).catch(() => {});
+    createOmega({ trace: quiet, autoTracing: false, providers: [gemma(now.model)] } as any).runWorkflow(readOnce({ wants: ["yes", "no"] }), { ask: "Check everyone" }).catch(() => {});
   }
   for (const j of now.jobs) {
     const name = `job:${j.job}`, t = await recall(name), input = { job: j.job };
@@ -189,6 +190,7 @@ async function look_around(): Promise<void> {
   }
   if (now.look) {
     const name = `call:${now.look}`, t = await recall(name), input = { call: now.look };
+    parents.set(name, now.look_parent);
     if (!t.busy && (noChecker || t.fails > 4)) {                            // half a minute of trying. The job must not hang on a doubt
       if (!noChecker) say("The checker does not answer. Calls are not read a second time from here on.");
       noChecker = true;

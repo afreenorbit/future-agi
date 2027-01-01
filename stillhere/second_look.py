@@ -4,7 +4,8 @@ While the agent talks, it wants an answer, and it can talk itself into believing
 everything. The checker reads the whole call afterwards and answers one question: who was speaking? It can only add doubt. When it does, that
 call alone settles nothing any more: the agent asks somebody else, or an officer goes there. It cannot make a file easier to close.
 
-The language model runs on this computer, and this agent leaves no trace outside it, because it reads what a family said.
+The language model runs on this computer. This agent reads what a family said, so none of that may leave it: Future AGI only gets to know that
+it ran, how long it took, and whether it had a doubt.
 """
 
 from __future__ import annotations

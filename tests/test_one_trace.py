@@ -104,3 +104,28 @@ def test_omega_is_told_the_same_place_after_a_stop(tmp_path, sent):
     after = desk(tmp_path / "a.db", db).jobs.open()
     assert before["cases"][0]["parent"] == after["cases"][0]["parent"] and len(before["cases"][0]["parent"]["spanId"]) == 16
     assert before["jobs"][0]["parent"]["traceId"] == before["cases"][0]["parent"]["traceId"] and before["jobs"][0]["parent"]["sampled"]
+
+
+def test_the_checker_hangs_on_the_person_whose_call_it_reads(sent, monkeypatch):
+    d = desk(":memory:", memory.InProcess())
+    monkeypatch.setattr(d, "reader_address", lambda: "http://127.0.0.1:1")
+    start(d, "Kamla Devi")
+    d.jobs.records("101")
+    d.jobs.ring("101", 0)
+    while d.live:
+        d.jobs.spoke = 0
+        d.jobs.tick()
+    now = d.jobs.open()
+    if now["look"]:                                                 # the made-up family gave an answer that something hangs on
+        assert now["look_parent"] == d.jobs.parent(d.jobs.one(1), "101")
+        d.jobs.finished_call(now["look"])
+        d.jobs.second_look(now["look"], '{"speaker": "A"}')
+        look = next(s for s in sent() if s.name == "second_agent_reads_the_call")
+        assert f"{look.parent.span_id:016x}" == now["look_parent"]["spanId"] and look.attributes["stillhere.doubt"] is False
+    assert d.jobs.open()["look_parent"] is None
+
+
+def test_no_setting_makes_omega_send_what_people_said(monkeypatch):
+    from stillhere.app import omega_env
+    monkeypatch.setenv("OMEGA_FI_CAPTURE_CONTENT", "true")
+    assert omega_env("w")["OMEGA_FI_CAPTURE_CONTENT"] == "off"

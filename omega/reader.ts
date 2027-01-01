@@ -23,7 +23,7 @@ export const reader = (form: Form): any =>
 const slot = Number(process.env.STILLHERE_READER_SLOT ?? 5);
 const ownSlot = (url: any, init: any) => fetch(url, { ...init, signal: AbortSignal.timeout(60_000), body: JSON.stringify({ ...JSON.parse(init.body), id_slot: slot, cache_prompt: true, max_tokens: 400, chat_template_kwargs: { enable_thinking: false } }) });
 export const gemma = (address: string): any => chatCompletionsModel({ id: "gemma", model: "gemma", baseUrl: `${address}/v1`, nativeStructuredOutput: true, fetch: ownSlot } as any);
-/** The officer's words may hold names, so this agent leaves no trace anywhere. */
+/** The officer's words may hold names, so Omega keeps no record of this agent here. Future AGI gets its steps, times and tokens, and none of the words. */
 export const quiet: any = { record() {} };
 
 /** One sentence, on its own. */

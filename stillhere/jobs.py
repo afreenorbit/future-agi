@@ -163,7 +163,8 @@ class Jobs:
         mine = {c for j in running for c in j["cases"]}
         rows = [r for r in self.desk.queue() if r["id"] in mine] if mine else []
         real = any(s["practice"] is None for s in self.desk.live.values())            # the model has one thing to do first: answer a person who is waiting on the phone
-        return {"now": self.desk.now().isoformat(), "model": self.desk.reader_address(), "look": None if real else next((c["id"] for c in self.unread()), None), "line_free": not self.desk.live, "talking": [s["case"] for s in self.desk.live.values()], "jobs": [{"job": j["id"], "status": j["status"], "all_seen": self.all_seen(j), "parent": self.parent(j)} for j in jobs],
+        look = None if real else next(iter(self.unread()), None)
+        return {"now": self.desk.now().isoformat(), "model": self.desk.reader_address(), "look": look and look["id"], "look_parent": next((self.parent(j, look["case_id"]) for j in running if look and look["case_id"] in j["cases"]), None), "line_free": not self.desk.live, "talking": [s["case"] for s in self.desk.live.values()], "jobs": [{"job": j["id"], "status": j["status"], "all_seen": self.all_seen(j), "parent": self.parent(j)} for j in jobs],
                 "cases": [{"case": r["id"], "status": r["status"], "calls": len(self.store.calls(r["id"])), "answered": self.can_be_phoned(r["id"]), "may_call": r["id"] in calls, "parent": next((self.parent(j, r["id"]) for j in running if r["id"] in j["cases"]), None)} for r in rows]}
 
     def can_be_phoned(self, case_id: str) -> bool:
