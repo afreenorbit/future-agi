@@ -105,3 +105,10 @@ def test_the_page_can_be_told_no(web):
     assert web.post("/api/cases/101/start").status_code == 409
     r = web.post("/api/cases/101/decide", json={"decision": "close", "reason": "paper", "officer": "Asha Verma"})
     assert r.status_code == 422 and web.get("/api/cases/101").json().get("decision") is None
+
+
+def test_the_front_page_has_everything_it_shows():
+    """web/app.js reads these parts of data/reported.json. Some are written by hand, and a new run of experiments/reported.py must not lose them."""
+    d = json.loads((Path(__file__).resolve().parents[1] / "data/reported.json").read_text(encoding="utf-8"))
+    assert {"haryana", "numbers", "audits", "rule", "reports"} <= set(d) and d["rule"]["text"] and len(d["reports"]) > 4
+    assert all(x["url"].startswith("https://") and x["outlet"] for x in [d["haryana"], d["rule"], *d["numbers"], *d["audits"], *d["reports"]])

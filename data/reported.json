@@ -9,6 +9,12 @@
  },
  "numbers": [
   {
+   "big": "3.29 lakh",
+   "text": "old-age and widow pensions were stopped in Haryana in three years because the records said “dead”: 277,115 and 52,479. Several thousand of these people were living.",
+   "outlet": "Al Jazeera, citing the state assembly",
+   "url": "https://www.aljazeera.com/economy/2024/1/25/in-india-an-algorithm-declares-them-dead-they-have-to-prove-theyre"
+  },
+  {
    "big": "Over 1 lakh",
    "text": "of the 2.97 lakh pensioners Rajasthan had declared dead were marked wrongly, by a newspaper's own estimate in 2016.",
    "outlet": "Scroll, citing Dainik Bhaskar",
@@ -42,6 +48,10 @@
     {
      "supports": "doubt",
      "kind": "no_proof"
+    },
+    {
+     "supports": "nothing",
+     "kind": "no_reporter"
     }
    ],
    "doubt_from_records": true,
@@ -61,6 +71,10 @@
     {
      "supports": "doubt",
      "kind": "no_proof"
+    },
+    {
+     "supports": "nothing",
+     "kind": "no_reporter"
     }
    ],
    "doubt_from_records": true,
@@ -80,6 +94,10 @@
     {
      "supports": "doubt",
      "kind": "no_proof"
+    },
+    {
+     "supports": "nothing",
+     "kind": "no_reporter"
     }
    ],
    "doubt_from_records": true,
@@ -99,6 +117,10 @@
     {
      "supports": "doubt",
      "kind": "no_proof"
+    },
+    {
+     "supports": "nothing",
+     "kind": "no_reporter"
     }
    ],
    "doubt_from_records": true,
@@ -118,6 +140,10 @@
     {
      "supports": "doubt",
      "kind": "no_proof"
+    },
+    {
+     "supports": "nothing",
+     "kind": "no_reporter"
     },
     {
      "supports": "living",

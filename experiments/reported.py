@@ -45,6 +45,7 @@ REPORTS = [
 ]
 HARYANA = dict(share=70, stopped=63353, eligible=44050, text="63,353 old-age pensions were stopped using Haryana's family database, for all reasons. In August 2023 the Chief Minister said 44,050 of those people were later found eligible.", outlet="Al Jazeera", url=REPORTS[-1]["url"])
 NUMBERS = [
+    dict(big="3.29 lakh", text="old-age and widow pensions were stopped in Haryana in three years because the records said “dead”: 277,115 and 52,479. Several thousand of these people were living.", outlet="Al Jazeera, citing the state assembly", url=REPORTS[-1]["url"]),
     dict(big="Over 1 lakh", text="of the 2.97 lakh pensioners Rajasthan had declared dead were marked wrongly, by a newspaper's own estimate in 2016.", outlet="Scroll, citing Dainik Bhaskar", url="https://scroll.in/article/813132/rajasthans-living-dead-thousands-of-pensioners-without-aadhaar-or-bank-accounts-struck-off-lists"),
     dict(big="More than half", text="of the people on those lists were still living in the villages its reporters visited. Officials admitted nobody had gone door to door.", outlet="Scroll", url="https://scroll.in/article/813132/rajasthans-living-dead-thousands-of-pensioners-without-aadhaar-or-bank-accounts-struck-off-lists"),
     dict(big="12,504", text="living people were recorded as dead by US Social Security in 2025. That is about 1 in every 450 death records.", outlet="Kiplinger, citing the official audit", url="https://www.kiplinger.com/retirement/social-security/when-social-security-thinks-youre-dead"),
@@ -65,7 +66,10 @@ def main():
         r["doubt_from_records"] = any(e["supports"] in ("doubt", "living") for e in ev)
         r["next"] = "phone the family" if plan.action == "call" else plan.advice
     out = {"haryana": HARYANA, "numbers": NUMBERS, "reports": REPORTS, "caught_by_records": sum(r["doubt_from_records"] for r in REPORTS), "needed_the_phone_call": [r["id"] for r in REPORTS if not r["doubt_from_records"]]}
-    (ROOT / "data/reported.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    file = ROOT / "data/reported.json"
+    kept = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    out |= {k: v for k, v in kept.items() if k not in out}       # the auditors' findings and the 15-day rule are written by hand in that file
+    file.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     for r in REPORTS:
         print(r["id"], r["doubt_from_records"], [c["kind"] for c in r["checks"]], r["next"])
 
