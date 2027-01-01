@@ -188,3 +188,47 @@ def test_every_sentence_ever_tried_can_be_shown_to_the_officer(cases):
             t = json.loads(line)
             task = read_task(t["words"], cases, TODAY)
             assert task["problem"] or sentence(task, who(task, cases, TODAY), len(cases), cases)
+
+
+# ---- what it understands but cannot follow. It must say so, and it must not change who is meant ----
+@pytest.mark.parametrize("text, same, told", [
+    ("Call the families in the evening only, everyone in Piprauli", "everyone in Piprauli", "in the evening only"),
+    ("Call everyone in Khedi after 6 pm", "everyone in Khedi", "after 6 pm"),
+    ("Call everyone in Khedi but not today", "everyone in Khedi", "not today"),
+    ("Call Kamla Devi between 4 and 6 pm", "Kamla Devi", "between 4 and 6 pm"),
+    ("Clear the backlog for Rampur Kalan before Friday", "everyone in Rampur Kalan", "before Friday"),
+    ("Khedi walon ko shaam ko phone karo", "everyone in Khedi", "shaam ko"),
+    ("खेड़ी के सब लोगों को शाम को फोन करो", "everyone in Khedi", "शाम को"),
+    ("in the evening phone everyone marked by Worker 7", "everyone marked by Worker 7", "in the evening"),
+    ("Phone everyone in Khedi in Bhojpuri", "everyone in Khedi", "Bhojpuri"),
+    ("Phone Khedi in English", "everyone in Khedi", "English"),
+    ("Check Savitri Devi and write a letter to her family", "Savitri Devi", "letter"),
+    ("Prepare a visit list for the field officer for Khedi", "everyone in Khedi", "visit list"),
+    ("Which cases have a mismatched death certificate? Check those", "everyone with a death certificate", "certificate"),
+])
+def test_a_wish_it_cannot_follow_is_told_to_the_officer(cases, text, same, told):
+    task = read_task(text, cases, TODAY)
+    assert ids(text, cases) == ids(same, cases) and ids(text, cases)
+    assert len(task["doubts"]) == 1 and told in task["doubts"][0] and task["calls"]
+
+
+@pytest.mark.parametrize("text", ["Check everyone in Bhojpura", "Good morning, please check Kamla Devi", "Check everyone today", "For tomorrow's review meeting, check Kamla Devi", "those for whom tomorrow is the last day to object", "last day to object 29 December 2026", "Everyone in Khedi, in Hindi"])
+def test_it_has_no_doubt_where_there_is_none(cases, text):
+    assert ids(text, cases) and not read_task(text, cases, TODAY)["doubts"]
+
+
+@pytest.mark.parametrize("text", ["people who were marked dead on Monday", "last day to object is Monday", "Sham Lal", "Ring every second person on the list", "Ring every other person"])
+def test_a_day_or_a_half_that_chooses_people_is_still_asked(cases, text):
+    assert ids(text, cases) is None
+
+
+@pytest.mark.parametrize("text, people", [("Only the cases where we have at least two phone numbers", 28), ("the people with only one phone number", 5), ("more than two phone numbers", None),
+                                          ("Find out which of these people are actually alive", 33), ("Start with whoever has lost the most money and work down the list", 33), ("everyone with no phone number", 0)])
+def test_more_everyday_ways_of_saying_it(cases, text, people):
+    found = ids(text, cases)
+    assert found == {c["id"] for c in cases if len(c["contacts"]) > 2} if people is None else len(found) == people
+
+
+def test_the_newest_cases_are_the_ones_marked_last(cases):
+    newest = ids("Investigate the three newest cases", cases)
+    assert len(newest) == 3 and min(c["flag"]["date"] for c in cases if c["id"] in newest) >= max(c["flag"]["date"] for c in cases if c["id"] not in newest)

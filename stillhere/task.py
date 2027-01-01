@@ -4,10 +4,11 @@ The words are read twice. Here, with a word list, which turns them into conditio
 language model of this computer (../omega/reader.ts), which fills in a short form about the same sentence. The agent can only add doubt:
 where the two do not agree, the officer is asked.
 
-Four rules keep a misread sentence from becoming work:
+Five rules keep a misread sentence from becoming work:
   * Nobody is named and no word means "everybody": it asks. It never takes that for the whole list.
   * A name or a place that is not on the list: it says so.
   * A number, or a word that chooses among people, that it cannot explain: it asks.
+  * A wish it cannot follow, such as an hour or a language: it says so. It never drops one quietly.
   * The officer sees who is meant, and which words were not used, and only then presses Start.
 """
 
@@ -87,7 +88,7 @@ QUIET = set("""a an the of in on at to for from by with and or then than that th
 CANON = {w: k for k, words in SAME.items() for w in words.split()}
 WORD = r"[^\W\d_](?:[^\W\d_]|[\u0900-\u0963'’])*"
 TOKEN = re.compile(rf"\d+|{WORD}|[^\w\s]|_")
-WHO = ("case", "name", "surname", "village", "women", "men", "age", "born", "marked_by", "why_marked", "marked_when", "certificate", "months_without_money", "last_day_to_object")
+WHO = ("case", "name", "surname", "village", "women", "men", "age", "born", "marked_by", "why_marked", "marked_when", "certificate", "months_without_money", "last_day_to_object", "phones")
 WHY = {"field_report": "a field worker’s report", "data_match": "an automatic match", "certificate": "a death certificate", "missed_check": "a missed yearly check"}
 ORDER = {"marked_first": "marked first of all", "marked_last": "marked last of all", "longest_without_money": "longest without money first", "oldest": "oldest first", "youngest": "youngest first", "last_day_to_object": "nearest last date for objections first"}
 # the form for the agent. The answer that changes nothing comes first where there is one
@@ -101,6 +102,35 @@ _THAT_ONE = re.compile(r"(?i)\b(?:that|this|the same|us|wo|woh)\s+(?:lady|woman|
 CANNOT = "I can only check people who are marked dead: look at the records, phone the families, and put the files in front of you. I cannot stop, restart or pay a pension."
 QUESTION = "I take jobs here, I do not answer questions. Tell me whom to check: “everyone”, names, a village, an age."
 WHOM = "Whom do you mean? Say “everyone”, or name people, a village, an age, or who marked them dead."
+
+
+# ---- wishes about how to do the job, which it understands but cannot follow. It says so, next to the names ----
+_DAYS = "monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend|somwar|somvar|mangalwar|mangalvar|budhwar|budhvar|guruwar|guruvar|shukrawar|shukravar|shaniwar|shanivar|raviwar|ravivar|itwar|itvar"
+_DAYS_HI = "सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|शनिवार|रविवार|इतवार"
+_LETTER = "\u0900-\u0963"                                       # Python's \b does not know where a Hindi word ends
+_WHEN = re.compile(rf"""(?ix)
+    \b(?:(?:only|just)\s+)?(?:(?:after|before|by|at|till|until|from|around|between)\s+)\d{{1,2}}(?:[:.]\d\d)?(?:\s*(?:am|pm))?(?:\s*(?:and|to|-)\s*\d{{1,2}}(?:[:.]\d\d)?)?\s*(?:am|pm|a\.m\.|p\.m\.|o'?\s?clock|baje)(?!\w)(?:\s+only)?
+  | \b\d{{1,2}}\s*(?:am|pm|baje)\b(?:\s+(?:ke\s+baad|se\s+pehle))?
+  | (?<![\w{_LETTER}])\d{{1,2}}\s*बजे(?:\s+(?:के\s+बाद|से\s+पहले))?
+  | (?<!good\s)(?<!this\s)\b(?:(?:only|just)\s+)?(?:(?:in|during|at|by|before|after)\s+)?(?:the\s+)?(?:(?:early|late)\s+)?(?:mornings?|afternoons?|evenings?|nights?|lunch\s?time|midday)\b(?:\s+(?:only|time))*
+  | \b(?:subah|dopahar|dopeher|shaam|sham|raat)\s+(?:ko|me|mein|ke\s+(?:baad|samay|waqt)|se\s+pehle)\b(?:\s+(?:hi|only))?
+  | (?<![\w{_LETTER}])(?:(?:सिर्फ़?|केवल)\s+)?(?:सुबह|दोपहर|शाम|रात)\s+(?:को|में|के\s+(?:बाद|समय|वक़्त|वक्त)|से\s+पहले)(?![{_LETTER}])(?:\s+ही(?![{_LETTER}]))?
+  | \b(?:(?:only|just)\s+)?(?:(?:on|by|before|after|till|until|from|over)\s+)?(?:(?:the|this|next|coming)\s+)*(?:{_DAYS})s?\b(?:\s+(?:only|tak|ko|se))?
+  | (?<![\w{_LETTER}])(?:{_DAYS_HI})(?:\s+(?:को|तक|से|के\s+बाद))?(?![{_LETTER}])
+  | \b(?:but\s+)?not\s+(?:today|now)\b | \b(?:from\s+|only\s+)?tomorrow\b(?!'s)(?:\s+only)? | \bnext\s+week\b | \baaj\s+(?:nahi|nahin|nhi|mat)\b | \bkal\s+se\b
+  | (?<![\w{_LETTER}])(?:आज\s+(?:नहीं|मत)|कल\s+से)(?![{_LETTER}])""")
+_ABOUT_A_DAY = re.compile(r"(?i)\b(?:marked|object\w*|last day|deadline|dead|died|reported|struck|declared|born|paid|since)\b[^.;,]*$|(?:आपत्ति|मृत|तारीख़?|दर्ज)[^।.;,]*$")
+_DAY_OF_A_CASE = re.compile(r"(?i)^[^.;,]*\b(?:marked|object\w*|last day|deadline)\b")          # "tomorrow is their last day to object" is about the people
+_TONGUES = {"bhojpuri": "भोजपुरी", "maithili": "मैथिली", "magahi": "मगही", "awadhi": "अवधी", "rajasthani": "राजस्थानी", "marwari": "मारवाड़ी", "haryanvi": "हरियाणवी", "punjabi": "पंजाबी", "bengali": "बंगाली", "bangla": "बांग्ला",
+            "marathi": "मराठी", "gujarati": "गुजराती", "tamil": "तमिल", "telugu": "तेलुगु", "kannada": "कन्नड़", "malayalam": "मलयालम", "odia": "ओड़िया", "urdu": "उर्दू", "nepali": "नेपाली", "santali": "संताली", "hindi": "हिंदी", "english": "अंग्रेज़ी"}
+_TONGUE = re.compile(rf"(?i)(?<![\w{_LETTER}])(?:(?:only\s+)?in\s+)?({'|'.join([*_TONGUES, *_TONGUES.values(), 'हिन्दी', 'अंग्रेजी'])})(?![\w{_LETTER}])(?:\s+(?:mein|me|में)(?![\w{_LETTER}]))?(?:\s+only\b)?")
+_PAPERWORK = (
+    (re.compile(r"(?i)\b(?:and |then |also )*(?:write|send|draft|prepare|print|make|post)\b(?: \w+){0,3}? letters?\b(?: (?:to|for) (?:each |all |every )?(?:of )?(?:the |her |his |their |them)?\s?(?:family|families|relatives)?)?"), "I do not write letters as part of a job. When a file is ready, its page has a letter that the family can take to the office."),
+    (re.compile(r"(?i)\b(?:and |then |also )*(?:write|send|draft|prepare|print|make|give me)\b(?: \w+){0,2}? visit(?:ing)? list\b(?: for (?:the |a |our )?(?:field )?(?:officer|worker|team|staff)s?)?"), "I do not print the visit list as part of a job. When the files are ready, the Agent’s record page has it."),
+)
+_CHANCE = re.compile(r"(?i)\b(?:at random|random(?:ly)?)\b")
+_BAD_CERT = re.compile(r"(?i)\b(?:mis-?match(?:ed|ing)?|wrong|fake|false|forged|doubtful|suspicious|incorrect)(?= (?:death )?(?:certificate|record|paper|document)s?\b)")
+_ALL_ALIVE = re.compile(r"(?i)\b(?:which|who)(?: (?:ones?|people|all))?(?: (?:of|from|on|in))? (?:these|those|them|the|this|our)(?: (?:people|pensioners?|persons?|names|cases|folks|list|ones))*(?: (?:is|are|were|really|actually|still|truly|in fact))* (?:alive|living|dead)\b")
 
 
 _TENS = {w: 10 * n for n, w in enumerate("ten twenty thirty forty fifty sixty seventy eighty ninety".split(), 1)} | {"fourty": 40}
@@ -216,8 +246,42 @@ class Reading:
                 return m
         return None
 
+    # ---- what it cannot follow ----
+    def _wishes(self) -> None:
+        """An hour, a day, a language, a letter. The words are taken out before anybody looks for names, so that Bhojpuri is no village and 6 pm no six people."""
+        on_the_list = {n.lower() for c in self.cases for n in (c["name"], c.get("name_hi"), c.get("village"), c.get("village_hi")) if n}
+
+        def take(m: re.Match) -> bool:
+            here = [n for n, (_, a, b) in enumerate(self.tokens) if a < m.end() and b > m.start()]
+            if not here or all(self.used[n] for n in here) or m[0].strip().lower() in on_the_list:      # "but not today": the "but not" is already taken
+                return False
+            for n in here:
+                self.used[n] = True
+            return True
+
+        times = [m[0].strip() for m in _WHEN.finditer(self.text) if not _ABOUT_A_DAY.search(self.text[:m.start()]) and not (re.search(rf"(?i)day|week|tomorrow|aaj|kal|war\b|{_DAYS_HI}|आज|कल", m[0]) and _DAY_OF_A_CASE.search(self.text[m.end():])) and take(m)]
+        if times:
+            self.doubts.append(f"I cannot keep to {_and([f'“{t}”' for t in times])}. I ring between 9 am and 8 pm, or when a family asks for a time, and I begin when you press Start.")
+        tongues = [m[1].lower() for m in _TONGUE.finditer(self.text) if take(m)]
+        other = [t for t in tongues if t not in ("hindi", "english", "हिंदी", "हिन्दी", "अंग्रेज़ी", "अंग्रेजी")]
+        if other:
+            self.doubts.append(f"I cannot phone in {_and([t.capitalize() for t in other])}, only in Hindi and English.")
+        elif "english" in tongues or {"अंग्रेज़ी", "अंग्रेजी"} & set(tongues):
+            self.doubts.append("I cannot choose English for a whole job. I answer each family in Hindi or English, whichever they speak.")
+        for pattern, answer in _PAPERWORK:
+            if (m := pattern.search(self.text)) and take(m):
+                self.doubts.append(answer)
+        if (m := _CHANCE.search(self.text)) and take(m):
+            self.doubts.append("I cannot pick at random. I take them in the order of the desk, the longest without money first.")
+        if (m := _BAD_CERT.search(self.text)) and take(m):
+            self.doubts.append("Whether a certificate is really this person’s is what I find out. So I take everybody who has one.")
+
     # ---- the word list ----
     def read(self) -> Reading:
+        self._wishes()
+        if m := self._look(r"(?:(?:with|have|has|had|got) )*(?:at )?(?:(over|under|least|only|exactly)(?: than)? )?(\d+|not)(?: or (over|under))?(?: (?:working|different|known))? phone (?:number|numbers)(?: \S+ file)?"):
+            n = "0" if m[2] == "not" else m[2]
+            self._add("phones", {"over": ">", "under": "<", "least": ">="}.get(m[1], {"over": ">=", "under": "<="}.get(m[3], "")) + n, m.span())
         some = r"(?:(?!not |phone |money |paid |forget |fail |hesitate |bhoolna |bhulna |भूलना )[^\s,.;!?।]+ )"                       # a word in between, inside one part of the sentence
         if m := self._look(r"not (?:[^\s,.;!?।]+ ){0,3}?(?:except|forget|fail|hesitate|miss) (?:[^\s,.;!?।]+ ){0,3}?phone|phone (?:= )+on"):
             self._use(m.span())                                 # "don't you dare skip the call": they want the call
@@ -469,7 +533,7 @@ class Reading:
     def _how(self) -> None:
         for order, pattern in (("longest_without_money", r"(?:the )?(?:longest|most)(?: (?:months|time|wait|waiting|waited|days?|without|unpaid|not|paid|money|gone|been))+|(?:wait\w*|gone|been|unpaid|without money|not paid|not money) (?:the )?longest|longest|most (?:se )?(?:over|longest) (?:months|day|time|der|din)[^,.;]*|most urgent"),
                                ("oldest", r"age (?:me |mein |में )(?:most )?(?:over|oldest)|(?:the )?(?:very )?(?:most (?:over )?)?oldest(?: first)?|most (?:over )?age(?: (?:ke|wale|ki))*|(?:most )?over age first"), ("youngest", r"(?:the )?(?:most )?youngest(?: first)?|most under age"),
-                               ("marked_first", r"(?:by |order |of |the )*day (?:(?!last|object)[^\s.;]+ ){0,6}?marked(?: marked)*(?: (?!latest|last)[^\s.;]+){0,4}? (?:earliest|oldest)(?: first)?|marked (?:the )?(?:earliest|first)|(?:earliest|oldest) (?:marked|entries|entry)"), ("marked_last", r"marked (?:the )?(?:latest|last|most recently|recently)|(?:latest|newest|most recent|recent|last) marked")):
+                               ("marked_first", r"(?:by |order |of |the )*day (?:(?!last|object)[^\s.;]+ ){0,6}?marked(?: marked)*(?: (?!latest|last)[^\s.;]+){0,4}? (?:earliest|oldest)(?: first)?|marked (?:the )?(?:earliest|first)|(?:earliest|oldest) (?:marked|entries|entry)"), ("marked_last", r"marked (?:the )?(?:latest|last|most recently|recently)|(?:latest|newest|most recent|recent|last) marked|(?:the )?(?:latest|newest|most recent)(?= (?:people|entry|entries)(?!\S))")):
             if m := self._look(pattern):
                 raw = self.text[self.tokens[self.at[m.start()]][1]:].lower()
                 self._add("order", order, m.span(), no=False)
@@ -558,6 +622,9 @@ class Reading:
             self.problem = f"I did not understand “{left}”. Please say it another way."
         if not self.problem and not found & {"case", "name", "surname"} and _THAT_ONE.search(self.text):
             self.problem = WHOM                                 # "call that lady again, the one from yesterday"
+        if not self.problem and not wants and not found & {"everybody", "order", "how_many"} and _ALL_ALIVE.search(self.text):
+            self.found.append({"what": "everybody", "value": "", "at": 0, "group": 0, "not": False, "words": ""})       # "find out which of these people are alive"
+            found.add("everybody")
         if not self.problem and not wants and not any(c["not"] for c in self.found) and not found & {"everybody", "order", "how_many"}:
             self.problem = WHOM
         if not self.problem and not found & {"case", "name", "everybody"} and len(left := self.unused()) > 4 and len(left) > 2 * sum(self.used[n] and self._says(n) for n in range(len(self.tokens))):
@@ -578,12 +645,17 @@ class Reading:
         for n, (w, a, b) in enumerate(self.tokens):
             if self.used[n]:
                 continue
+            if w in ("second", "third", "other", "alternate") and n and (w == "alternate" or self.text[slice(*self.tokens[n - 1][1:])].lower() == "every"):
+                return self._raw_words(n - 1, n + 1)             # "every second person" is half of the list, not all of it
             number = w.isdigit() and self.text[a:b].lower() not in ("one", "ek", "एक") and not (n + 1 < len(self.tokens) and self.tokens[n + 1][0] == ")") and not (n > 1 and self.tokens[n - 1][0] == "-" and self.tokens[n - 2][0].isalpha())
             exact = any(c["what"] in ("born", "age") and c["value"].isdigit() for c in self.found) and "not" in near(n)           # "born 1940, not 1939 or 1941"
             if number and not exact or w in choose or w in ("over", "under", "least", "before", "after", "between", "age") and measured(n) and not (w == "age" and found & {"age", "order"}):
                 first, last = max(0, n - 1), min(len(self.tokens) - 1, n + 2)
                 return self.text[self.tokens[first][1]:self.tokens[last][2]].strip(" ,.;:|")
         return ""
+
+    def _raw_words(self, first: int, last: int) -> str:
+        return self.text[self.tokens[max(0, first)][1]:self.tokens[min(last, len(self.tokens) - 1)][2]].strip(" ,.;:|")
 
     def _forbidden(self) -> bool:
         """An order about somebody's money. "Whose pension has stopped" only describes them."""
@@ -654,7 +726,7 @@ def who(task: dict, cases: list[dict], today: date) -> list[dict]:
     last = lambda c: c["flag"].get("list_published") or "9999"  # noqa: E731
     order = {"longest_without_money": lambda c: -c.get("months_unpaid", 0), "oldest": lambda c: c.get("birth_year") or 9999, "youngest": lambda c: -(c.get("birth_year") or 0), "last_day_to_object": last, "marked_first": lambda c: c["flag"]["date"], "marked_last": lambda c: -date.fromisoformat(c["flag"]["date"]).toordinal(), "": lambda c: (-c.get("months_unpaid", 0), last(c))}
     people = sorted(people, key=order[task["first"]])
-    if task["first"] == "longest_without_money":
+    if task["first"] == "longest_without_money" and not any(c["what"] == "everybody" for c in task["conditions"]):       # "begin with the longest, then the whole list"
         people = [p for p in people if p.get("months_unpaid")] or people
     return people[:task["limit"]] if task["limit"] else people
 
@@ -689,6 +761,8 @@ def _fits(p: dict, c: dict, today: date) -> bool:
         return bool(p.get("death_record")) == (v == "yes")
     if what == "months_without_money":
         return p.get("months_unpaid", 0) == 0 if v == "=0" else p.get("months_unpaid", 0) >= int(v[2:])
+    if what == "phones":
+        return _compare(len(p.get("contacts") or ()), v)
     if what in ("age", "born"):
         return bool(born) and _compare(today.year - born if what == "age" else born, v)
     if v.startswith("month "):
@@ -724,7 +798,7 @@ def sentence(task: dict, people: list[dict], total: int, cases: list[dict] = (),
         what, v = c["what"], c["value"]
         text = {"case": lambda: "" if not v else "", "name": lambda: "", "surname": lambda: f"with the surname {c['words'].split()[-1].strip(chr(39))}" if not v else "", "women": lambda: "women", "men": lambda: "men", "village": lambda: f"in {_and(v)}",
                 "marked_by": lambda: f"marked by {_and(v)}", "why_marked": lambda: f"marked dead because of {WHY[v]}", "certificate": lambda: "with a death certificate" if v == "yes" else "with no death certificate",
-                "months_without_money": lambda: "with no month without money" if v == "=0" else f"without money for {signs(v, '')} month{'s' * (v != '>=1')}", "age": lambda: f"aged {signs(v, '')}", "born": lambda: "born " + re.sub("^under ", "before ", re.sub("^over ", "after ", signs(v, ""))),
+                "months_without_money": lambda: "with no month without money" if v == "=0" else f"without money for {signs(v, '')} month{'s' * (v != '>=1')}", "phones": lambda: "with no phone number" if v == "0" else f"with {signs(v, '')} phone number{'s' * (v.lstrip('<>=') != '1')}", "age": lambda: f"aged {signs(v, '')}", "born": lambda: "born " + re.sub("^under ", "before ", re.sub("^over ", "after ", signs(v, ""))),
                 "marked_when": lambda: f"marked dead {span(v)}", "last_day_to_object": lambda: "who can no longer object" if v.startswith("0000") else "who can still object" if v.endswith("9998-12-31") else f"who can object until {v.split('..')[1]}"}.get(what, lambda: "")()
         if what in ("case", "name", "surname") and v and c["not"]:
             text = _and([names.get(i, i) for i in v])
