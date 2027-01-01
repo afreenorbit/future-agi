@@ -124,6 +124,8 @@ let readers: any, checkers: any, flow: any, warm = false, noChecker = false;
 /** `waits` is the question a workflow is waiting on, `busy` means a step is running right now. */
 type Thread = { waits?: string; key?: string; busy: boolean; over: boolean; begun: boolean; fails: number };
 const threads = new Map<string, Thread>();
+/** The place of each workflow in the trace of its job, so that Future AGI shows one job as one trace. The app says which, and only when tracing is on. */
+const parents = new Map<string, any>();
 
 /**
  * Where was this workflow when we stopped? This only reads what was saved. Running a waiting workflow again to find out would be wrong:
@@ -149,7 +151,7 @@ function go(app: any, name: string, workflow: any, input: any, answer?: any): vo
   if (t.busy || t.over || (t.waits && answer === undefined)) return;
   t.busy = true;
   const answered = answer === undefined || !t.key ? {} : { metadata: t.waits === "officer" && name.startsWith("job") ? { workflowApprovals: { [t.key]: answer } } : { workflowResumes: { [t.key]: answer } } };
-  app.runWorkflow(workflow, input, { threadId: name, checkpointer, maxSupersteps: 2000, ...answered }).then((run: any) => {
+  app.runWorkflow(workflow, input, { threadId: name, checkpointer, maxSupersteps: 2000, ...answered, ...(parents.get(name) ? { traceParent: parents.get(name) } : {}) }).then((run: any) => {
     const w = run.output?.waiting;
     t.begun = true;
     t.waits = w?.nodeId;
@@ -171,6 +173,7 @@ async function look_around(): Promise<void> {
   }
   for (const j of now.jobs) {
     const name = `job:${j.job}`, t = await recall(name), input = { job: j.job };
+    parents.set(name, j.parent);
     if (t.busy) continue;
     if (!jobs.has(j.job) || (t.fails && jobs.get(j.job).reads)) {
       const seen = await ask("job", input);
@@ -201,6 +204,7 @@ async function look_around(): Promise<void> {
   let line = now.line_free, moving = !now.line_free || !!now.look;
   for (const c of now.cases) {
     const name = `case:${c.case}`, t = await recall(name), input = { case: c.case };
+    parents.set(name, c.parent);
     const finished = ["ready", "visit", "decided"].includes(c.status);
     if (t.busy) { moving = true; if (t.waits === "turn") line = false; continue; }
     if (t.over) continue;

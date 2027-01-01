@@ -72,10 +72,11 @@ def whole(step):
 class Investigator:
     def __init__(self, store, memory: Memory, model=None, version: str = VERSION, experiment: str = ""):
         self.store, self.memory, self.model, self.version, self.experiment = store, memory, model, version, experiment
+        self.place = lambda case_id: None                       # which job a case belongs to right now. jobs.py knows
 
     def run_for(self, case: dict, name: str = "plan_next_step", about: str = "", trace: str | None = None) -> Run:
         return Run(self.memory.db, case["id"], private_words(case), self.version, self.experiment, trace, name,
-                   f"Case {case['id']}, marked dead because of {FLAGS[case['flag']['kind']]}. {about}".strip(), bool(case.get("demo") or self.experiment), readers(self.model))
+                   f"Case {case['id']}, marked dead because of {FLAGS[case['flag']['kind']]}. {about}".strip(), bool(case.get("demo") or self.experiment), readers(self.model), self.place(case["id"]))
 
     # ---- 1. records ------------------------------------------------------------------------------------------
     @whole

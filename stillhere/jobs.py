@@ -17,7 +17,8 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
-from .agent import ADVICE
+from . import record
+from .agent import ADVICE, private_words
 from .families import WORLD
 from .second_look import FORM, SETTLED, ask, doubt
 from .task import ask_agent, read_task, sentence, who
@@ -45,6 +46,8 @@ class Jobs:
         self.worker, self.seen = uuid4().hex, 0.0               # only the Omega process we started last may work. An older one, left over from a stop, is sent away
         self.process = 0
         self.pace, self.spoke = float(os.environ.get("STILLHERE_PACE", "1.2")), 0.0
+        self.handed: dict[int, int] = {}                        # when the checker got a call to read
+        desk.agent.place = self.place
         self.note_a_stop()
 
     def all(self, *status) -> list[dict]:
@@ -60,18 +63,50 @@ class Jobs:
         """What happened to the job, in real time. The practice clock may be days ahead."""
         self.store.set_job(job["id"], moments=self.one(job["id"])["moments"] + [{"kind": kind, "text": text, "at": datetime.now().isoformat(timespec="seconds")}])
 
+    # ---- one job is one trace in Future AGI: the officer's words, everybody in it, every call, and every stop ----
+    def place(self, case_id: str) -> tuple[str, str] | None:
+        """What a step on this case belongs to: the job that is going on, and this person in it."""
+        job = next((j for j in self.all("running", "paused") if case_id in j["cases"] and j.get("trace")), None) if record.tracing() else None
+        return (job["trace"], record.span_of(job["trace"], case_id)) if job else None
+
+    def parent(self, job: dict, what: str = "job") -> dict | None:
+        """The same place, in the words of Omega. Without Future AGI there is none."""
+        return {"traceId": job["trace"], "spanId": record.span_of(job["trace"], what), "sampled": True} if job.get("trace") and record.tracing() else None
+
+    def tell(self, job: dict, name: str, start: int, given: str, result: str, kind: str = "CHAIN", under: str = "job", me: str = "", end: int = 0, **attrs) -> None:
+        """Names are taken out. When there is one real person on the desk, no words are sent at all: an officer may write down anything."""
+        if not (record.tracing() and job.get("trace")):
+            return
+        cases, trace = self.store.cases(), job["trace"]
+        made = all(c.get("demo") for c in cases)
+        hide = record.Run(None, "", private_words(cases)).hidden if made else lambda _: "[a real job: the words stay in the office]"
+        record.send(name, kind, start, end or time.time_ns(), hide(given), hide(result), place=None if me == "job" else (trace, record.span_of(trace, under)), me=(trace, record.span_of(trace, me)) if me else None,
+                    **{"session.id": under if under != "job" else me if me and me != "job" else f"job-{trace[:8]}", "stillhere.version": self.desk.agent.version, **{f"stillhere.{k}": v for k, v in attrs.items()}})
+
+    def tell_the_whole(self, job: int) -> None:
+        """Sent when a job is over. First each person in it, then the job itself."""
+        j = self.one(job)
+        if not (record.tracing() and j.get("trace")):
+            return
+        now, files = time.time_ns(), [self.store.case(c) for c in j["cases"]]
+        for c in files if j.get("started") else []:
+            calls = self.store.calls(c["id"])
+            self.tell(j, "one_person", j["started"], f"Case {c['id']}: check the records, phone the family, and put the file in front of an officer.", c["advice_why"] or "The records are checked. Nobody was phoned.", "AGENT", me=c["id"], end=j.get("filed", {}).get(c["id"], now), advice=c["advice"] or "", calls=len(calls))
+        self.tell(j, "one_job", j["began"], j["words"], "\n".join([j.get("sentence") or j.get("problem") or "", *(m["text"] for m in j["moments"])]).strip(), "AGENT", me="job", status=j["status"], people=len(files), stops=sum(m["kind"] == "went_on" for m in j["moments"]), seconds=round((now - j["began"]) / 1e9))
+
     def note_a_stop(self) -> None:
         alive = self.store.get("alive")
         for job in self.all("running"):
             talking = next((r for r in self.store.live() if r["case_id"] in job["cases"]), None)
             gap = max(0, round(time.time() - alive)) if alive else None
             self.moment(job, "went_on", "Stopped" + (f" for {_long(gap)}" if gap is not None else "") + ", and went on" + (f" in the middle of the call about {self.store.case(talking['case_id'])['name']}" if talking else "") + ".")
+            self.tell(job, "stopped_and_went_on", int((alive or time.time()) * 1e9), "The program was stopped from outside. Nobody pressed anything after it was started again.", self.one(job["id"])["moments"][-1]["text"])
 
     # ---- what the officer does ----
     def add(self, words: str, only: list[str] | None = None) -> dict:
         if self.all(*ACTIVE):
             raise HTTPException(409, "One job is still open. Finish it, or put it away, before you give a new one.")
-        job = self.store.add_job("reading", {"words": words.strip(), "only": only, "cases": [], "moments": []}, datetime.now().replace(microsecond=0))
+        job = self.store.add_job("reading", {"words": words.strip(), "only": only, "cases": [], "moments": [], "trace": uuid4().hex, "began": time.time_ns()}, datetime.now().replace(microsecond=0))
         return self.one(job)
 
     def start(self, job: int) -> dict:
@@ -79,7 +114,9 @@ class Jobs:
             j = self.one(job)
             if j["status"] not in ("ready", "paused") or not j["cases"]:
                 return j                                            # the button was pressed twice
-            self.store.set_job(job, "running")
+            self.store.set_job(job, "running", started=j.get("started") or time.time_ns())
+            if j["status"] == "ready":
+                self.tell(j, "wait_for_the_officer", j.get("understood") or time.time_ns(), j.get("sentence") or "", "An officer looked at the names and pressed Start.", people=len(j["cases"]))
             self.moment(j, "started" if j["status"] == "ready" else "resumed", "Started." if j["status"] == "ready" else "An officer pressed Go on.")
         return self.one(job)
 
@@ -106,8 +143,10 @@ class Jobs:
 
     def put_away(self, job: int) -> dict:
         with self.store.together():
-            if self.one(job)["status"] in ("reading", "ready", "unclear", "paused"):
+            if (was := self.one(job)["status"]) in ("reading", "ready", "unclear", "paused"):
                 self.store.set_job(job, "put_away")
+                if was != "unclear":                                # that one was over when it was read
+                    self.tell_the_whole(job)
         return self.one(job)
 
     # ---- what Omega asks for ----
@@ -124,8 +163,8 @@ class Jobs:
         mine = {c for j in running for c in j["cases"]}
         rows = [r for r in self.desk.queue() if r["id"] in mine] if mine else []
         real = any(s["practice"] is None for s in self.desk.live.values())            # the model has one thing to do first: answer a person who is waiting on the phone
-        return {"now": self.desk.now().isoformat(), "model": self.desk.reader_address(), "look": None if real else next((c["id"] for c in self.unread()), None), "line_free": not self.desk.live, "talking": [s["case"] for s in self.desk.live.values()], "jobs": [{"job": j["id"], "status": j["status"], "all_seen": self.all_seen(j)} for j in jobs],
-                "cases": [{"case": r["id"], "status": r["status"], "calls": len(self.store.calls(r["id"])), "answered": self.can_be_phoned(r["id"]), "may_call": r["id"] in calls} for r in rows]}
+        return {"now": self.desk.now().isoformat(), "model": self.desk.reader_address(), "look": None if real else next((c["id"] for c in self.unread()), None), "line_free": not self.desk.live, "talking": [s["case"] for s in self.desk.live.values()], "jobs": [{"job": j["id"], "status": j["status"], "all_seen": self.all_seen(j), "parent": self.parent(j)} for j in jobs],
+                "cases": [{"case": r["id"], "status": r["status"], "calls": len(self.store.calls(r["id"])), "answered": self.can_be_phoned(r["id"]), "may_call": r["id"] in calls, "parent": next((self.parent(j, r["id"]) for j in running if r["id"] in j["cases"]), None)} for r in rows]}
 
     def can_be_phoned(self, case_id: str) -> bool:
         """By the made-up family in a practice case, or by the person with the phone page."""
@@ -150,6 +189,7 @@ class Jobs:
 
     def finished_call(self, call: int) -> dict:
         found = next((c for c in self.store.settled(*SETTLED) if c["id"] == call), None)
+        self.handed[call] = time.time_ns()
         turns = next(k["turns"] for k in self.store.calls(found["case_id"]) if k["id"] == call) if found else []
         return {"ask": ask(turns), "form": FORM, "model": self.desk.reader_address()}
 
@@ -166,6 +206,8 @@ class Jobs:
                     if case["id"] in j["cases"]:
                         self.moment(j, "doubt", f"Read the call about {case['name']} once more and had a doubt, so that call alone does not count.")
             self.store.put("looked", self.store.get("looked", []) + [call])
+            if job := next((j for j in self.all("running", "paused") if case["id"] in j["cases"]), None):
+                self.tell(job, "second_agent_reads_the_call", self.handed.pop(call, time.time_ns()), "Who was speaking in this call?", f"A doubt: {why}" if why else "No doubt." if reading else "It did not answer.", "AGENT", under=case["id"], doubt=bool(why))
         return {"doubt": bool(why)}
 
     def for_agent(self, job: int) -> dict:
@@ -186,7 +228,11 @@ class Jobs:
         task = read_task(j["words"], cases, self.desk.now().date(), reading)
         people = who(task, cases, self.desk.now().date()) if not task["problem"] else []
         problem = task["problem"] or ("" if people else "Nobody on this list fits all of that.")
-        self.store.set_job(job, "unclear" if problem else "ready", task=task, problem=problem, sentence=sentence(task, people, len(cases), cases, j["only"] is not None), cases=[c["id"] for c in people])
+        self.store.set_job(job, "unclear" if problem else "ready", task=task, problem=problem, sentence=sentence(task, people, len(cases), cases, j["only"] is not None), cases=[c["id"] for c in people], understood=time.time_ns())
+        j = self.one(job)
+        self.tell(j, "read_the_job", j.get("began") or time.time_ns(), j["words"], "\n".join([problem or j["sentence"], *task["doubts"]]), people=len(people), doubts=len(task["doubts"]), second_reader=bool(reading))
+        if problem:
+            self.tell_the_whole(job)
         return {"status": "unclear" if problem else "ready", "people": len(people)}
 
     def records(self, case_id: str) -> dict:
@@ -200,6 +246,8 @@ class Jobs:
         if c["status"] == "waiting" and self.desk.due(case_id):
             self.desk.agent.plan(case_id, self.desk.now())          # what we know may have changed since that plan was made
             c = self.desk.case(case_id)
+        if c["status"] not in ("open", "waiting") and record.tracing() and (job := next((j for j in self.all("running", "paused") if case_id in j["cases"]), None)):
+            self.store.set_job(job["id"], filed={**job.get("filed", {}), case_id: time.time_ns()})
         return {"step": "call" if c["status"] in ("open", "waiting") else "officer", "calls": calls, "decided": c["status"] == "decided"}
 
     def ring(self, case_id: str, calls: int) -> dict:
@@ -230,6 +278,7 @@ class Jobs:
             if j["status"] == "running" and self.all_seen(j):
                 self.store.set_job(job, "done")
                 self.moment(j, "done", f"Done. {len(j['cases'])} case file{'s are' if len(j['cases']) != 1 else ' is'} ready for the officer." if j["task"]["calls"] else "Done. The records are checked, and nobody was phoned.")
+                self.tell_the_whole(job)
         return {"done": self.one(job)["status"] == "done"}
 
     # ---- once in a while ----
