@@ -745,6 +745,12 @@ def omega_ready() -> str:
     return node if (int(major or 0), int(minor or 0)) >= (22, 18) else ""
 
 
+def omega_program() -> Path:
+    """Omega in one file (get_ready.py makes it) starts about five times sooner. It counts only while nothing it was made from is newer."""
+    one, parts = OMEGA / "node_modules/.still-here/desk.mjs", [*OMEGA.glob("*.ts"), OMEGA / "package-lock.json"]
+    return one if one.exists() and one.stat().st_mtime >= max(p.stat().st_mtime for p in parts) else OMEGA / "desk.ts"
+
+
 def keep_omega(desk: Desk, stop: threading.Event) -> None:
     """Runs Omega next to the app, and starts it again whenever it is gone. It goes on where it was: its own file says where."""
     node = omega_ready()
@@ -757,7 +763,7 @@ def keep_omega(desk: Desk, stop: threading.Event) -> None:
             if p is None or p.poll() is not None:
                 if p is not None:
                     time.sleep(1)
-                p = subprocess.Popen([node, str(OMEGA / "desk.ts")], cwd=OMEGA, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+                p = subprocess.Popen([node, str(omega_program())], cwd=OMEGA, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
                 desk.jobs.process = p.pid
     if p and p.poll() is None:
         p.terminate()

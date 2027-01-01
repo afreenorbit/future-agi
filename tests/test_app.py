@@ -112,3 +112,22 @@ def test_the_front_page_has_everything_it_shows():
     d = json.loads((Path(__file__).resolve().parents[1] / "data/reported.json").read_text(encoding="utf-8"))
     assert {"haryana", "numbers", "audits", "rule", "reports"} <= set(d) and d["rule"]["text"] and len(d["reports"]) > 4
     assert all(x["url"].startswith("https://") and x["outlet"] for x in [d["haryana"], d["rule"], *d["numbers"], *d["audits"], *d["reports"]])
+
+
+def test_an_old_copy_of_omega_is_never_used(tmp_path, monkeypatch):
+    """The one file is made once. If somebody changes desk.ts after that, the change must count."""
+    import os
+
+    from stillhere import app
+    one = tmp_path / "node_modules/.still-here/desk.mjs"
+    one.parent.mkdir(parents=True)
+    for n, f in enumerate((tmp_path / "desk.ts", tmp_path / "reader.ts", tmp_path / "package-lock.json")):
+        f.write_text("x")
+        os.utime(f, (1000 + n, 1000 + n))
+    monkeypatch.setattr(app, "OMEGA", tmp_path)
+    assert app.omega_program().name == "desk.ts"
+    one.write_text("x")
+    os.utime(one, (2000, 2000))
+    assert app.omega_program() == one
+    os.utime(tmp_path / "reader.ts", (3000, 3000))
+    assert app.omega_program().name == "desk.ts"

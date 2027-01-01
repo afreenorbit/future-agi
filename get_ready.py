@@ -170,14 +170,29 @@ def voice() -> None:
 def omega():
     """The program that runs a whole job and goes on after a stop. It is a Node package, so it needs Node."""
     folder = Path(__file__).parent / "omega"
-    if (folder / "node_modules/@future-agi/omega-core/package.json").exists():
-        return print("  Omega is here already.")
     node, npm = shutil.which("node"), shutil.which("npm")
     version = tuple(int(x) for x in subprocess.run([node, "-v"], capture_output=True, text=True).stdout.strip("v\n").split(".")[:2]) if node else (0, 0)
     if version < (22, 18) or not npm:
         return print("  Omega needs Node 22.18 or newer, from https://nodejs.org. Install it and run: python get_ready.py --omega\n  Until then everything works except giving the agent a whole list.")
-    print("  Fetching Omega, exactly the versions in omega/package-lock.json")
-    subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=folder, check=True)
+    if all((folder / "node_modules" / p / "package.json").exists() for p in ("@future-agi/omega-core", "esbuild")):
+        print("  Omega is here already.")
+    else:
+        print("  Fetching Omega, exactly the versions in omega/package-lock.json")
+        subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=folder, check=True)
+    one_file(folder, node)
+
+
+def one_file(folder: Path, node: str) -> None:
+    """Omega is more than two thousand small files, and reading them takes seconds. As one file it is back at work much sooner after a stop."""
+    to = folder / "node_modules/.still-here/desk.mjs"
+    part = to.with_suffix(".part")
+    head = "import{createRequire as still_here_require}from'node:module';const require=still_here_require(import.meta.url);"
+    done = subprocess.run([node, "node_modules/esbuild/bin/esbuild", "desk.ts", "--bundle", "--platform=node", "--format=esm", "--target=node22", f"--banner:js={head}", f"--outfile={part}", "--log-level=error"], cwd=folder)
+    if done.returncode:
+        to.unlink(missing_ok=True)
+        return print("  Omega could not be put into one file. It works all the same, and is back a few seconds later after a stop.")
+    part.replace(to)
+    print("  Omega is ready, in one file.")
 
 
 if __name__ == "__main__":

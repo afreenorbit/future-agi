@@ -5,5 +5,6 @@
   "description": "Works through a whole list of cases with Omega, and carries on after it has been stopped.",
   "engines": { "node": ">=22.18.0" },
   "scripts": { "start": "node desk.ts", "test": "node --test" },
-  "dependencies": { "@future-agi/omega-core": "1.15.3" }
+  "dependencies": { "@future-agi/omega-core": "1.15.3" },
+  "devDependencies": { "esbuild": "0.28.2" }
 }
