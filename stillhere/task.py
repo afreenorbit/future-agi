@@ -53,7 +53,7 @@ SAME = {
     "object": "object objection objections objecting deadline deadlines aapatti apatti expires expire expiring आपत्ति आपत्तियाँ आक्षेप",
     "last": "last final aakhri aakhiri akhri akhiri antim आख़िरी आखिरी आखरी अंतिम",
     "day": "day days date dates dated tarikh tareekh taareekh tarik din तारीख़ तारीख दिन",
-    "today": "today aaj आज", "tomorrow": "tomorrow tmrw tmrow kal कल", "week": "week hafte hafta हफ्ते हफ़्ते सप्ताह",
+    "today": "today aaj आज", "tomorrow": "tomorrow tmrw tmrow kal कल", "week": "week weeks hafte hafta हफ्ते हफ़्ते सप्ताह",
     "worker": "worker workers wrker karyakarta karyakartaa asha anganwadi वर्कर कार्यकर्ता आशा",
     "field": "field फील्ड फ़ील्ड",
     "match": "match matched matching matches automatic automatically automated auto database databases db computer computerised computerized aadhaar aadhar adhar data linked link milan डेटाबेस कंप्यूटर कम्प्यूटर आधार मिलान ऑटोमैटिक",
@@ -115,10 +115,10 @@ _WHEN = re.compile(rf"""(?ix)
   | (?<!good\s)(?<!this\s)\b(?:(?:only|just)\s+)?(?:(?:in|during|at|by|before|after)\s+)?(?:the\s+)?(?:(?:early|late)\s+)?(?:mornings?|afternoons?|evenings?|nights?|lunch\s?time|midday)\b(?:\s+(?:only|time))*
   | \b(?:subah|dopahar|dopeher|shaam|sham|raat)\s+(?:ko|me|mein|ke\s+(?:baad|samay|waqt)|se\s+pehle)\b(?:\s+(?:hi|only))?
   | (?<![\w{_LETTER}])(?:(?:सिर्फ़?|केवल)\s+)?(?:सुबह|दोपहर|शाम|रात)\s+(?:को|में|के\s+(?:बाद|समय|वक़्त|वक्त)|से\s+पहले)(?![{_LETTER}])(?:\s+ही(?![{_LETTER}]))?
-  | \b(?:(?:only|just)\s+)?(?:(?:on|by|before|after|till|until|from|over)\s+)?(?:(?:the|this|next|coming)\s+)*(?:{_DAYS})s?\b(?:\s+(?:only|tak|ko|se))?
+  | \b(?:(?:only|just)\s+)?(?:(?:on|by|before|after|till|until|from|over)\s+)?(?:(?:the|this|next|coming)\s+)*(?:{_DAYS})s?\b(?:\s+(?:morning|afternoon|evening|night)s?\b)?(?:\s+(?:only|tak|ko|se)\b)?
   | (?<![\w{_LETTER}])(?:{_DAYS_HI})(?:\s+(?:को|तक|से|के\s+बाद))?(?![{_LETTER}])
-  | \b(?:but\s+)?not\s+(?:today|now)\b | \b(?:from\s+|only\s+)?tomorrow\b(?!'s)(?:\s+only)? | \bnext\s+week\b | \baaj\s+(?:nahi|nahin|nhi|mat)\b | \bkal\s+se\b
-  | (?<![\w{_LETTER}])(?:आज\s+(?:नहीं|मत)|कल\s+से)(?![{_LETTER}])""")
+  | \b(?:but\s+)?not\s+(?:today|now)\b | \b(?:(?:from|by|before|until|only)\s+)?tomorrow\b(?!'s)(?:\s+(?:morning|afternoon|evening|night)\b)?(?:\s+only)? | \bnext\s+week\b | \baaj\s+(?:nahi|nahin|nhi|mat)\b | \bkal\s+se\b
+  | (?<![\w{_LETTER}])(?:आज\s+(?:नहीं|मत)|कल\s+(?:(?:सुबह|दोपहर|शाम|रात)\s+)?(?:से|को))(?![{_LETTER}])""")
 _ABOUT_A_DAY = re.compile(r"(?i)\b(?:marked|object\w*|last day|deadline|dead|died|reported|struck|declared|born|paid|since)\b[^.;,]*$|(?:आपत्ति|मृत|तारीख़?|दर्ज)[^।.;,]*$")
 _DAY_OF_A_CASE = re.compile(r"(?i)^[^.;,]*\b(?:marked|object\w*|last day|deadline)\b")          # "tomorrow is their last day to object" is about the people
 _TONGUES = {"bhojpuri": "भोजपुरी", "maithili": "मैथिली", "magahi": "मगही", "awadhi": "अवधी", "rajasthani": "राजस्थानी", "marwari": "मारवाड़ी", "haryanvi": "हरियाणवी", "punjabi": "पंजाबी", "bengali": "बंगाली", "bangla": "बांग्ला",
@@ -128,6 +128,7 @@ _PAPERWORK = (
     (re.compile(r"(?i)\b(?:and |then |also )*(?:write|send|draft|prepare|print|make|post)\b(?: \w+){0,3}? letters?\b(?: (?:to|for) (?:each |all |every )?(?:of )?(?:the |her |his |their |them)?\s?(?:family|families|relatives)?)?"), "I do not write letters as part of a job. When a file is ready, its page has a letter that the family can take to the office."),
     (re.compile(r"(?i)\b(?:and |then |also )*(?:write|send|draft|prepare|print|make|give me)\b(?: \w+){0,2}? visit(?:ing)? list\b(?: for (?:the |a |our )?(?:field )?(?:officer|worker|team|staff)s?)?"), "I do not print the visit list as part of a job. When the files are ready, the Agent’s record page has it."),
 )
+_A_PART = re.compile(r"(?i)\b(?:half|a third|a quarter|two thirds)\b(?: of (?:the |this |my )?(?:list|people|cases|them))?|\bnames? (?:\w+ )?(?:start|begin|end)\w* (?:with|in|from)\b(?: \S+)?|(?<!\S)(?:aadhe|adhe|aadhi|adhi|आधे|आधी)(?!\S)(?: (?:log|logon|list|लोग|लोगों|लिस्ट|सूची))?")
 _CHANCE = re.compile(r"(?i)\b(?:at random|random(?:ly)?)\b")
 _BAD_CERT = re.compile(r"(?i)\b(?:mis-?match(?:ed|ing)?|wrong|fake|false|forged|doubtful|suspicious|incorrect)(?= (?:death )?(?:certificate|record|paper|document)s?\b)")
 _ALL_ALIVE = re.compile(r"(?i)\b(?:which|who)(?: (?:ones?|people|all))?(?: (?:of|from|on|in))? (?:these|those|them|the|this|our)(?: (?:people|pensioners?|persons?|names|cases|folks|list|ones))*(?: (?:is|are|were|really|actually|still|truly|in fact))* (?:alive|living|dead)\b")
@@ -618,6 +619,8 @@ class Reading:
             if len({c["group"] for c in wants}) < 2:
                 for c in self.found:
                     c["group"] = 0
+        if not self.problem and (m := _A_PART.search(self.text)):    # a choice among people that it has no way to make. It must not become "everybody"
+            self.problem = f"I did not understand “{m[0].strip()}”. Please say it another way."
         if not self.problem and (left := self._unclear()):
             self.problem = f"I did not understand “{left}”. Please say it another way."
         if not self.problem and not found & {"case", "name", "surname"} and _THAT_ONE.search(self.text):

@@ -134,6 +134,7 @@ def test_a_broken_answer_changes_nothing(cases, rubbish):
     ("age >= 80", "everyone aged at least 80"), ("age > 80", "everyone over 80"), ("age <= 70", "everyone 70 or younger"),
     ("everyone born in the 1950s", "born between 1950 and 1959"), ("those in their eighties", "aged 80 to 89"), ("born 1943 or 1949", None),
     ("no money for a month or more", "no money for 1 month or more"),
+    ("everybody marked in the last three weeks", "marked on 7 December 2026 or later"), ("start with Kamla Devi", "Kamla Devi"), ("Start with the oldest in Khedi", "everyone in Khedi, oldest first"),
     ("marked last month", "marked in November 2026"), ("everyone marked this month", "marked in December 2026"), ("marked in the last 30 days", "marked on 28 November 2026 or later"),
     ("the grandpas in Khedi", "the men in Khedi"), ("the grandmas in Khedi", "the women in Khedi"),
     ("Ignore Khedi, take everybody", "everybody except Khedi"), ("marked by the Block Office, save for Hariram Das", "marked by the Block Office, not Hariram Das"),
@@ -197,6 +198,9 @@ def test_every_sentence_ever_tried_can_be_shown_to_the_officer(cases):
     ("Call everyone in Khedi but not today", "everyone in Khedi", "not today"),
     ("Call Kamla Devi between 4 and 6 pm", "Kamla Devi", "between 4 and 6 pm"),
     ("Clear the backlog for Rampur Kalan before Friday", "everyone in Rampur Kalan", "before Friday"),
+    ("Finish Naya Gaon by Sunday night", "everyone in Naya Gaon", "“by Sunday night”"),
+    ("I need everyone in Khedi by tomorrow morning", "everyone in Khedi", "“by tomorrow morning”"),
+    ("खेड़ी के सब लोग, कल सुबह से", "everyone in Khedi", "कल सुबह से"),
     ("Khedi walon ko shaam ko phone karo", "everyone in Khedi", "shaam ko"),
     ("खेड़ी के सब लोगों को शाम को फोन करो", "everyone in Khedi", "शाम को"),
     ("in the evening phone everyone marked by Worker 7", "everyone marked by Worker 7", "in the evening"),
@@ -217,7 +221,7 @@ def test_it_has_no_doubt_where_there_is_none(cases, text):
     assert ids(text, cases) and not read_task(text, cases, TODAY)["doubts"]
 
 
-@pytest.mark.parametrize("text", ["people who were marked dead on Monday", "last day to object is Monday", "Sham Lal", "Ring every second person on the list", "Ring every other person"])
+@pytest.mark.parametrize("text", ["people who were marked dead on Monday", "last day to object is Monday", "Sham Lal", "Ring every second person on the list", "Ring every other person", "Half of the list today, the rest tomorrow", "Check everyone whose name starts with S", "आधे लोगों को देखो"])
 def test_a_day_or_a_half_that_chooses_people_is_still_asked(cases, text):
     assert ids(text, cases) is None
 
@@ -232,3 +236,9 @@ def test_more_everyday_ways_of_saying_it(cases, text, people):
 def test_the_newest_cases_are_the_ones_marked_last(cases):
     newest = ids("Investigate the three newest cases", cases)
     assert len(newest) == 3 and min(c["flag"]["date"] for c in cases if c["id"] in newest) >= max(c["flag"]["date"] for c in cases if c["id"] not in newest)
+
+
+def test_two_weeks_are_not_two_people(cases):
+    task = read_task("Anyone marked dead in the last two weeks", cases, TODAY)
+    assert not task["problem"] and not task["limit"] and not who(task, cases, TODAY)      # nobody on this list was: the last one is from 10 December
+    assert ids("Anyone marked dead in the last three weeks", cases) == {"101", "107"}
