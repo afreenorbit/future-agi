@@ -1,0 +1,25 @@
+{
+ "date": "2027-01-01",
+ "people": 33,
+ "calls": 81,
+ "seconds": 35.9,
+ "jobs": 25,
+ "finished": 25,
+ "stops": 100,
+ "killed": {
+  "omega": 21,
+  "everything": 55,
+  "app": 24
+ },
+ "in_a_call": 50,
+ "files_compared": 825,
+ "files_different": 0,
+ "calls_made_twice": 0,
+ "records_kept_twice": 0,
+ "stopped_before_start": 13,
+ "waited_for_the_officer": 13,
+ "back_after": {
+  "half": 7.9,
+  "slowest": 24.5
+ }
+}

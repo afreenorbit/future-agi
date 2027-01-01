@@ -329,8 +329,8 @@ function newCallers(r) {
 function secondLook(s, newest) {
   const sum = (rounds, k) => rounds.reduce((a, i) => a + (s[i]?.[k] || 0), 0), of = (rounds, k) => `${sum(rounds, k + ', doubted')} of ${sum(rounds, k) + sum(rounds, k + ', doubted')}`, old = [1, 2, 3, 4, 5, 6, 7, 8];
   return `<h3>A second agent reads every finished call</h3><p>It took no part in the call. It reads it from the start and says who was speaking. If it was a child, or somebody who wants money or does not know the pensioner, that call alone settles nothing, and somebody else is asked. A doubt can never make a file easier to close.</p>
-    ${table(['Calls that ended in “living” or “died”', 'Written down wrong, and it had a doubt', 'Right, and it had a doubt'], [[0, 'Rounds 1 to 8', of(old, 'wrong'), of(old, 'right')], [1, `Round ${newest}, first try`, of([newest], 'wrong'), of([newest], 'right')]], 860)}
-    <p>Its question was written after we had read the wrong calls of rounds 1 to 8, so only the last row is a fair number.</p>`;
+    ${table(['Calls that ended in “living” or “died”', 'Written down wrong, and it had a doubt', 'Right, and it had a doubt'], [...(old.some(i => s[i]) ? [[0, 'Rounds 1 to 8', of(old, 'wrong'), of(old, 'right')]] : []), [1, `Round ${newest}, first try`, of([newest], 'wrong'), of([newest], 'right')]], 860)}
+    <p>Its question was written after we had read the wrong calls of rounds 1 to 8, so only round ${newest} is a fair number. We cannot show yet that it helps. We keep it because it can only make a file harder to close.</p>`;
 }
 function onThePhone(ph, sp, grid, yes) {
   const now = sp?.now, was = sp?.before, both = (x, line, who) => ['living', 'died'].map(k => x[`calls, ${line}, ${who}, ${k}`]).reduce((a, b) => ({ calls: a.calls + b.calls, right: a.right + b.right, officer_visits: a.officer_visits + b.officer_visits, wrong: a.wrong + b.wrong }));
