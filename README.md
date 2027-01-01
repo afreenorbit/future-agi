@@ -86,7 +86,7 @@ flowchart LR
 | Part | What it does here |
 |---|---|
 | **Omega** | Runs each job as a workflow: read the officer's words, wait for **Start**, look at the records, phone, plan again, hand over. It saves its place after every step, so a new process goes on where the old one died. Two Omega agents on the language model watch the work, and can only add doubt. One reads the officer's words too: where it disagrees with the word list, the officer is asked. The other reads each finished call once more: if it doubts who was speaking, that call alone counts for nothing. Code: [`omega/`](omega) and [`stillhere/jobs.py`](stillhere/jobs.py) |
-| **Future AGI** | Traces every record check, plan and call, and every step of a job as Omega runs it, with names taken out. Eight of its graders read 40 difficult calls and led to many of our fixes. |
+| **Future AGI** | Shows one job as one trace: the officer's words, every record check, plan and call, every step Omega runs, and every stop, with names taken out. [Pictures](docs/screenshots/README.md#future-agi) Eight of its graders read 40 difficult calls and led to many of our fixes. |
 | **TrajectDB** | The agent's memory: refused numbers, promised call times, sources that were wrong before. It stores every step, answers questions in SQL, and gives back a call as it stood at a reply that was heard wrong, so today's agent can go through it again. [What works and what does not](docs/trajectdb.md) |
 | **Three readings** | First the reply alone, by a word list in Hindi, Hinglish and English and by a small language model (Gemma 4 E2B) that may only pick one letter. Then the model reads the whole call so far, because “four years ago she left me” only makes sense to somebody who has listened. If they do not agree, the agent asks again. |
 | **Record matching** | Its limits were set on half of 14,852 real people from Wikidata, and tested on the other half. |
@@ -114,7 +114,11 @@ The agent speaks only from fixed sentences, so it cannot invent a promise, a dat
 
 **One thing we fixed because of Future AGI:** a grieving daughter said her mother died in “November”, and the case file said “11/2026”. Nobody had said the year, and none of our own tests noticed. Now the file quotes the family's words. [The grader's verdict](docs/screenshots/future-agi-5-found-invented-year.jpg), from an early run on 22 December.
 
-![One call in Future AGI, with names hidden. From 22 December, with an earlier model](docs/future-agi-trace.jpg)
+**One whole job in Future AGI**, run on 1 January with the language model on. We killed it in the middle of the first phone call. The families are made up, and `[private]` stands where a name was.
+
+![One job as one trace: the officer's words, three people, the stop, and three finished files](docs/screenshots/future-agi-6-one-whole-job.jpg)
+
+[The stop, as its own step](docs/screenshots/future-agi-7-stopped-and-went-on.jpg) · [One reply, and what the agent understood](docs/screenshots/future-agi-8-one-reply.jpg) · [The grades on 40 calls](docs/screenshots/terminal-future-agi-grades.png)
 
 [All tests, how we did them and what went wrong](docs/tests.md) · [Pictures of the runs](docs/screenshots/README.md)
 
@@ -140,6 +144,6 @@ Everything here was written after 22 December 2026, for this hackathon. We had n
 
 ## Privacy
 
-Names, villages and phone numbers are hidden before a trace leaves the computer. For real cases, what families say is never sent at all. The made-up cases do send their words, because the graders need them. The sound of a call is not kept. If you answer a call on the desk with the **Speak** button, your browser turns your voice into text, and Chrome sends it to Google for that. The second screen does it on this computer.
+Names, villages and phone numbers are hidden before a trace leaves the computer. For real cases, what families say is never sent at all, and neither are the officer's words. Two of Omega's agents read those words on this computer. Of their work, only the names of the steps, the times and the number of tokens are sent. The app itself switches off the setting that would send more. The made-up cases do send their words, because the graders need them. The sound of a call is not kept. If you answer a call on the desk with the **Speak** button, your browser turns your voice into text, and Chrome sends it to Google for that. The second screen does it on this computer.
 
 [Licences of the data and models](docs/licences.md)
