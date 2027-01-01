@@ -101,12 +101,36 @@ def client(url: str = URL):
     return TrajectClient(url)
 
 
-def _is_trajectdb(pid: int) -> bool:
+def _is_ours(pid: int) -> bool:
+    """Is this process the TrajectDB in our own folder? A number alone proves nothing: after a stop the computer may have given it to another program."""
+    exe = program()
+    if not exe:
+        return False
     if os.name == "nt":
-        out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"], capture_output=True, text=True).stdout
-    else:
-        out = subprocess.run(["ps", "-p", str(pid), "-o", "comm="], capture_output=True, text=True).stdout
-    return "trajectdb" in out.lower()
+        import ctypes
+        from ctypes import wintypes
+
+        api = ctypes.WinDLL("kernel32", use_last_error=True)
+        api.OpenProcess.restype = wintypes.HANDLE
+        api.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        api.QueryFullProcessImageNameW.argtypes = (wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD))
+        api.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+        api.CloseHandle.argtypes = (wintypes.HANDLE,)
+        handle = api.OpenProcess(0x1000, False, pid)              # only to ask for its name
+        if not handle:
+            return False
+        try:
+            path, size, code = ctypes.create_unicode_buffer(1024), wintypes.DWORD(1024), wintypes.DWORD()
+            alive = api.GetExitCodeProcess(handle, ctypes.byref(code)) and code.value == 259
+            return bool(alive and api.QueryFullProcessImageNameW(handle, 0, path, ctypes.byref(size))) and _same_file(path.value, exe)
+        finally:
+            api.CloseHandle(handle)
+    out = subprocess.run(["ps", "-p", str(pid), "-o", "args="], capture_output=True, text=True).stdout.strip()
+    return out.startswith(f"{exe} ")
+
+
+def _same_file(a, b) -> bool:
+    return os.path.normcase(os.path.realpath(a)) == os.path.normcase(os.path.realpath(b))
 
 
 def stop_leftover(data: Path | None = None) -> None:
@@ -115,10 +139,10 @@ def stop_leftover(data: Path | None = None) -> None:
     if not note.exists():
         return
     pid = int(note.read_text() or 0)
-    if pid and _is_trajectdb(pid):
+    if pid and _is_ours(pid):
         os.kill(pid, signal.SIGTERM)
         for _ in range(50):
-            if not _is_trajectdb(pid):
+            if not _is_ours(pid):
                 break
             time.sleep(0.1)
     note.unlink(missing_ok=True)
@@ -145,23 +169,25 @@ def start(data: Path | None = None, port: int = 14318):
 
 
 def _start(exe: Path, data: Path, port: int):
-    """On this port, or not at all: another program may take the port in the same moment, and then we try the next one."""
-    log = open(data.with_suffix(".log"), "a")
-    p = subprocess.Popen([str(exe), "serve", "--data", str(data), "--bind", f"127.0.0.1:{port}", "--grpc-bind", f"127.0.0.1:{port - 1}", "--pg-bind", f"127.0.0.1:{port + 1114}",
-                          "--clickhouse-tcp-port", "0", "--workers", "4", "--wal-fsync-every", "1"], stdout=log, stderr=subprocess.STDOUT)
+    """On this port, or not at all. Another program may take the port in the same moment, and then an answer on it is not from ours. So we wait
+    until our own TrajectDB writes into our own log that it has the port. How long that takes depends on the computer, so time proves nothing."""
+    log = data.with_suffix(".log")
+    before = log.stat().st_size if log.exists() else 0
+    with open(log, "a") as out:
+        p = subprocess.Popen([str(exe), "serve", "--data", str(data), "--bind", f"127.0.0.1:{port}", "--grpc-bind", f"127.0.0.1:{port - 1}", "--pg-bind", f"127.0.0.1:{port + 1114}",
+                              "--clickhouse-tcp-port", "0", "--workers", "4", "--wal-fsync-every", "1"], stdout=out, stderr=subprocess.STDOUT)
     data.with_suffix(".pid").write_text(str(p.pid))
     c = client(f"http://127.0.0.1:{port}")
-    for _ in range(150):
-        try:
-            c.ready()
-            time.sleep(0.3)                                 # if another program took this port a moment before us, ours has stopped by now
-            if p.poll() is None:
-                return c, p
+    for _ in range(300):
+        if p.poll() is not None:
             break
-        except Exception:
-            if p.poll() is not None:
-                break
-            time.sleep(0.1)
+        if f"listening on http://127.0.0.1:{port} ".encode() in log.read_bytes()[before:]:
+            try:
+                c.ready()
+                return c, p
+            except Exception:                                   # it has the port, but is not ready yet
+                pass
+        time.sleep(0.1)
     p.kill()
     p.wait()
     return None

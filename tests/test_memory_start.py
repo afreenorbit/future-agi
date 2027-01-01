@@ -1,0 +1,62 @@
+"""Each app has a TrajectDB of its own. It must never end up in somebody else's memory, and never stop somebody else's program."""
+
+import os
+import subprocess
+import sys
+from datetime import datetime
+
+import pytest
+
+from stillhere import memory
+
+NOW = datetime(2026, 12, 28, 10, 30)
+pytestmark = pytest.mark.skipif(not memory.program(), reason="TrajectDB is not installed")
+
+
+def slow_start(folder):
+    """The real TrajectDB, which begins a second late, as on a computer that is busy."""
+    if os.name == "nt":
+        file = folder / "slow.cmd"
+        file.write_text(f'@ping -n 2 127.0.0.1 >nul\n@"{memory.program()}" %*\n')
+    else:
+        file = folder / "slow.sh"
+        file.write_text(f'#!/bin/sh\nsleep 1\nexec "{memory.program()}" "$@"\n')
+        file.chmod(0o755)
+    return file
+
+
+@pytest.fixture
+def first(tmp_path):
+    db, p = memory.start(tmp_path / "first", 16618 + os.getpid() % 50 * 20)
+    yield db, p, int((tmp_path / "first.log").read_text().split("listening on http://127.0.0.1:")[1].split()[0])
+    p.kill()
+    p.wait()
+
+
+def test_two_apps_that_want_the_same_port_never_share_a_memory(first, tmp_path):
+    db, _, port = first
+    memory.Memory(db).remember("p_1", "refused", "said to the first app", NOW)
+    assert memory._start(slow_start(tmp_path), tmp_path / "second", port) is None
+    other, p = memory.start(tmp_path / "second", port)          # it takes the next port, with a memory of its own
+    try:
+        assert memory.Memory(other).recall("p_1", NOW) == [] and len(memory.Memory(db).recall("p_1", NOW)) == 1
+    finally:
+        p.kill()
+        p.wait()
+
+
+def test_a_leftover_of_our_own_is_stopped(first, tmp_path):
+    _, p, _ = first
+    memory.stop_leftover(tmp_path / "first")
+    assert p.wait(10) is not None and not (tmp_path / "first.pid").exists()
+
+
+def test_a_number_that_now_belongs_to_another_program_is_left_alone(tmp_path):
+    other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+    try:
+        (tmp_path / "gone.pid").write_text(str(other.pid))
+        memory.stop_leftover(tmp_path / "gone")
+        assert other.poll() is None and not (tmp_path / "gone.pid").exists()
+    finally:
+        other.kill()
+        other.wait()
