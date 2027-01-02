@@ -22,6 +22,7 @@ import {
   agentStep, approvalStep, createOmega, createWorkflowCheckpointer, defineWorkflow, inputStep, outputStep, SqliteWorkflowRunStore, tool, toolStep, waitStep, workflowEdge,
 } from "@future-agi/omega-core";
 import { checker } from "./checker.ts";
+import { letGo } from "./let_go.ts";
 import { gemma, quiet, reader, readOnce } from "./reader.ts";
 
 const APP = process.env.STILLHERE_URL ?? "http://127.0.0.1:8090";
@@ -138,6 +139,7 @@ async function recall(name: string): Promise<Thread> {
   const t: Thread = { busy: false, over: false, begun: false, fails: 0 };
   const saved: any = await people.getWorkflowState(name, { checkpointer });
   if (saved) {
+    if (saved.status === "waiting") await letGo(checkpointer.store, saved.runId);
     const w = saved.status === "waiting" ? saved.state.steps.at(-1)?.waiting : undefined;
     if (w) Object.assign(t, { begun: true, waits: w.nodeId, key: w.resumeKey ?? w.approvalId });
     t.over = saved.status === "succeeded";
