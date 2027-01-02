@@ -226,7 +226,7 @@ class Reading:
         places = "|".join(sorted({re.escape(w) for c in self.cases for v in (c.get("village"), c.get("village_hi")) if v for w in v.lower().split()[:1]})) or "-"
         listed = {w for c in self.cases for v in (c["name"], c.get("name_hi"), c.get("village"), c.get("village_hi")) if v for w in v.lower().split()}
         joins = (",", "and", "or", "aur", "ya", "और", "या", "तथा", "&", "the", "village", "ji", "जी", "ko", "को", "ke", "के", "of", "both", "dono", "दोनों")
-        for m in re.finditer(r"(?<!\S)(?:except(?: aside| out)?|other than|apart from|aside from|(?:set|put) aside|rule out|save for|(?<=all )but|(?:all|every|any|each) village but|outside(?: of)?(?= (?:the |village |{places})\b)|not (?:in|from)(?= (?:the |village |{places})\b)|(?:, |but |^)not(?= (?:the )?(?:women|men|people|\S+$))|(?:, |but )not|leave(?: out| aside)?(?! the phone| phone| \w+ alone))(?!\S)".replace("{places}", places), self.row):
+        for m in re.finditer(r"(?<!\S)(?:except(?: aside| out)?|other than|apart from|aside from|(?:set|put) aside|rule out|save for|(?<=all )but|(?:all|every|any|each) village but|outside(?: of)?(?= (?:the |village |{places})\b)|not (?:in|from)(?= (?:the |village |{places})\b)|(?:, |but |^)not(?= (?:the )?(?:women|men|people|\S+$))|(?:, |but )not|(?:but )?leave(?: out| aside)?(?! the phone| phone| \w+ alone))(?!\S)".replace("{places}", places), self.row):
             n, hindi = self.at[m.start()], self.text[self.tokens[self.at[m.start()]][1]:].lower()
             if re.match(r"(?:chh?od|छोड|छोड़|अलावा|सिवाय|alawa|siwa)", hindi):
                 stop = max([i for i in range(n) if self.tokens[i][0] in (",", ".", ";", ":", "।", "aur", "और", "only")], default=-1)

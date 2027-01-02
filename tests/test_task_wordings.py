@@ -81,3 +81,10 @@ def test_orders_about_money_are_still_refused(words):
 def test_the_officer_reads_one_range():
     task = read_task("Check the men under 80 and over 70", ALL, TODAY)
     assert "aged 71 to 79" in sentence(task, who(task, ALL, TODAY), len(ALL))
+
+
+def test_a_word_that_only_joins_is_not_reported_as_left_over():
+    """It used to tell the officer: I did not use this word: but."""
+    task = read_task("Phone the families of everyone outside Sundarpur, but leave out Nathu Ram", ALL, TODAY)
+    assert not task["problem"] and not task["unused"]
+    assert {p["id"] for p in who(task, ALL, TODAY)} == {p["id"] for p in ALL if p["village"] != "Sundarpur" and p["name"] != "Nathu Ram"}
