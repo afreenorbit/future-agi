@@ -1,0 +1,12 @@
+/* Practice calls. One column, large type, for people who have never seen the app. */
+body.practice { background: #f3f5f5; margin: 0 } #practice { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; box-sizing: border-box }
+#practice h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 8px } #practice h2 { font-size: 22px; margin: 28px 0 10px }
+.langs { display: flex; gap: 8px; justify-content: flex-end } .langs button[aria-pressed="true"] { background: #17476b; color: #fff }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; padding: 0; margin: 0; list-style: none }
+.cards button { width: 100%; min-height: 64px; text-align: left; background: #fff; color: #17212b; border: 1px solid #b9c5cc; font-size: 18px } .cards button[aria-pressed="true"] { border: 3px solid #17476b }
+.card { background: #fff; border: 1px solid #b9c5cc; border-radius: 10px; padding: 16px 20px; font-size: 19px } .card p { margin: 0 0 8px } .card .soft { font-size: 16px }
+.agree { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0; font-size: 17px } .agree input { width: 24px; height: 24px; flex: none; margin-top: 3px }
+.says { background: #17212b; color: #fff; border-radius: 12px; padding: 20px 22px; font-size: 23px; line-height: 1.5; margin: 18px 0 } .says small { display: block; font-size: 15px; color: #b9c5cc; margin-top: 8px } .says .now { font-size: 15px; color: #8fe3bb; display: block; margin-bottom: 6px; font-weight: 400 }
+.answer { display: flex; gap: 10px } .answer input { flex: 1; min-width: 0; font: inherit; font-size: 19px; padding: 12px 14px; border: 1px solid #8a97a3; border-radius: 10px } .presses { display: flex; gap: 10px; margin: 12px 0 } .presses button { min-width: 64px; font-size: 22px }
+.choices { display: grid; gap: 8px; border: 0; padding: 0; margin: 0 } .choices label { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #b9c5cc; border-radius: 10px; padding: 12px 16px; font-size: 18px } .choices input { width: 20px; height: 20px; flex: none }
+#practice textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid #8a97a3; border-radius: 10px } .end { font-size: 20px } .wrote { background: #fff; border-left: 5px solid #17476b; padding: 12px 18px; margin: 14px 0 }

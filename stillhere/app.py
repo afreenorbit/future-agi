@@ -20,6 +20,7 @@ import time
 import traceback
 import uuid
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -37,6 +38,7 @@ from .agent import ADVICE, FLAGS, URGENT, Investigator, person_of, standing
 from .call import DONE, Call
 from .families import Family
 from .jobs import Jobs, made_up
+from .practice import Practice, printed
 from .letter import letter
 from .visits import visit_list
 from .names import similarity
@@ -49,6 +51,21 @@ COLUMNS = ["id", "name", "name_hi", "sex", "relation", "relation_name", "birth_y
 EXAMPLE = {"id": "EXAMPLE-1", "name": "Kamla Devi", "name_hi": "कमला देवी", "sex": "F", "relation": "husband", "relation_name": "Ram Prasad", "birth_year": "1946", "village": "Rampur Kalan", "marked_by": "Worker 7", "marked_how": "field_report", "marked_on": "10/12/2026",
            "death_date": "20/11/2026", "reported_by_name": "Mahesh", "list_published_on": "14/12/2026", "contact1_who": "daughter-in-law", "contact1_name": "Sunita", "contact1_phone": "0000001011", "contact2_who": "neighbour", "contact2_name": "Mahesh", "contact2_phone": "0000001012"}
 OBJECT_WITHIN = timedelta(days=15)        # NSAP Guidelines (2014), para 3.1.2: objections to a published list within 15 days
+
+
+class PracticeStart(BaseModel):
+    card: str
+    lang: str = "hi"
+    who: str = ""
+    consent: bool = False
+    hindi_at_home: bool | None = None
+
+
+class PracticeEnd(BaseModel):
+    meant: str
+    as_meant: str = ""
+    odd: list[int] = []
+    comment: str = ""
 
 
 class Say(BaseModel):
@@ -695,6 +712,61 @@ def create_app(desk: Desk | None = None) -> FastAPI:
     def results():
         return {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "results").glob("*.json"))}
 
+    # ---- practice calls with volunteers, see practice.py. They never touch the desk ----
+    def practice() -> Practice:
+        if not getattr(app.state, "practice", None):
+            app.state.practice = Practice(mem.HOME / "practice", d().model, json.loads((ROOT / "data/demo_cases.json").read_text(encoding="utf-8"))["cases"])
+        return app.state.practice
+
+    @app.get("/api/practice")
+    def practice_cards():
+        return practice().cards() | {"voice": bool(d().voice), "ears": bool(d().ears)}
+
+    @app.post("/api/practice")
+    def practice_start(body: PracticeStart):
+        with d().lock:
+            return practice().start(body.card, body.lang, body.who, body.consent, body.hindi_at_home)
+
+    @app.post("/api/practice/{sid}/reply")
+    def practice_reply(sid: str, body: Say):
+        with d().lock:
+            return practice().reply(sid, body.text, "typed")
+
+    @app.post("/api/practice/{sid}/heard")
+    async def practice_heard(sid: str, request: Request):
+        sound = await request.body()
+        if not d().ears or len(sound) > 1_000_000:
+            raise HTTPException(409, "Listening is not set up on this computer." if not d().ears else "That was too long to understand.")
+        try:
+            text = await run_in_threadpool(d().ears.hear, sound)
+        except (ValueError, EOFError, wave.Error) as e:
+            raise HTTPException(400, "That was not a sound recording.") from e
+
+        def go():
+            with d().lock:
+                return practice().reply(sid, text, "spoken")
+        return await run_in_threadpool(go)
+
+    @app.get("/api/practice/{sid}/voice/{turn}/{part}")
+    def practice_voice(sid: str, turn: int, part: int):
+        turns = practice().view(sid)["turns"]
+        if not d().voice or not 0 <= turn < len(turns) or turns[turn]["who"] != "agent" or not 0 <= part < len(found := parts(turns[turn]["text"])):
+            return Response(status_code=204)
+        return Response(d().voice.say(found[part]), media_type="audio/wav")
+
+    @app.post("/api/practice/{sid}/finish")
+    def practice_finish(sid: str, body: PracticeEnd):
+        with d().lock:
+            return practice().finish(sid, body.meant, body.as_meant, body.odd, body.comment)
+
+    @app.post("/api/practice/{sid}/forget")
+    def practice_forget(sid: str):
+        return practice().forget(sid)
+
+    @app.get("/practice/cards", response_class=HTMLResponse)
+    def practice_printed():
+        return printed()
+
     @app.post("/chat")
     def chat(m: Message):
         """One member of the family, played by a simulator. The first message only opens the call."""
@@ -715,6 +787,10 @@ def create_app(desk: Desk | None = None) -> FastAPI:
         @app.get("/")
         def home():
             return FileResponse(web / "index.html")
+
+        @app.get("/practice")
+        def practice_page():
+            return FileResponse(web / "practice.html")
 
         @app.get("/phone")
         def phone_page():
@@ -780,7 +856,8 @@ def open_desk() -> tuple[Desk, object]:
     path = os.environ.get("STILLHERE_DB", str(mem.HOME / "cases.db"))
     if path != ":memory:":
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-    proc = None
+    proc, first = None, ThreadPoolExecutor(1)
+    model = first.submit(reader.load)                           # the slowest part, so it begins first
     if os.environ.get("STILLHERE_MEMORY") == "in-process":
         db, where = mem.InProcess(), "inside the app"
     else:
@@ -788,7 +865,7 @@ def open_desk() -> tuple[Desk, object]:
         where = "TrajectDB"
     demo = json.loads((ROOT / "data/demo_cases.json").read_text(encoding="utf-8")) if os.environ.get("STILLHERE_DEMO", "1") == "1" else None
     fa = bool(record._provider)
-    model = reader.load()
+    model = model.result()
     return Desk(Store(path), db, model, demo, {"memory": where, "future_agi": fa, "readers": "word list only" if isinstance(model, reader.WordsOnly) else "word list and language model"}), proc
 
 
