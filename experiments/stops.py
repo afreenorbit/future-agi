@@ -45,7 +45,7 @@ class App:
         self.home, self.port, self.p, self.full = home, port, None, full
         needed = {f: home / "trajectdb" / f.name for f in memory.program().parent.iterdir() if f.is_file()}
         if full:
-            needed |= {f: home / "llm" / f.relative_to(listener.HOME) for f in [*(listener.HOME / "bin").rglob("*"), listener.HOME / "models" / listener.MODEL] if f.is_file()}
+            needed |= {f: home / "llm" / f.relative_to(listener.HOME) for f in [*(listener.HOME / "bin").rglob("*"), listener.HOME / "models" / listener.MODEL, *(listener.HOME / "read").glob("*.bin")] if f.is_file()}
         for f, to in needed.items():
             to.parent.mkdir(parents=True, exist_ok=True)
             try:
@@ -171,6 +171,8 @@ def main() -> None:
     ap.add_argument("--at-once", type=int, default=3)
     ap.add_argument("--save", action="store_true")
     a = ap.parse_args()
+    if a.full:
+        listener.Listener().close()                 # as get_ready.py leaves it: the model has read its instructions once
     calm = one(0, 0, 60, 8200, a.full)
     good, long = calm["files"], calm["seconds"]
     calls = sum(len(f["calls"]) for f in good.values())

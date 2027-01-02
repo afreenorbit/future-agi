@@ -138,6 +138,12 @@ def language_model() -> None:
                 t.extractall(folder / "bin", filter="data")
         pack.unlink()
     fetch(*MODEL, folder / "models" / "gemma-4-e2b.gguf")
+    try:
+        from stillhere.listener import Listener
+    except ImportError:                             # the image for the simulator gets the agent's own files later
+        return
+    print("  The language model reads its instructions. This takes about a minute, and only once.")
+    Listener().close()                              # what it made of them is kept, so that after a stop it is back in seconds
 
 
 def voice() -> None:

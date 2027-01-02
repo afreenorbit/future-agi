@@ -40,6 +40,8 @@ def test_we_do_not_ask_for_her_when_she_is_out(model, reply):
         call.reply("Yes")
     assert call.state == "visit" and any(w in call.turns[-1].text for w in ("Where and when", "कहाँ और कब"))
     call.reply("Come on Monday morning")
+    if call.state == "status":                              # "she is no more living here": with the model on it asks once more, in plain words
+        call.reply("She is living")
     assert "said_alive" in kinds(finish(call)) and any("Monday" in f.text for f in call.facts if f.kind == "visit_time")
 
 

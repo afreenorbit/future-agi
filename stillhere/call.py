@@ -1009,6 +1009,8 @@ class Call:
             self._note("wrong_number", "nothing", "Does not know this person")
             return self._end("wrong_number", "end_wrong")
         if self.turns[-2].state == "last_seen" and (r.answer not in ("alive", "died") and r.words not in ("alive", "died")):
+            if (reader.asks_something(text) or not re.search(r"\w", text)) and not any(t.state in PLAINLY for t in self.turns if t.who == "agent"):
+                return self._ask("status", "plain")         # "What do you mean?" is no reason to hang up on them
             if re.search(r"\w", text):
                 self._note("last_seen", "nothing", f"Asked when they last saw or spoke to {self.p.name}, they said: “{text}”")
             return self._ask("second", "second_unsure") if self.second and not any(t.state == "second" for t in self.turns) else self._end("unclear", "end_unclear")
@@ -1125,6 +1127,8 @@ class Call:
             return self._ask("visit", "visit")
         if self.state in ("status", "sure_alive") and self.speaker != "self" and reader.passes_the_phone(text):       # "Here, talk to her yourself"
             return self._ask("self_sure", "self_sure")
+        if any(f.kind == "visit_time" for f in self.facts):     # they have given us a day already, and then we asked once more how she is
+            return self._next()
         if any(heard.IN_JAIL.search(reader.plain(t.text)) for t in self.turns[-3:] if t.who == "family" and t.state != "who"):
             return self._ask("visit", "visit_where")        # nothing to be glad about, and no use in asking for him at the phone
         place, sure = self._sense("PLACE") if self.state in ("status", "sure_alive", "who") else ("", 0)
@@ -1154,6 +1158,8 @@ class Call:
 
     def _phone(self, text: str) -> str:
         if (life := self._life(text).answer) == "died" or life == "ask" and self._sounds_dead():
+            if life != "died" and reader.names_a_day(text):     # "Come on Monday morning" must not be lost while we ask openly once more
+                self._note("visit_time", "nothing", f"Asked when an officer can meet them: “{text}”")
             return self._dead(text) if life == "died" else self._ask("status", "plain_sad")
         if reader.only_hearsay(self._she(text), self.speaker, self.p.sex):
             return self._unsure_after_all(text)
@@ -1187,6 +1193,8 @@ class Call:
 
     def _visit(self, text: str) -> str:
         if (life := self._life(text).answer) == "died" or life == "ask" and self._sounds_dead():
+            if life != "died" and reader.names_a_day(text):     # "Come on Monday morning" must not be lost while we ask openly once more
+                self._note("visit_time", "nothing", f"Asked when an officer can meet them: “{text}”")
             return self._dead(text) if life == "died" else self._ask("status", "plain_sad")
         if reader.only_hearsay(self._she(text), self.speaker, self.p.sex):
             return self._unsure_after_all(text)

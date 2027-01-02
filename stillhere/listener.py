@@ -152,6 +152,15 @@ def _who(said: str) -> str:
     return f"Reply: {said}"
 
 
+FLAGS = ("--no-webui", "--swa-full", "-cms", "0", "-cram", "0", "-ngl", "0", "--log-disable")          # "-cram 0": otherwise it keeps old prompts and grows to 8 GB
+
+
+def _kept() -> Path:
+    """Where the model keeps what it has read of its own instructions, about 75 MB. Nothing that a family says is ever written here."""
+    (HOME / "read").mkdir(parents=True, exist_ok=True)
+    return HOME / "read"
+
+
 class Listener:
     """`life` and `who` give back {letter: how likely}. A reply is never sent anywhere but to the program this class starts."""
 
@@ -165,24 +174,60 @@ class Listener:
         if not self.port:
             self.port = _free_port()
             self._proc = subprocess.Popen([str(program()), "-m", str(HOME / "models" / MODEL), "--host", "127.0.0.1", "--port", str(self.port), "-c", "24576", "--parallel", "6", "-t", str(threads or max(2, min(6, (os.cpu_count() or 4) // 2))),
-                                           "--no-webui", "--swa-full", "-cms", "0", "-cram", "0", "-ngl", "0", "--log-disable"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)          # "-cram 0": otherwise it keeps old prompts and grows to 8 GB
+                                           *FLAGS, "--slot-save-path", str(_kept())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             atexit.register(self.close)
-        self._wait()
         self.head = {k: _START + rules + _END + "".join(_TURN + (_life(*s[:3]) if k.startswith("life") else _who(s[0])) + _ANSWER + s[-1] + _END for s in shots) for k, (rules, shots, _) in ORDERS.items()}
         self.whole_head = _START + WHOLE + _END + "".join(_TURN + _sheet(*who, call) + _TURN.join(WHOLE_ASKS[k] + _ANSWER + v + _END for k, v in (a.split("=") for a in answers.split())) for who, call, answers in WHOLE_SHOTS)
-        self._letter("LIFE", _sheet(*_MEENA, "Office: Hello?"))
-        for k in ORDERS:                                    # read the instructions once now, so that the first caller does not wait
-            self._ask(k, _life(HOW, "son", "hello") if k == "life" else _life(HOW_M, "son", "hello") if k == "life_him" else _who("hello"))
+        self._wait()
+        self.read_before = self._read_instructions()
+
+    def _read_instructions(self) -> bool:
+        """Reading the instructions takes more than half a minute, so what the model makes of them is kept on the disk.
+
+        The model always works from that copy, also the first time. A copy is not exactly the same as having just read them: the likelihoods differ
+        by a few hundredths. If only a new process used it, a stop could change what the agent decides. True when nothing had to be read."""
+        heads, known = [*self.head.values(), self.whole_head], True
+        if self._proc is None:                              # somebody else's program, which may keep nothing
+            for slot, head in enumerate(heads):
+                self._post("/completion", {"prompt": head, "n_predict": 0, "cache_prompt": True, "id_slot": slot})
+            return False
+        made_by = f"{MODEL} {(HOME / 'models' / MODEL).stat().st_size} {program().stat().st_size} {FLAGS}"
+        names = [hashlib.sha256(f"{made_by}\n{head}".encode()).hexdigest()[:24] + ".bin" for head in heads]
+        for slot, (name, head) in enumerate(zip(names, heads)):
+            for again in range(2):
+                if not (_kept() / name).exists():
+                    known = False
+                    self._post("/completion", {"prompt": head, "n_predict": 0, "cache_prompt": True, "id_slot": slot})
+                    part = f"{name}.{os.getpid()}.part"
+                    self._post(f"/slots/{slot}?action=save", {"filename": part})
+                    os.replace(_kept() / part, _kept() / name)                       # whole, or not there: a stop may come at any moment
+                try:
+                    self._post(f"/slots/{slot}?action=erase", {})
+                    if self._post(f"/slots/{slot}?action=restore", {"filename": name})["n_restored"] > 0:
+                        break
+                except (OSError, KeyError):
+                    if again:
+                        raise
+                (_kept() / name).unlink(missing_ok=True)     # not readable: read the instructions once more
+        for old in _kept().iterdir():                        # from other instructions or another model, or left half done by a stop an hour ago
+            if old.name not in names and (old.suffix == ".bin" or time.time() - old.stat().st_mtime > 3600):
+                old.unlink(missing_ok=True)
+        return known
+
+    def _post(self, path: str, body: dict) -> dict:
+        req = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", json.dumps(body).encode(), {"content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.load(r)
 
     def _wait(self) -> None:
-        for _ in range(240):
+        for _ in range(1200):
             try:
                 with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/health", timeout=2):
                     return
             except OSError:
                 if self._proc and self._proc.poll() is not None:
                     raise RuntimeError("The language model could not be started on this computer.") from None
-                time.sleep(0.5)
+                time.sleep(0.1)
         raise RuntimeError("The language model took too long to start.")
 
     def _ask(self, kind: str, body: str) -> dict[str, float]:
