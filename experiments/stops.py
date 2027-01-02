@@ -9,7 +9,7 @@ advice, the same calls to the same people, the same words from the family, once.
     python experiments/stops.py --jobs 25 --save   what results/stops.json holds
     python experiments/stops.py --full --save      the 9 demo cases with the language model and all three agents (results/stops-full.json)
 
-What gets killed is chosen by lot: everything at once, only the app, or only Omega. Without --full no language model is used, and the families talk
+What gets killed is chosen by lot: everything at once, only the app, only Omega, only TrajectDB or only the language model. Without --full no language model is used, and the families talk
 without pauses, so that a hundred stops fit in a few minutes. With --full the app starts the model itself, as it does for you, so the time until it
 is back includes loading the model.
 """
@@ -79,9 +79,9 @@ class App:
 
     def kill(self, what: str) -> None:
         """No goodbye: the processes are gone from one moment to the next."""
-        if what == "omega":
-            pid = self.ask("/api/job")["process"]
-            subprocess.run(["taskkill", "/F", "/PID", str(pid)] if os.name == "nt" else ["kill", "-9", str(pid)], capture_output=True)
+        if what in PROGRAMS:
+            for pid in [self.ask("/api/job")["process"]] if what == "omega" else children(self.p.pid, PROGRAMS[what]):
+                subprocess.run(["taskkill", "/F", "/PID", str(pid)] if os.name == "nt" else ["kill", "-9", str(pid)], capture_output=True)
             return
         family = children(self.p.pid) if what == "everything" else []
         for pid in [self.p.pid, *family]:
@@ -92,17 +92,21 @@ class App:
         self.kill("everything")
 
 
-def children(pid: int) -> list[int]:
+PROGRAMS = {"omega": "node", "memory": "trajectdb", "model": "llama-server"}         # the three that the app starts, and has to start again when one of them dies
+
+
+def children(pid: int, name: str = "") -> list[int]:
     if os.name == "nt":
-        rows = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process | ForEach-Object { \"$($_.ProcessId) $($_.ParentProcessId)\" }"], capture_output=True, text=True).stdout.split("\n")
+        rows = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process | ForEach-Object { \"$($_.ProcessId) $($_.ParentProcessId) $($_.Name)\" }"], capture_output=True, text=True).stdout.split("\n")
     else:
-        rows = subprocess.run(["ps", "-eo", "pid=,ppid="], capture_output=True, text=True).stdout.split("\n")
-    above = {int(a): int(b) for a, b in (r.split() for r in rows if len(r.split()) == 2)}
+        rows = subprocess.run(["ps", "-eo", "pid=,ppid=,comm="], capture_output=True, text=True).stdout.split("\n")
+    rows = [r.split(None, 2) for r in rows if len(r.split(None, 2)) == 3]
+    above, called = {int(a): int(b) for a, b, _ in rows}, {int(a): c for a, _, c in rows}
     out, look = [], [pid]
     while look:
         look = [c for c, p in above.items() if p in look and c not in out and c != pid]
         out += look
-    return out
+    return [c for c in out if called[c].strip().split("/")[-1].startswith(name)]
 
 
 def files(app: App) -> dict:
@@ -116,9 +120,9 @@ def files(app: App) -> dict:
     return out
 
 
-def one(n: int, stops: int, long: float, port: int, full: bool = False, kinds=("everything", "everything", "app", "omega")) -> dict:
+def one(n: int, stops: int, long: float, port: int, full: bool = False, kinds=("everything", "everything", "app", "omega", "memory", "model")) -> dict:
     """One job from start to finish, with so many stops on the way. `long` is how many seconds the job takes without one."""
-    rng, home = random.Random(n), Path(tempfile.mkdtemp(prefix="stops-"))
+    rng, home, kinds = random.Random(n), Path(tempfile.mkdtemp(prefix="stops-")), [k for k in kinds if full or k != "model"]
     app = App(home, port, full)
     seen, back = [], []
     try:
@@ -138,7 +142,7 @@ def one(n: int, stops: int, long: float, port: int, full: bool = False, kinds=("
             waited = now["status"] == "ready" and all(p["status"] == "new" for p in now["people"])
         app.ask("/api/job/1/start", {})
         began, away = time.monotonic(), 0.0
-        at = sorted(rng.uniform(0.02, 0.98) * long for _ in range(stops))
+        at = sorted(rng.uniform(0.02, 0.85 if full else 0.98) * long for _ in range(stops))
         while (job := app.ask("/api/job")["job"])["status"] != "done":
             if time.monotonic() - began > long * 3 + stops * 60 + 60:
                 return {"job": n, "stops": seen, "waited": waited, "finished": False, "where": [p for p in job["people"] if p["status"] not in ("ready", "decided")][:5]}
@@ -146,14 +150,15 @@ def one(n: int, stops: int, long: float, port: int, full: bool = False, kinds=("
                 at.pop(0)
                 kind, t = rng.choice(kinds), time.monotonic()
                 app.kill(kind)
-                if kind != "omega":
+                if kind not in PROGRAMS:
                     app.start()
                 now = app.ask("/api/job")["job"]
-                seen.append({"killed": kind, "in_a_call": kind != "omega" and "in the middle" in (now["moments"][-1]["text"] if now["moments"] else ""), "done": now["done"]})
+                seen.append({"killed": kind, "in_a_call": kind not in PROGRAMS and "in the middle" in (now["moments"][-1]["text"] if now["moments"] else ""), "done": now["done"]})
                 while not app.ask("/api/job")["works"]:                 # Omega is back when it asks for work again
                     time.sleep(0.05)
                 away += time.monotonic() - t
-                back.append(time.monotonic() - t)
+                if kind not in ("memory", "model"):                     # the app goes on by itself while these two are started again
+                    back.append(time.monotonic() - t)
             time.sleep(0.02)
         took = time.monotonic() - began - away
         time.sleep(0.3)

@@ -257,7 +257,7 @@ class Desk:
 
     def reader_address(self) -> str:
         """Where the language model on this computer listens, for Omega's reading agent. Empty in the light version."""
-        return os.environ.get("STILLHERE_READER_URL") or (f"http://127.0.0.1:{self.model.port}" if getattr(self.model, "port", 0) else "")
+        return os.environ.get("STILLHERE_READER_URL") or getattr(self.model, "address", "")
 
     def phone_near(self) -> bool:
         return time.monotonic() - self.phone["seen"] < 5
@@ -490,6 +490,7 @@ def create_app(desk: Desk | None = None) -> FastAPI:
         threading.Thread(target=keep_time, args=(app.state.desk, stop), daemon=True).start()
         if desk is None:
             threading.Thread(target=keep_omega, args=(app.state.desk, stop), daemon=True).start()
+            threading.Thread(target=keep_helpers, args=(app.state, stop), daemon=True).start()
         yield
         stop.set()
         record.stop_future_agi()
@@ -849,6 +850,21 @@ def keep_omega(desk: Desk, stop: threading.Event) -> None:
                 desk.jobs.process = p.pid
     if p and p.poll() is None:
         p.terminate()
+
+
+def keep_helpers(state, stop: threading.Event) -> None:
+    """Looks after the other two programs, the language model and TrajectDB. Either of them may die on its own, and then it is started again."""
+    while not stop.wait(1):
+        try:
+            getattr(state.desk.model, "look_after", lambda: None)()
+            if state.desk.status.get("readers", "").endswith("model") and not hasattr(state.desk.model, "life"):
+                state.desk.status["readers"] = "word list only"
+            if state.proc and state.proc.poll() is not None and not stop.is_set():
+                state.desk.agent.memory.db.db, state.proc = mem.start()
+                with state.desk.lock:
+                    state.desk.agent.memory.db.send()           # what could not be passed on while it was away
+        except Exception:                                       # it will be tried again in a second
+            traceback.print_exc()
 
 
 def open_desk() -> tuple[Desk, object]:

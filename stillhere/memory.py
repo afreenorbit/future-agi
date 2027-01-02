@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import secrets
 import signal
 import socket
 import subprocess
@@ -94,18 +95,23 @@ def program() -> Path | None:
     return None
 
 
-def client(url: str = URL):
+def client(url: str = URL, key: str | None = None):
+    """Without a key: the one that the running app wrote down for its own TrajectDB, so that another program of the same person can ask it something."""
     sys.path.insert(0, str(HOME / "trajectdb"))
     from trajectdb import TrajectClient           # one file from the TrajectDB repository, Apache-2.0
 
-    return TrajectClient(url)
+    note = (HOME / "memory").with_suffix(".key")
+    return TrajectClient(url, api_key=key or (note.read_text() if note.exists() else None))
 
 
 def _is_ours(pid: int) -> bool:
     """Is this process the TrajectDB in our own folder? A number alone proves nothing: after a stop the computer may have given it to another program."""
     exe = program()
-    if not exe:
-        return False
+    return bool(exe) and is_program(pid, exe)
+
+
+def is_program(pid: int, exe: Path | None = None) -> bool:
+    """Is there a process with this number, and is it this program? Without `exe`: is there one at all?"""
     if os.name == "nt":
         import ctypes
         from ctypes import wintypes
@@ -122,11 +128,11 @@ def _is_ours(pid: int) -> bool:
         try:
             path, size, code = ctypes.create_unicode_buffer(1024), wintypes.DWORD(1024), wintypes.DWORD()
             alive = api.GetExitCodeProcess(handle, ctypes.byref(code)) and code.value == 259
-            return bool(alive and api.QueryFullProcessImageNameW(handle, 0, path, ctypes.byref(size))) and _same_file(path.value, exe)
+            return bool(alive and (exe is None or api.QueryFullProcessImageNameW(handle, 0, path, ctypes.byref(size)) and _same_file(path.value, exe)))
         finally:
             api.CloseHandle(handle)
     out = subprocess.run(["ps", "-p", str(pid), "-o", "args="], capture_output=True, text=True).stdout.strip()
-    return out.startswith(f"{exe} ")
+    return bool(out) if exe is None else out.startswith(f"{exe} ")
 
 
 def _same_file(a, b) -> bool:
@@ -170,14 +176,21 @@ def start(data: Path | None = None, port: int = 14318):
 
 def _start(exe: Path, data: Path, port: int):
     """On this port, or not at all. Another program may take the port in the same moment, and then an answer on it is not from ours. So we wait
-    until our own TrajectDB writes into our own log that it has the port. How long that takes depends on the computer, so time proves nothing."""
-    log = data.with_suffix(".log")
+    until our own TrajectDB writes into our own log that it has the port. How long that takes depends on the computer, so time proves nothing.
+
+    It gets a new secret key each time. When it dies, its port is free, and another program may take it before ours is back. That may even be the
+    TrajectDB of a second copy of this app. Without the key, what a family said would be written into the memory of the wrong one."""
+    log, key = data.with_suffix(".log"), secrets.token_hex(24)
     before = log.stat().st_size if log.exists() else 0
     with open(log, "a") as out:
         p = subprocess.Popen([str(exe), "serve", "--data", str(data), "--bind", f"127.0.0.1:{port}", "--grpc-bind", f"127.0.0.1:{port - 1}", "--pg-bind", f"127.0.0.1:{port + 1114}",
-                              "--clickhouse-tcp-port", "0", "--workers", "4", "--wal-fsync-every", "1"], stdout=out, stderr=subprocess.STDOUT)
+                              "--clickhouse-tcp-port", "0", "--workers", "4", "--wal-fsync-every", "1"], stdout=out, stderr=subprocess.STDOUT, env=os.environ | {"TRAJECTDB_API_KEYS": f"admin:{key}"})
     data.with_suffix(".pid").write_text(str(p.pid))
-    c = client(f"http://127.0.0.1:{port}")
+    note = data.with_suffix(".key")
+    note.touch(mode=0o600)                                      # only for the person who started the app
+    note.write_text(key)
+    c = client(f"http://127.0.0.1:{port}", key)
+    c.program = p
     for _ in range(300):
         if p.poll() is not None:
             break

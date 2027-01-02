@@ -21,8 +21,12 @@ export const reader = (form: Form): any =>
 
 /** The reader has a place of its own in the model, so that the next caller does not have to wait. It answers at once, without thinking aloud first. */
 const slot = Number(process.env.STILLHERE_READER_SLOT ?? 5);
-const ownSlot = (url: any, init: any) => fetch(url, { ...init, signal: AbortSignal.timeout(60_000), body: JSON.stringify({ ...JSON.parse(init.body), id_slot: slot, cache_prompt: true, max_tokens: 400, chat_template_kwargs: { enable_thinking: false } }) });
-export const gemma = (address: string): any => chatCompletionsModel({ id: "gemma", model: "gemma", baseUrl: `${address}/v1`, nativeStructuredOutput: true, fetch: ownSlot } as any);
+const ownSlot = (key: string) => (url: any, init: any) => fetch(url, { ...init, headers: { ...init.headers, ...(key && { authorization: `Bearer ${key}` }) }, signal: AbortSignal.timeout(60_000), body: JSON.stringify({ ...JSON.parse(init.body), id_slot: slot, cache_prompt: true, max_tokens: 400, chat_template_kwargs: { enable_thinking: false } }) });
+/** The app gives the address as http://127.0.0.1:port#key. Without the key the model answers nobody. */
+export const gemma = (address: string): any => {
+  const [at, key = ""] = address.split("#");
+  return chatCompletionsModel({ id: "gemma", model: "gemma", baseUrl: `${at}/v1`, nativeStructuredOutput: true, fetch: ownSlot(key) } as any);
+};
 /** The officer's words may hold names, so Omega keeps no record of this agent here. Future AGI gets its steps, times and tokens, and none of the words. */
 export const quiet: any = { record() {} };
 

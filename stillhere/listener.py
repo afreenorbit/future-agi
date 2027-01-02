@@ -11,16 +11,21 @@ from __future__ import annotations
 
 import atexit
 import hashlib
+import http.client
 import json
 import math
 import os
 import re
+import secrets
+import signal
 import socket
 import subprocess
 import threading
 import time
 import urllib.request
 from pathlib import Path
+
+from . import memory
 
 HOME = Path(os.environ.get("STILLHERE_HOME", Path.home() / ".still-here")) / "llm"
 MODEL = "gemma-4-e2b.gguf"
@@ -131,6 +136,8 @@ WHOLE_SHOTS = [
     (_GOPAL, "Office: May I know who is speaking?\nCaller: main pinky, papa bahar gaye, main homework kar rahi hu", "WHO=C LIFE=E PLACE=E"),
 ]
 ORDERS = {"life": (LIFE, LIFE_SHOTS, "ABCDE"), "life_him": (LIFE_HIM, LIFE_HIM_SHOTS, "ABCDE"), "who": (WHO, WHO_SHOTS, "ABCDEFGHIJKLMN"), "alarm": (ALARM, ALARM_SHOTS, "ABCN")}
+NOTHING = {"life": "E", "life_him": "E", "who": "N", "alarm": "N", "LIFE": "E", "WHO": "E", "PLACE": "E", "YES": "C", "DANGER": "A", "ASK": "A"}      # the letter that says nothing, for each question
+_AWAY = (OSError, http.client.HTTPException, ValueError, KeyError, RuntimeError)
 _START, _TURN, _ANSWER, _END = "<|turn>system\n", "<|turn>user\n", "<turn|>\n<|turn>model\n", "<turn|>\n"
 
 
@@ -161,6 +168,23 @@ def _kept() -> Path:
     return HOME / "read"
 
 
+def _notes() -> Path:
+    (HOME / "running").mkdir(parents=True, exist_ok=True)
+    return HOME / "running"
+
+
+def stop_leftovers() -> None:
+    """If the app was closed by force, its model is still running, and takes two gigabytes of memory for nobody. Stop it, but only if the app that
+    started it is gone, and only if it is the program in our own folder."""
+    for note in _notes().iterdir():
+        owner, pid = int(note.name.split("-")[0]), int(note.read_text() or 0)
+        if owner == os.getpid() or memory.is_program(owner):
+            continue
+        if pid and memory.is_program(pid, program()):
+            os.kill(pid, signal.SIGTERM)
+        note.unlink(missing_ok=True)
+
+
 class Listener:
     """`life` and `who` give back {letter: how likely}. A reply is never sent anywhere but to the program this class starts."""
 
@@ -169,17 +193,52 @@ class Listener:
     def __init__(self, port: int | None = None, threads: int | None = None):
         self._seen: dict = {}
         self._lock = threading.Lock()
-        self._proc = None
-        self.port = port or int(os.environ.get("STILLHERE_LISTENER_PORT") or 0)
-        if not self.port:
-            self.port = _free_port()
-            self._proc = subprocess.Popen([str(program()), "-m", str(HOME / "models" / MODEL), "--host", "127.0.0.1", "--port", str(self.port), "-c", "24576", "--parallel", "6", "-t", str(threads or max(2, min(6, (os.cpu_count() or 4) // 2))),
-                                           *FLAGS, "--slot-save-path", str(_kept())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            atexit.register(self.close)
+        self._proc, self._closed, self.came_back = None, False, 0
+        self.port, self.threads = port or int(os.environ.get("STILLHERE_LISTENER_PORT") or 0), threads or max(2, min(6, (os.cpu_count() or 4) // 2))
+        ours = not self.port
+        self.port = self.port or _free_port()
+        self._key = secrets.token_hex(24) if ours else ""    # without it, any program on this computer, and any web page open on it, could ask the model what was said
         self.head = {k: _START + rules + _END + "".join(_TURN + (_life(*s[:3]) if k.startswith("life") else _who(s[0])) + _ANSWER + s[-1] + _END for s in shots) for k, (rules, shots, _) in ORDERS.items()}
         self.whole_head = _START + WHOLE + _END + "".join(_TURN + _sheet(*who, call) + _TURN.join(WHOLE_ASKS[k] + _ANSWER + v + _END for k, v in (a.split("=") for a in answers.split())) for who, call, answers in WHOLE_SHOTS)
+        if ours:
+            atexit.register(self.close)
+            self._launch()
+        else:
+            self._wait()
+            self.read_before = self._read_instructions()
+
+    @property
+    def address(self) -> str:
+        """For the two Omega agents that use this model too. What comes after the # is the key, and is never part of a request's address."""
+        return f"http://127.0.0.1:{self.port}" + f"#{self._key}" * bool(self._key)
+
+    def _launch(self) -> None:
+        stop_leftovers()
+        self._proc = subprocess.Popen([str(program()), "-m", str(HOME / "models" / MODEL), "--host", "127.0.0.1", "--port", str(self.port), "-c", "24576", "--parallel", "6", "-t", str(self.threads),
+                                       *FLAGS, "--slot-save-path", str(_kept())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=os.environ | {"LLAMA_API_KEY": self._key})
+        (_notes() / f"{os.getpid()}-{self.port}").write_text(str(self._proc.pid))
         self._wait()
         self.read_before = self._read_instructions()
+
+    def _bring_back(self) -> bool:
+        """The program died on its own, or does not answer any more. Start it again in its old place. This takes about five seconds."""
+        if self._proc is None or self._closed:
+            return False
+        self._proc.kill()
+        self._proc.wait()
+        try:
+            self._launch()
+        except _AWAY:
+            return False
+        self.came_back += 1
+        return True
+
+    def look_after(self) -> None:
+        """Called once a second by the app, so that the next caller does not have to wait for it."""
+        if self._proc and not self._closed and self._proc.poll() is not None:
+            with self._lock:
+                if self._proc.poll() is not None:
+                    self._bring_back()
 
     def _read_instructions(self) -> bool:
         """Reading the instructions takes more than half a minute, so what the model makes of them is kept on the disk.
@@ -214,9 +273,11 @@ class Listener:
                 old.unlink(missing_ok=True)
         return known
 
-    def _post(self, path: str, body: dict) -> dict:
-        req = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", json.dumps(body).encode(), {"content-type": "application/json"})
-        with urllib.request.urlopen(req, timeout=180) as r:
+    def _post(self, path: str, body: dict, patience: float = 180) -> dict:
+        if self._proc and self._proc.poll() is not None:     # whoever answers on this port now is not the one we started
+            raise ConnectionError("The language model has stopped")
+        req = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", json.dumps(body).encode(), {"content-type": "application/json"} | ({"authorization": f"Bearer {self._key}"} if self._key else {}))
+        with urllib.request.urlopen(req, timeout=patience) as r:
             return json.load(r)
 
     def _wait(self) -> None:
@@ -241,9 +302,10 @@ class Listener:
         if key in self._seen:
             return self._seen[key]
         ask = {"prompt": prompt, "n_predict": 1, "temperature": 0, "n_probs": 24, "cache_prompt": True, "id_slot": slot}
-        req = urllib.request.Request(f"http://127.0.0.1:{self.port}/completion", json.dumps(ask).encode(), {"content-type": "application/json"})
-        with self._lock, urllib.request.urlopen(req, timeout=60) as r:
-            top = json.load(r)["completion_probabilities"][0]["top_logprobs"]
+        with self._lock:
+            top = self._likely(ask)
+        if top is None:                                      # it says nothing about this reply, and from now on the word list listens alone
+            return dict.fromkeys(letters, 0.0) | {NOTHING[kind]: 0.01}
         p = dict.fromkeys(letters, 0.0)
         for t in top:
             if t["token"].strip() in p:
@@ -251,6 +313,16 @@ class Listener:
         total = sum(p.values()) or 1.0
         self._seen[key] = out = {k: v / total for k, v in p.items()}
         return out
+
+    def _likely(self, ask: dict) -> list[dict] | None:
+        for _ in range(2):
+            try:
+                return self._post("/completion", ask, 60)["completion_probabilities"][0]["top_logprobs"]
+            except _AWAY:
+                if not self._bring_back():
+                    break
+        self.__class__ = Gone
+        return None
 
     def life(self, question: str, speaker: str, said: str, sex: str = "") -> tuple[str, float]:
         """The most likely letter for what this says about the pensioner, and how likely it is."""
@@ -277,8 +349,23 @@ class Listener:
         return self._letter(question, _sheet(name, sex, tie, village, said))
 
     def close(self) -> None:
+        self._closed = True
         if self._proc and self._proc.poll() is None:
             self._proc.terminate()
+        (_notes() / f"{os.getpid()}-{self.port}").unlink(missing_ok=True)
+
+
+class Gone:
+    """What is left of a Listener whose program cannot be brought back. It can answer nothing, so the word list does the listening: the agent asks
+    again more often and sends an officer more often, and every call goes on."""
+
+    name = ""
+
+    def look_after(self) -> None:
+        pass
+
+    def close(self) -> None:
+        pass
 
 
 def _free_port() -> int:

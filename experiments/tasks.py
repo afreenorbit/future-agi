@@ -75,7 +75,10 @@ def main() -> None:
     file = ROOT / "results/tasks_model.json"             # what the agent wrote for each sentence, so that a score can be repeated without it
     kept = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
     if a.model:
-        kept |= {m["words"]: m for m in ask_the_model(os.environ.get("STILLHERE_READER_URL", "http://127.0.0.1:8091"), cases)}
+        if not reader.available():
+            raise SystemExit("This needs the language model: python get_ready.py")
+        model = reader.load()                            # it stops together with this program
+        kept |= {m["words"]: m for m in ask_the_model(model.address, cases)}
         file.write_text(json.dumps(kept, ensure_ascii=False, indent=0), encoding="utf-8")
     said = [kept.get(t["words"]) for t in TASKS]
     score, rows = collections.defaultdict(collections.Counter), []

@@ -40,7 +40,7 @@ def main() -> None:
         if not reader.available():
             raise SystemExit("This needs the language model: python get_ready.py")
         model = reader.load()                               # it stops together with this program
-        address = f"http://127.0.0.1:{model.port}"
+        address = model.address
 
     def some(k: int) -> list[dict]:
         lines = "\n".join(json.dumps({"id": f"{c['test']}/{c['id']}", "ask": second_look.ask([{"who": "family" if who == "person" else "agent", "text": text} for who, text in c["call"]]), "form": second_look.FORM, "model": address}, ensure_ascii=False) for c in calls[k::3])

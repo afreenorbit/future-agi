@@ -8,6 +8,8 @@ from datetime import datetime
 import pytest
 
 from stillhere import memory
+from stillhere.carry_on import Outbox
+from stillhere.store import Store
 
 NOW = datetime(2026, 12, 28, 10, 30)
 pytestmark = pytest.mark.skipif(not memory.program(), reason="TrajectDB is not installed")
@@ -60,3 +62,32 @@ def test_a_number_that_now_belongs_to_another_program_is_left_alone(tmp_path):
     finally:
         other.kill()
         other.wait()
+
+
+def test_what_a_family_said_never_goes_to_the_app_that_took_the_port(first, tmp_path):
+    """Found by killing TrajectDB alone while three apps were working: one app lost an entry, and its neighbour had it twice."""
+    db, p, port = first
+    box = Outbox(db, Store())
+    mine = memory.Memory(box)
+    mine.remember("p_1", "answered", "before", NOW)
+    p.kill()
+    p.wait()
+    other, q = memory.start(tmp_path / "second", port)
+    try:
+        assert f":{port}" in (tmp_path / "second.log").read_text()              # the neighbour has our port now
+        mine.remember("p_1", "refused", "asked not to be called again", NOW)
+        with pytest.raises(ConnectionError):
+            box._patiently(lambda: db.recall_memory("", user_id="p_1", as_of_ns=memory._ns(NOW)), 0)
+        db.program = None                                                       # even if we had not noticed that ours is gone, the neighbour does not know our key
+        box.send()
+        assert memory.Memory(other).recall("p_1", NOW) == [] and len(box.store.queued()) == 1
+        box.db, r = memory.start(tmp_path / "first", port)
+        try:
+            box.send()
+            assert [m["text"] for m in mine.recall("p_1", NOW)] == ["before", "asked not to be called again"] and not box.store.queued()
+        finally:
+            r.kill()
+            r.wait()
+    finally:
+        q.kill()
+        q.wait()

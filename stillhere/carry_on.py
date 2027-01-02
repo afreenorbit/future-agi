@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import time
 from datetime import datetime
+from http.client import HTTPException
 from uuid import uuid4
 
 from .call import Call, Fact, Person, Turn
@@ -87,12 +88,30 @@ class Outbox:
         self._add("log_score", {"trace_id": trace_id, "name": name, "value": value, **more})
 
     def recall_memory(self, query="", *, user_id=None, as_of_ns=None, limit=10) -> list[dict]:
-        found = {r["memory"].get("memory_id") or str(i): r for i, r in enumerate(self.db.recall_memory(query, user_id=user_id, as_of_ns=as_of_ns, limit=limit))}
+        found = {r["memory"].get("memory_id") or str(i): r for i, r in enumerate(self._patiently(lambda: self.db.recall_memory(query, user_id=user_id, as_of_ns=as_of_ns, limit=limit)))}
         for row in self.store.queued():
             m = row["body"]
             if row["kind"] == "put_memory" and m["user_id"] == user_id and m["valid_from_ns"] <= as_of_ns < m.get("valid_until_ns", 1 << 63):
                 found.setdefault(m["memory_id"], {"memory": {"recorded_ns": time.time_ns() + row["id"], **m}})
         return list(found.values())[-limit:]
+
+    def _patiently(self, read, seconds: float = 40):
+        """What they told us before matters for the next call, so it is not left out because TrajectDB died a moment ago. The app starts it again (keep_helpers)."""
+        end = time.monotonic() + seconds
+        while True:
+            try:
+                self._only_ours()
+                return read()
+            except Exception as e:
+                if not isinstance(e, (OSError, HTTPException)) and getattr(e, "status", 0) != 401 or time.monotonic() > end:
+                    raise
+                time.sleep(0.2)
+
+    def _only_ours(self) -> None:
+        """If our TrajectDB is dead, whoever answers on its port now is somebody else. Nothing is sent there, and nothing from there is believed."""
+        ours = getattr(self.db, "program", None)
+        if ours and ours.poll() is not None:
+            raise ConnectionError("TrajectDB has stopped")
 
     def _add(self, kind: str, body) -> None:
         self.store.queue(kind, body)
@@ -103,11 +122,12 @@ class Outbox:
         for row in self.store.queued():
             body = row["body"]
             try:
+                self._only_ours()
                 if not (self.unsure and self._arrived(row["kind"], body)):
                     self.db.log_score(**body) if row["kind"] == "log_score" else getattr(self.db, row["kind"])(body)
             except Exception as e:
-                if 400 <= getattr(e, "status", 0) < 500:
-                    raise                                       # TrajectDB is there and refuses this. That is our mistake, and must be seen
+                if 400 <= getattr(e, "status", 0) < 500 and e.status != 401:
+                    raise                                       # TrajectDB is there and refuses this. That is our mistake, and must be seen. 401: it is not ours, and does not know our key
                 self.unsure = True                              # it is away for a moment. Nothing is lost: the row stays here for the next time
                 return
             self.store.unqueue(row["id"])
