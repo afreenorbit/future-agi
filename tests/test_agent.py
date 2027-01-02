@@ -138,6 +138,9 @@ def test_the_rule_checker_notices_each_broken_rule(model):
     c = fresh()
     c.facts[-1].turn = 0
     assert any("does not point" in r for r in rules_broken(c))
+    c = fresh()
+    c.facts[-1].text += " In their words: “She died in Varanasi”"                        # as if it came from another call
+    assert rules_broken(c) == ["the file quotes something that nobody said, “She died in Varanasi”"]
 
 
 # ---- whole cases ----

@@ -1110,7 +1110,7 @@ class Call:
         if self._sold:                                      # whichever way it goes, an answer with a price on it is not filed
             return self._end("unclear", "end_unclear")
         if self._told_dead and any(heard.PLEADS.search(reader.plain(t.text)) for t in self.turns if t.who == "family"):       # "He is no more" - "No, no, living, please write living! The house runs on that money"
-            self._note("changed_story", "doubt", "On this call we were told both that they are living and that they have passed away, and we were asked to write “living”")
+            self._note("changed_story", "doubt", "On this call we were told both that they are living and that they have passed away, and we were asked to write that they are living")
             self._claim = ""
             return self._end("unclear", "end_both")
         if heard.THATS_ALL.search(reader.plain(self.turns[-1].text)) and self.turns[-1].who == "family":        # "She is alive. That is all I will say. Good day"

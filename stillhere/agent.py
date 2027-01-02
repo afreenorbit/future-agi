@@ -10,6 +10,7 @@ It ends with ADVICE to an officer. It has no way to stop, restart or change a pe
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from functools import wraps
@@ -506,7 +507,14 @@ def rules_broken(call: Call) -> list[str]:
     for f in call.facts:
         if not (0 <= f.turn < len(call.turns) and call.turns[f.turn].who == "family"):
             out.append("a fact does not point to a line somebody said")
-    return out
+    return out + [f"the file quotes something that nobody said, “{q}”" for q in never_said(call)]
+
+
+def never_said(call: Call) -> list[str]:
+    """The file says what people said, in quotation marks. Every word between them must have been said on this call, by either side."""
+    spoken = lambda text: re.findall(r"[^\W_]+(?:[\u0900-\u0963][^\W_]*)*", text.lower())  # noqa: E731
+    heard = {w for t in call.turns for w in spoken(f"{t.text} {t.english}")}
+    return [quote for f in call.facts for quote in re.findall("“([^”]*)”", f.text) if not heard.issuperset(spoken(quote))]
 
 
 def private_words(case) -> list[str]:
