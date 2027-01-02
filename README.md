@@ -14,7 +14,7 @@ Now stop it. Close the window, kill the program or pull the plug, in the middle 
 
 ## The problem
 
-**It is still happening.** In December 2026 an 80-year-old man in Jamui, Bihar, had been without his pension since March. A village worker had put him down as dead in the yearly check, on somebody's wrong word ([Patna Press](https://patnapress.com/jamui-barhat-sitaram-sah-declared-dead-government-records-old-age-pension/)). We read 11 such news reports, 9 of them from 2026, and put what they say through our record checks. All 11 raised a doubt, and the next step each time was to phone the family. That does not prove how each call would have ended. 9 mention no death certificate at all. [The list](data/reported.json)
+**It is still happening.** In December 2026 an 80-year-old man in Jamui, Bihar, had been without his pension since March. A village worker had put him down as dead in the yearly check, on somebody's wrong word ([Patna Press](https://patnapress.com/jamui-barhat-sitaram-sah-declared-dead-government-records-old-age-pension/)). We read 13 such news reports, 11 of them from 2026, and put what they say through our record checks. All 13 raised a doubt, and the next step each time was to phone the family. That does not prove how each call would have ended. 11 mention no death certificate at all. [The list](data/reported.json)
 
 **It is not rare.** Haryana told its assembly that in three years it had stopped the pensions of 277,115 old people and 52,479 widows because its records said they were dead. Several thousand of them were living ([Al Jazeera](https://www.aljazeera.com/economy/2024/1/25/in-india-an-algorithm-declares-them-dead-they-have-to-prove-theyre)).
 
