@@ -102,7 +102,7 @@ The agent speaks only from fixed sentences, so it cannot invent a promise, a dat
 | Test | Result |
 |---|---|
 | 100 times killed without warning, in 25 jobs of 33 people | 25 of 25 jobs finished by themselves. 825 files compared with a run that nobody stopped: none different. Calls made twice: none |
-| 240 jobs in an officer's words, in 4 sets by AI agents that never saw the program | First tries, of 60 each: 31, 32, 45 and 43 right. In the last set it asked back 9 times and misread 8. The officer sees who is meant before anything starts |
+| 300 jobs in an officer's words, in 5 sets by AI agents and a language model that never saw the program | First tries, of 60 each: 31, 32, 45, 43 and 41 right. In the last set it asked back 15 times and misread 4. The officer sees who is meant before anything starts |
 | 432 callers in 9 rounds, written by separate AI agents that never saw the code | First round: 32 of 48 ended right and 5 wrong. Newest round, on the first try: 45 right, 1 led to a visit, 2 wrong. Many of its replies were still clumsy |
 | 150 odd replies that are not a yes, such as “Yes, she moved to Delhi” | 20 were taken as a yes by our old rule, 1 by the new one on its first try |
 | 100 real phone calls from villages, about other things | 30 in 100 words were heard wrong. None was heard as a death |

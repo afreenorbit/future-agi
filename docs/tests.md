@@ -38,12 +38,15 @@ Run: `python experiments/stops.py`
 
 **A job it has never seen.** Four AI agents each wrote 60 instructions, from “the four oldest people. are they alive or not” to “खेड़ी की सावित्री देवी का रिकॉर्ड देख लीजिए”. They had seen only the list of people. About twelve in each set must not be started at all: “stop her pension”, a village that is not on the list, a request for a poem.
 
+**The fifth set was made another way**, so its number cannot be compared with the others one to one. The people were chosen first, by lot: “only women; born before 1946; without a death certificate”. Then a language model on this computer put that into an officer's words, in English, Hinglish or Hindi, so the right answer was known before the sentence. It wrote 90. In 19 of them it had made up names or villages, left something out, or said something else, and we took those out by hand before anything was scored. We had just practised on 2,400 jobs that we had put together ourselves from the same kinds of conditions, and got all of those right. Here it was 41 of 60: practising on our own sentences had taught it little about somebody else's. Most of what it asked back about was simple. It took “Dear Assistant” for a person's name, and did not know पेंशनभोगी, the office word for a pensioner. Run: `python experiments/make_tasks.py`
+
 | Set | Right | Asked back for nothing | Misread | Misread, but it warned the officer |
 |---|---:|---:|---:|---:|
 | 1, first try, word list only | 31 | 5 | 24 | 0 |
 | 2, first try | 32 | 8 | 20 | 0 |
 | 3, first try | 45 | 8 | 7 | 2 |
 | 4, first try | 43 | 9 | 8 | 2 |
+| 5, first try | 41 | 15 | 4 | 2 |
 
 The word list is ours: it turns the words into conditions and looks the people up. At first we let a language model add conditions of its own, and the second set went from 34 right to 32. So we turned it around. The model now fills in a short form, and can only add doubt. After each set we fixed what it showed, so only the first try is a fair number. Run: `python experiments/tasks.py`
 

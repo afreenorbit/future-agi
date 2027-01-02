@@ -1,11 +1,12 @@
 """Does it understand what an officer asks for?
 
-Four sets of 60 instructions, each written by an AI agent that had seen only the list of 33 made-up people, never the program: data/blind_tasks_1.jsonl to _4.
+Five sets of 60 instructions: data/blind_tasks_1.jsonl to _5. The first four were each written by an AI agent that had seen only the list of 33 made-up people,
+never the program. For the fifth the people were chosen by lot first, and a language model put that into an officer's words (experiments/make_tasks.py).
 Each set was scored once before anything was changed for it. Those first tries are in results/tasks.json. The words were then fixed, so a later score
 on the same set is no fair number. About twelve of each sixty must not be started: they ask for what it cannot do, or name somebody who is not on the list.
 
-    python experiments/tasks.py                 the word list alone, all four sets
-    python experiments/tasks.py --round 4       one set
+    python experiments/tasks.py                 the word list alone, all five sets
+    python experiments/tasks.py --round 5       one set
     python experiments/tasks.py --model         also the Omega agent on the language model (needs python get_ready.py), and both together
     python experiments/tasks.py --show          print what went wrong
 """
@@ -67,9 +68,9 @@ def main() -> None:
     ap.add_argument("--model", action="store_true")
     ap.add_argument("--show", action="store_true")
     ap.add_argument("--save", default="")
-    ap.add_argument("--round", type=int, default=0, help="1 to 4. Each round was written by somebody else, and scored before anything was changed")
+    ap.add_argument("--round", type=int, default=0, help="1 to 5. Each round was written by somebody else, and scored before anything was changed")
     a = ap.parse_args()
-    for n in (a.round,) if a.round else (1, 2, 3, 4):
+    for n in (a.round,) if a.round else (1, 2, 3, 4, 5):
         TASKS.extend(json.loads(line) for line in (ROOT / f"data/blind_tasks_{n}.jsonl").read_text(encoding="utf-8").splitlines() if line.strip())
     cases = people()
     file = ROOT / "results/tasks_model.json"             # what the agent wrote for each sentence, so that a score can be repeated without it
