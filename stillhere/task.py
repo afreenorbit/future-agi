@@ -35,10 +35,10 @@ SAME = {
     "years": "year years yr yrs yo saal sal saalo saalon varsh baras बरस साल सालों वर्ष",
     "age": "age aged ages umar umra umr old उम्र आयु",
     "months": "month months mahina mahine mahino mahinon maheene maah mahiney महीना महीने महीनों माह",
-    "over": "over above older more greater beyond past exceeding crossed upar uper oopar zyada jyada zyaada jyaada paar par badi bade bada ऊपर ज़्यादा ज्यादा अधिक पार बड़े बड़ी बड़ा",
+    "over": "over exceed exceeds above older more greater beyond past exceeding crossed upar uper oopar zyada jyada zyaada jyaada paar par badi bade bada ऊपर ज़्यादा ज्यादा अधिक पार बड़े बड़ी बड़ा",
     "under": "under below younger less fewer lower kam se_kam neeche niche chhote chote choti chhoti कम नीचे छोटे छोटी",
     "least": "least atleast minimum kamsekam",
-    "born": "born birth birthyear janme janma janm paida जन्म जन्मे पैदा जन्मतिथि",
+    "born": "born birth birthyear janme janma janm janam janmi janmey paida जन्म जन्मे पैदा जन्मतिथि",
     "before": "before until till earlier prior pehle pahle phle पहले तक",
     "after": "after since later onwards baad ke_baad बाद",
     "between": "between beech बीच",
@@ -62,7 +62,7 @@ SAME = {
     "miss": "miss missed misses missing_check skipped chhoot chhut chut chuki chuk छूट चूक",
     "because": "because due owing basis reason account karan wajah vajah kaaran कारण वजह आधार_पर through via",
     "surname": "surname surnames lastname upnaam उपनाम",
-    "village": "village villages gaon gaanv ganv gav gaav gram गाँव गांव ग्राम",
+    "village": "village villages gaon gaanv ganv gav gaav gaaon gram गाँव गांव गाँवों गांवों ग्राम",
     "except": "except excepting excluding exclude besides skip skipping leaving omit omitting ignore ignoring barring minus drop dropping chhod chod chhodkar chodkar chhodke छोड़ छोड़कर छोड छोडकर अलावा सिवाय alawa siwa siwaye",
     "plus": "plus additionally",
     "act": "ruka ruki ruke ruk atka atki atke रुका रुकी रुके अटका अटकी stop stopped stopping cancel restart resume restore release pay transfer approve sanction block unblock delete remove terminate close reopen refund disburse credit chalu shuru band bnd kaat kaato kat hata hatao jaari jari चालू बंद शुरू काट हटा जारी रोक rok roko",
@@ -76,7 +76,7 @@ NUMBER = {w: n for n, words in enumerate(("", "one ek एक", "two do दो co
 MONTH = {w: n for n, words in enumerate(("", "january jan janvari जनवरी", "february feb farvari फरवरी फ़रवरी", "march मार्च", "april apr अप्रैल", "may मई", "june jun जून", "july jul जुलाई", "august aug अगस्त", "september sept sep सितंबर सितम्बर",
                                          "october oct अक्टूबर अक्तूबर", "november nov नवंबर नवम्बर", "december dec disambar दिसंबर दिसम्बर")) for w in words.split()}
 # words that say nothing about who is meant
-QUIET = set("""a an the of in on at to for from by with and or then than that those these this there who whom whose which what is are was were be been being have has had having does did done it its their his her him
+QUIET = set("""pata kiya likhe likha likhi gaye gayi gaya gae zinda jinda zindaa jeevit jivit lagao lagana lagaiye lagaao ne पता जीवित ज़िंदा जिंदा ज़िन्दा लगाइए लगाओ लगाएँ करके किया गया गए गई ने कि a an the of in on at to for from by with and or then than that those these this there who whom whose which what is are was were be been being have has had having does did done it its their his her him
  those them they our your you we me my i i'd i'll i'm am im sir madam mam ma'am dear hello hi please pls plz kindly also next now morning evening possible quickly fast soon asap urgently if whether so as up out into about still really actually order
  start starting begin beginning look looking go through get tell let know make sure need needs want wants wanted find finding take taking work working see show give bring handle sort process review ask asking contact confirm investigate
  family families home house household number numbers person's today's marked other others some any one ones both kind too very much many well thanks thank would could should will can may might must if when where how same rest
@@ -153,6 +153,10 @@ def _year_words(text: str) -> str:
 _DECADE = {"sixties": 60, "seventies": 70, "eighties": 80, "nineties": 90}
 
 
+# who marked them is written in English letters on the list, and may be said in Hindi
+_SOURCES = [(re.compile(rf"(?<![{_LETTER}]){hindi}"), name) for hindi, name in ((r"(?:वर्कर|कार्यकर्ता)(?: नंबर| नम्बर| न\.| सं\.)? ?(?=\d)", "Worker "), (rf"ब्लॉक (?:ऑफ़िस|ऑफिस|आफिस|कार्यालय|दफ़्तर|दफ्तर)(?![{_LETTER}])", "Block office"), (rf"डेटाबेस लिंक(?![{_LETTER}])", "Database link"))]
+
+
 def _written_out(text: str) -> str:
     """Signs and short forms as plain words: ">= 80", "29.12.2026", "the 1950s", "in their eighties", "a month or more"."""
     text = re.sub(r"≥", ">=", re.sub(r"≤", "<=", text))
@@ -160,6 +164,10 @@ def _written_out(text: str) -> str:
     text = re.sub(r"\b(\d\d?)([./-])(\d\d?)\2(20\d\d)\b", lambda m: f"{m[4]}-{int(m[3]):02}-{int(m[1]):02}" if 0 < int(m[3]) < 13 and 0 < int(m[1]) < 32 else m[0], text)
     text = re.sub(r"(?i)\b(?:the )?(1[89]\d0|20[0-2]0)'?s\b", lambda m: f"{m[1]} to {int(m[1]) + 9}", text)
     text = re.sub(r"(?i)\b(in (?:their|his|her|the) )(?:([4-9]0)'?s|(" + "|".join(_DECADE) + r"))\b", lambda m: m[1] + f"{(t := int(m[2] or _DECADE[m[3].lower()]))} to {t + 9} years", text)
+    text = re.sub(r"(?i)\bmar\.?(?= (?:20\d\d|\d\d?)\b)", "March", text)                       # elsewhere "mar" is Hindi for dying
+    text = re.sub(r"(?i)\b(worker) (?:no\.?|number|num\.?|nr\.?|#) ?(?=\d)", r"\1 ", text)
+    for hindi, name in _SOURCES:
+        text = hindi.sub(name, text)
     return re.sub(r"(?i)\ba (month|year)(?= (?:or|and) (?:more|longer|over|above)\b)", r"1 \1", text)
 
 
@@ -182,7 +190,7 @@ class Reading:
         text = re.sub(r"\b(?:ev\w*r\w*)1\b", "everyone", _written_out(_year_words(digits(text)).replace("’", "'")), flags=re.I)
         self.text, self.cases, self.today = re.sub(r"\s+", " ", text).strip(), cases, today
         self.found: list[dict] = []
-        self.problem, self.doubts = "", []
+        self.problem, self.doubts, self._once = "", [], False      # _once: no number may be taken twice
         names = {w.lower() for c in cases for n in (c["name"], c.get("name_hi"), c.get("village"), c.get("village_hi"), c["flag"]["by"]) if n for w in n.split()} - {"gaon", "गाँव", "गांव"}
         self.tokens = [(self._meaning(m.group().lower(), names), *m.span()) for m in TOKEN.finditer(self.text)]
         for n, (w, a, b) in enumerate(self.tokens):              # "the family may still object" is not the month
@@ -215,14 +223,31 @@ class Reading:
     def _left_out(self) -> list[tuple[int, int]]:
         """The parts of the sentence that name who is NOT meant: after "except", and in Hindi before "छोड़कर"."""
         out = []
-        for m in re.finditer(r"(?<!\S)(?:except(?: aside| out)?|other than|apart from|aside from|(?:set|put) aside|rule out|save for|(?<=all )but|(?:, |but |^)not(?= (?:the )?(?:women|men|people|\S+$))|(?:, |but )not|leave(?: out| aside)?(?! the phone| phone| \w+ alone))(?!\S)", self.row):
+        places = "|".join(sorted({re.escape(w) for c in self.cases for v in (c.get("village"), c.get("village_hi")) if v for w in v.lower().split()[:1]})) or "-"
+        listed = {w for c in self.cases for v in (c["name"], c.get("name_hi"), c.get("village"), c.get("village_hi")) if v for w in v.lower().split()}
+        joins = (",", "and", "or", "aur", "ya", "और", "या", "तथा", "&", "the", "village", "ji", "जी", "ko", "को", "ke", "के", "of", "both", "dono", "दोनों")
+        for m in re.finditer(r"(?<!\S)(?:except(?: aside| out)?|other than|apart from|aside from|(?:set|put) aside|rule out|save for|(?<=all )but|(?:all|every|any|each) village but|outside(?: of)?(?= (?:the |village |{places})\b)|not (?:in|from)(?= (?:the |village |{places})\b)|(?:, |but |^)not(?= (?:the )?(?:women|men|people|\S+$))|(?:, |but )not|leave(?: out| aside)?(?! the phone| phone| \w+ alone))(?!\S)".replace("{places}", places), self.row):
             n, hindi = self.at[m.start()], self.text[self.tokens[self.at[m.start()]][1]:].lower()
             if re.match(r"(?:chh?od|छोड|छोड़|अलावा|सिवाय|alawa|siwa)", hindi):
                 stop = max([i for i in range(n) if self.tokens[i][0] in (",", ".", ";", ":", "।", "aur", "और", "only")], default=-1)
+                k = n - 1
+                while k >= 0 and self.tokens[k][0] in ("ko", "को", "ke", "के", "village", "ji", "जी"):
+                    k -= 1
+                if k >= 0 and self.text[slice(*self.tokens[k][1:])].lower() in listed:             # "80 se upar ke, Khedi ko chhodkar": only the names right before it
+                    while k >= 0 and (self.text[slice(*self.tokens[k][1:])].lower() in listed or self.tokens[k][0] in joins[:10] and k and self.text[slice(*self.tokens[k - 1][1:])].lower() in listed):
+                        k -= 1
+                    stop = k
                 out.append((stop + 1, n))
             else:
                 last = self.at[m.end() - 1]
                 stop = next((i for i in range(last + 2, len(self.tokens)) if self.tokens[i][0] in (".", ";", ":", "।", "(", "but", "then") or self.tokens[i][0] in ("who", "whose") and self.tokens[i - 1][0] not in ("people", "all", "those", "ones") or self.tokens[i][0] == "," and self.tokens[min(i + 1, len(self.tokens) - 1)][0] not in ("and",)), len(self.tokens))
+                k = last + 1
+                while k < stop and self.tokens[k][0] in ("the", "village", "both", "for", "those", "in", "of", "from"):
+                    k += 1
+                if k < stop and self.text[slice(*self.tokens[k][1:])].lower() in listed:            # "except Khedi and born after 1950": the year is a wish again
+                    more = next((i for i in range(k, stop) if self.text[slice(*self.tokens[i][1:])].lower() not in listed and self.tokens[i][0] not in (*joins, "women", "men")), stop)
+                    if more < stop and self.tokens[more][0] not in ("people", "those", "all", "anyone", "anybody"):
+                        stop = more
                 out.append((last + 1, stop))
             self._use(m.span())
             if re.search(r"(?<!\S)(?:other|others|rest|baaki|baki|बाकी|दूसरे)(?!\S)", " ".join(t[0] for t in self.tokens[slice(*out[-1])])):
@@ -240,10 +265,12 @@ class Reading:
             self.used[n] = True
         self.found.append({"what": what, "value": value, "at": first, "group": 0, "part": sum(t[0] in ("and", "or", ",", "aur", "ya", "और", "या", "&") for t in self.tokens[:first]), "not": any(a <= first < b for a, b in self.left_out) if no is None else no, "words": self.text[self.tokens[first][1]:self.tokens[last][2]]})
 
-    def _look(self, pattern: str):
-        """The first place where this pattern stands and at least one word is still unexplained."""
+    def _look(self, pattern: str, fresh: str = ""):
+        """The first place where this pattern stands and at least one word is still unexplained. The word `fresh` must be: the "not" of "do not
+        phone" does not also take away the certificate that stands before it."""
         for m in re.finditer(rf"(?<!\S)(?:{pattern})(?!\S)", self.row):
-            if not all(self.used[self.at[m.start()]:self.at[m.end() - 1] + 1]):
+            here = range(self.at[m.start()], self.at[m.end() - 1] + 1)
+            if not all(self.used[n] for n in here) and not any(self.used[n] and (self.tokens[n][0] == fresh or self._once and self.tokens[n][0].isdigit()) for n in here):
                 return m
         return None
 
@@ -283,14 +310,16 @@ class Reading:
         if m := self._look(r"(?:(?:with|have|has|had|got) )*(?:at )?(?:(over|under|least|only|exactly)(?: than)? )?(\d+|not)(?: or (over|under))?(?: (?:working|different|known))? phone (?:number|numbers)(?: \S+ file)?"):
             n = "0" if m[2] == "not" else m[2]
             self._add("phones", {"over": ">", "under": "<", "least": ">="}.get(m[1], {"over": ">=", "under": "<="}.get(m[3], "")) + n, m.span())
-        some = r"(?:(?!not |phone |money |paid |forget |fail |hesitate |bhoolna |bhulna |भूलना )[^\s,.;!?।]+ )"                       # a word in between, inside one part of the sentence
+        some = r"(?:(?!not |phone |money |paid |cert |months |village |forget |fail |hesitate |bhoolna |bhulna |भूलना )[^\s,.;!?।]+ )"                       # a word in between, inside one part of the sentence
+        no = r"not (?!(?:hai|h|hain|hua|hue|hui|है|हैं|हुआ|हुए|हुई|yet|in|from) )"                 # "jinka certificate nahi hai, sab ko phone karo": they want the call
+        no_more = r"not(?! (?:(?:in|from|of|yet|over|under|born|marked|outside) |(?:[^\s,.;!?।]+ ){0,3}?(?:cert|money|paid|months)(?!\S)))"                  # "phone those without a certificate" too
         if m := self._look(r"not (?:[^\s,.;!?।]+ ){0,3}?(?:except|forget|fail|hesitate|miss) (?:[^\s,.;!?।]+ ){0,3}?phone|phone (?:= )+on"):
             self._use(m.span())                                 # "don't you dare skip the call": they want the call
-        elif m := self._look(rf"phone (?:= )+off|phone : (?:not|off)|phone stay down|not {some}{{0,4}}?phone|phone {some}{{0,2}}?not|leave {some}?phone alone|only {some}{{0,2}}?record|record {some}{{0,2}}?only|not {some}{{0,4}}?(?:disturb|contact|contacted|contacting|approach|approached|visit|bother)|desk check(?: only)?"):
+        elif m := self._look(rf"phone (?:= )+off|phone : (?:not|off)|phone stay down|{no}{some}{{0,4}}?phone|phone {some}{{0,2}}?{no_more}|leave {some}?phone alone|only {some}{{0,2}}?record|record {some}{{0,2}}?only|not {some}{{0,4}}?(?:disturb|contact|contacted|contacting|approach|approached|visit|bother)|desk check(?: only)?"):
             self._add("do_not_phone", span=m.span(), no=False)
         self._names()
         self._why()
-        if m := self._look(rf"not {some}{{0,5}}?cert|cert (?:patra |पत्र )?{some}{{0,3}}?not"):
+        if m := self._look(rf"not {some}{{0,5}}?cert|cert (?:patra |पत्र )?{some}{{0,3}}?(?<!or )(?<!ya )(?<!या )not(?! (?:yet|in|from|over|under)(?!\S))|cert (?:patra |पत्र )?(?:is |are |was )?miss", "not"):
             self._add("certificate", "no", m.span(), no=False)
         elif m := self._look(r"cert(?: patra| पत्र)?|marked record"):
             self._add("certificate", "yes", m.span())
@@ -330,6 +359,8 @@ class Reading:
                         continue
                     if here.isascii() and len(want) == size == 1 and SequenceMatcher(None, here.lower(), name.lower()).ratio() < 0.7:
                         continue                                # "sounds" is not Sundarpur
+                    if len(here.replace(" ", "")) < 0.7 * len(name.replace(" ", "")):
+                        continue                                # "Nathu Ram ka case" is not Rampur Kalan
                     if len(here) < 4 and here.lower() != name.lower() or size == len(want) and any(max(similarity(a, b), SequenceMatcher(None, a.lower(), b.lower()).ratio()) < 0.72 for (_, a), b in zip(run, want)):
                         continue                                # "Rampur Khurd" is another village than "Rampur Kalan"
                     joined = SequenceMatcher(None, here.replace(" ", "").lower(), name.replace(" ", "").lower()).ratio()
@@ -407,8 +438,8 @@ class Reading:
         yearly = r"(?:yearly|years (?:wali |ki |vali |वाली |की ))"
         for kind, pattern in (("missed_check", rf"miss {near}(?:yearly )?(?:check|cert)|{yearly} ?{near}(?:check |cert |praman )?{near}(?:miss|not)(?: do| paid)?|not {near}yearly {near}(?:check|cert)|yearly check"),
                               ("certificate", rf"because (?:of |on )?{near}cert|cert (?:patra |पत्र )?(?:ke |ki |के |की )?because|(?:on|of) the because of {near}cert"),
-                              ("data_match", r"(?:the )?database(?! link| \S+ link)(?: match)*|match(?: (?:match|with|by|from|some|other|another|a|the|se|ke|से))*(?: match)*"),
-                              ("field_report", r"field worker(?: marked| ne| ने)*|by (?:a |the )?worker|worker (?:marked|ne|ने)(?: marked)*|worker (?!\d)")):
+                              ("data_match", r"(?:the )?database(?! link| \S+ link)(?: match)*|match(?: (?:match|with|by|from|some|other|another|a|the|se|ke|से|marked record))*(?: match)*"),
+                              ("field_report", r"(?:marked )?(?:(?:after|on|because|of|from) )?(?:the |a |some )*field worker(?: marked| ne| ने)*|by (?:a |the )?worker|worker (?:marked|ne|ने)(?: marked)*|worker (?!\d)")):
             if m := self._look(pattern.replace("(?!\\d)", "") if kind == "field_report" and not re.search(r"worker \d", self.row) else pattern):
                 self._add("why_marked", kind, m.span())
                 while kind == "data_match" and (m := self._look(pattern)):       # "a computer declared them dead: matched with another database" says it twice
@@ -456,29 +487,36 @@ class Reading:
             else:
                 self._add("months_without_money", ">=1", m.span())
         # born, and ages
-        if m := self._look(r"born (?:in |on |between |before |after |से |se )*(\d{4}) (?:and|to|-|se|से) (\d{4})"):
-            self._add("born", f"{m[1]}-{m[2]}", m.span())
-        elif m := self._look(r"born (?:in |on |the |years )*(\d{4}) (?:or|ya|या|/|,) (?:in )?(\d{4})"):
-            self._add("born", m[1], m.span())
-            self._add("born", m[2], m.span())
-        elif m := self._look(r"born (?:in |on |or |the |year )*(before |after )?(?:the )?(?:years )?(\d{4})(?: (?:in|me|mein|में))?(?: (before|after))?|(\d{4}) (?:se |से |ke |के )*(before |after )?(?:in |me |mein |में |ke |के |ki |को )*born(?: (?:hua|hue|हुए|wale|वाले))?"):
-            y, side = m[2] or m[4], (m[1] or m[3] or m[5] or "").strip()
-            self._add("born", {"before": "<", "after": ">", "": ""}[side] + y, m.span())
-        years = r"(?: ?(?:years|age)(?: (?:of|old|age))*)?"
-        nth = r"(?:years |age |old |of |or |and |se |से |ke |के |ya |या |usse |us |isse |uske |उससे |उस |इससे |bhi |भी )*"
-        if m := self._look(rf"(?:age |between |from )*{n}{years} (?:to|-|and|se|से|–) {n}{years}(?: between| ke between| के between)?"):
-            if 40 <= int(m[1]) < int(m[2]) <= 120:
-                self._add("age", f"{m[1]}-{m[2]}", m.span())
-        no = r"(not (?:one |body |people |women |men )?)?"
-        if m := self._look(rf"{no}(?:age |the )*{low}{n}{years}(?!\S| months)"):
-            if 40 <= int(m[3]) <= 120:
-                self._add("age", self._flip({"over": ">", "under": "<", "least": ">="}[m[2]], bool(m[1])) + m[3], m.span(), no=False if m[1] else None)
-        elif m := self._look(rf"{n}(?: \+| {nth}(over|under)(?: age| (?:ki |की )age)?)"):
-            if 40 <= int(m[1]) <= 120:
-                self._add("age", ({"over": ">", "under": "<"}[m[2]] if m[2] else ">=") + ("=" if m[2] and re.search(r"(?<!\S)(?:or|and|ya|या) (?:usse |us |isse |उससे |उस |से |se )*(?:over|under)", m[0]) else "") + m[1], m.span())
-        elif m := self._look(rf"(?:age |the )+{n}|{n} years(?: (?:old|age|ke|के|ki|की))*"):
-            if 40 <= int(m[1] or m[2]) <= 120:
-                self._add("age", m[1] or m[2], m.span())
+        self._once = True
+        for _ in range(2):                                      # "under 80 and over 65"
+            if m := self._look(r"born (?:in |on |between |before |after |से |se )*(\d{4}) (?:and|to|-|se|से) (\d{4})"):
+                self._add("born", f"{m[1]}-{m[2]}", m.span())
+            elif m := self._look(r"born (?:in |on |the |years )*(\d{4}) (?:or|ya|या|/|,) (?:in )?(\d{4})"):
+                self._add("born", m[1], m.span())
+                self._add("born", m[2], m.span())
+            elif m := self._look(r"born (?:in |on |or |the |year |years |is |was |of )*(before |after )?(?:than |the |in )*(?:years )?(\d{4})(?: (?:in|me|mein|में|se|से|ke|के))*(?: (before|after))?|{after_month}(\d{4}) (?:se |से |ke |के )*(before |after )?(?:in |me |mein |में |ke |के |ki |को )*born(?: (?:hua|hue|हुए|wale|वाले))?".replace("{after_month}", "".join(f"(?<!{w} )" for w in MONTH))):           # "marked in October 2026, born before 1950"
+                y, side = m[2] or m[4], (m[1] or m[3] or m[5] or "").strip()
+                self._add("born", {"before": "<", "after": ">", "": ""}[side] + y, m.span())
+            years = r"(?: ?(?:years|age)(?: (?:of|old|age))*)?"
+            nth = r"(?:years |age |old |of |or |and |se |से |ke |के |ya |या |usse |us |isse |uske |उससे |उस |इससे |bhi |भी )*"
+            if m := self._look(rf"(?:age |between |from )*{n}{years} (?:to|-|and|se|से|–) {n}{years}(?: between| ke between| के between)?"):
+                if 40 <= int(m[1]) < int(m[2]) <= 120:
+                    self._add("age", f"{m[1]}-{m[2]}", m.span())
+            if m := self._look(rf"not (?:yet |have |even |be |been |reached |turned |touched |completed |attained )+(?:the |age |of )*{n}{years}|{n}{years} (?:ke |ka |ki |के |का |की )(?:bhi |tak |भी )*not (?:hua|hue|hui|hai|hain|हुए|हुआ|हुई|हैं|है)"):
+                if 40 <= int(m[1] or m[2]) <= 120:
+                    self._add("age", "<" + (m[1] or m[2]), m.span(), no=False)                    # "not yet 70"
+            no = r"(not (?:one |body |people |women |men )?)?"
+            if m := self._look(rf"{no}(?:age |the )*{low}{n}{years}(?!\S| months)"):
+                if 40 <= int(m[3]) <= 120:
+                    self._add("age", self._flip({"over": ">", "under": "<", "least": ">="}[m[2]], bool(m[1])) + m[3], m.span(), no=False if m[1] else None)
+            elif m := self._look(rf"{n}(?: \+| {nth}(over|under)(?: age| (?:ki |की )age)?)"):
+                if 40 <= int(m[1]) <= 120:
+                    self._add("age", ({"over": ">", "under": "<"}[m[2]] if m[2] else ">=") + ("=" if m[2] and re.search(r"(?<!\S)(?:or|and|ya|या) (?:usse |us |isse |उससे |उस |से |se )*(?:over|under)", m[0]) else "") + m[1], m.span())
+            elif m := self._look(rf"(?:age |the )+{n}|{n} years(?: (?:old|age|ke|के|ki|की))*"):
+                if 40 <= int(m[1] or m[2]) <= 120:
+                    self._add("age", m[1] or m[2], m.span())
+        self._both_sides()
+        self._once = False
         # the last day to object, and when they were marked
         gone = r"(?:over|past|passed|gone|expired|closed|lapsed|before|nikal|beet|khatam|निकल|बीत|ख़त्म|खत्म)"
         if m := self._look(rf"(?:the |last |day |time |for |to |of )*object (?:is |has |have |already |last |day |time |ki |की |ka |का |are )*{gone}(?: (?:gayi|gaya|chuki|गई|गया|चुकी|hai|है))*|(?:last day|day last) (?:is |has |have |already |for |to |object )*{gone}|too late to object|not (?:longer |any longer |any more |able to )?object"):
@@ -524,6 +562,16 @@ class Reading:
             _, value, span = max(times, key=lambda t: t[0])
             self._add("marked_when", value, span)
 
+    def _both_sides(self) -> None:
+        """"Over 65" and "under 80" together are one range, not two kinds of people."""
+        for what in ("age", "born"):
+            low, high = ([c for c in self.found if c["what"] == what and not c["not"] and c["value"][0] == sign] for sign in "><")
+            if len(low) == len(high) == 1:
+                a, b = (int(c["value"].strip("<>=")) + step * ("=" not in c["value"]) for c, step in ((low[0], 1), (high[0], -1)))
+                if a <= b:                                       # "under 60 or over 80" stays two kinds
+                    low[0]["value"] = f"{a}-{b}"
+                    self.found.remove(high[0])
+
     def _raw(self, span: tuple[int, int]) -> str:
         return self.text[self.tokens[self.at[span[0]]][1]:self.tokens[self.at[max(span[0], span[1] - 1)]][2]]
 
@@ -548,6 +596,8 @@ class Reading:
                 break
         if (m := self._look(r"do(?= (?:most|oldest|youngest|people|women|men)(?!\S))")) and self.tokens[self.at[m.start()]][2] - self.tokens[self.at[m.start()]][1] < 4:
             self._add("how_many", "2", (m.start(), m.start() + 2), no=False)
+        elif m := self._look(r"(?:the |both |all |in |of )*\d+ village"):
+            self._use(m.span())                                 # "from the two villages Khedi and Dhanwar"
         elif m := self._look(r"(?:the |only |first |any |next )*(\d+)(?: (?:most|people|women|men|only|oldest|youngest|longest|who|whose|of|from|names?))?"):
             alone = self._raw(m.span(1)).lower() in ("one", "ek", "एक") and not re.search(r"(?:only|first|next|any|most) 1", m[0])       # "each one", "the one who"
             if alone:
@@ -614,8 +664,11 @@ class Reading:
         if not self.problem and (gap := self._unknown()):
             self.problem = f"I do not find “{gap}” on this list."
         if m := re.search(r"(?<!\S)(?:plus|as well as|and also|along with|(?:and|aur|और|&|\+) (?:all|people)(?: of)?(?: those| the)?(?: from| in| marked| by| who| whom| with| over| under))(?!\S)", self.row):
-            for c in self.found:                                # "Khedi, plus everybody over 87": two groups, and both are meant
-                c["group"] = int(c["at"] > self.at[m.start()])
+            first, last = self.at[m.start()], self.at[m.end() - 1]
+            ends = lambda c: c["at"] + len(TOKEN.findall(c["words"]))  # noqa: E731
+            alike = {c["what"] for c in self.found if ends(c) == first} & {c["what"] for c in self.found if c["at"] == last + 1} & {"village", "name", "case"}
+            for c in self.found:                                # "Khedi, plus everybody over 87": two groups, and both are meant. "Women in Khedi as well as Dhanwar" is one
+                c["group"] = int(c["at"] > first and not alike)
             if len({c["group"] for c in wants}) < 2:
                 for c in self.found:
                     c["group"] = 0
@@ -640,7 +693,9 @@ class Reading:
         self.unused()
         near = lambda n: {self.tokens[i][0] for i in range(max(0, n - 3), min(len(self.tokens), n + 4)) if i != n}  # noqa: E731
         measured = lambda n: any(x.isdigit() or x in MONTH or x in ("age", "born", "money", "years", "months", "most") for x in near(n))  # noqa: E731
-        for n, (w, _, _) in enumerate(self.tokens):
+        for n, (w, a, b) in enumerate(self.tokens):
+            if w == "act" and self.text[a:b].lower().endswith("ed") and n + 1 < len(self.tokens) and self.tokens[n + 1][0] in ("because", "after", "on", "by"):
+                self.used[n] = True                              # "stopped due to a certificate" tells why, and orders nothing
             if w == "act" and {"check", "record", "phone"} & {self.tokens[i][0] for i in (n - 1, n + 1) if 0 <= i < len(self.tokens)}:
                 self.used[n] = True                              # "जाँच शुरू कीजिए": to begin a check is our work
         found = {c["what"] for c in self.found}
@@ -667,6 +722,9 @@ class Reading:
             return True
         for m in re.finditer(rf"(?<!\S)act {some}(?:money|marked|list|people|record|all|\d+)(?!\S)|(?<!\S)(?:money|list|record) {some}act (?:do|kar)(?!\S)", self.row):
             before = self.row[:m.start()].split()[-1:]
+            first = self.at[m.start()]
+            if self.text[slice(*self.tokens[first][1:])].lower().endswith("ed") and first + 1 < len(self.tokens) and self.tokens[first + 1][0] in ("because", "after", "on", "by", "for", "since", "in", "last"):
+                continue                                        # "the cases stopped due to a certificate"
             if m[0].startswith("act") and before and before[0] in ("has", "have", "been", "was", "were", "is", "are", "got", "whose", "who", "money", "not"):
                 continue
             return True

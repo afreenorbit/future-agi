@@ -1,0 +1,83 @@
+"""Causes, not sentences. 2,400 jobs were put together from many wordings of the same conditions, in three languages, where the right people are known
+beforehand. One in four was misread. Each line here stands for one cause that was found that way."""
+
+import sys
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+from tasks import people  # noqa: E402
+
+from stillhere.task import read_task, sentence, who  # noqa: E402
+
+TODAY = date(2026, 12, 28)
+ALL = people()
+age = lambda p: TODAY.year - p["birth_year"]  # noqa: E731
+paper = lambda p: bool(p.get("death_record"))  # noqa: E731
+by = lambda p: p["flag"]["by"]  # noqa: E731
+
+JOBS = [
+    # "not" belongs to the certificate, and the call is wanted
+    ("jinka death certificate nahi hai sab logon ko phone karo", lambda p: not paper(p), True),
+    ("जिनका मृत्यु प्रमाण पत्र नहीं है सब लोगों को फोन कीजिए", lambda p: not paper(p), True),
+    ("can you phone those without a death certificate and ask", lambda p: not paper(p), True),
+    # "not" belongs to the call, and the certificate is there
+    ("Check the people with a death certificate on file do not phone anyone", paper, False),
+    ("Find out if the people for whom there is a death certificate are alive No calls.", paper, False),
+    # what is left out ends where the next condition begins
+    ("Check everyone from every village other than Naya Gaon and born after 1950", lambda p: p["village"] != "Naya Gaon" and p["birth_year"] > 1950, True),
+    ("1944 se pehle paida hue Bhojpura ke alawa sab logon ko phone karo", lambda p: p["village"] != "Bhojpura" and p["birth_year"] < 1944, True),
+    ("Call everyone except Khedi and Dhanwar", lambda p: p["village"] not in ("Khedi", "Dhanwar"), True),
+    ("Call everyone except Khedi and the women", lambda p: p["village"] != "Khedi" and p["sex"] == "M", True),
+    ("Check all pensioners outside Khedi", lambda p: p["village"] != "Khedi", True),
+    ("Check all pensioners not in Khedi", lambda p: p["village"] != "Khedi", True),
+    ("Check people from all villages but Khedi", lambda p: p["village"] != "Khedi", True),
+    ("खेड़ी को छोड़कर बाकी सब गाँवों के लोगों की जाँच कीजिए", lambda p: p["village"] != "Khedi", True),
+    # two sides of one range, and a range that is none
+    ("Check the men under 80 and over 70", lambda p: p["sex"] == "M" and 70 < age(p) < 80, True),
+    ("Check people born after 1945 and born before 1955", lambda p: 1945 < p["birth_year"] < 1955, True),
+    ("Check people under 70 or over 85", lambda p: age(p) < 70 or age(p) > 85, True),
+    ("Check the people who have not reached 70", lambda p: age(p) < 70, True),
+    ("जो अभी 70 के नहीं हुए उन सभी लोगों की जाँच कीजिए", lambda p: age(p) < 70, True),
+    ("Check people whose age exceeds 85", lambda p: age(p) > 85, True),
+    # years of birth
+    ("Check pensioners with a birth year before 1945", lambda p: p["birth_year"] < 1945, True),
+    ("jinka janam 1955 ke baad hua un logon ko phone karo", lambda p: p["birth_year"] > 1955, True),
+    ("Check people marked in Oct 2026, born before 1950", lambda p: p["flag"]["date"][:7] == "2026-10" and p["birth_year"] < 1950, True),
+    ("Call the families of people marked in Mar 2026", lambda p: p["flag"]["date"][:7] == "2026-03", True),
+    # a number that does not count people
+    ("Check people from the two villages Khedi and Dhanwar", lambda p: p["village"] in ("Khedi", "Dhanwar"), True),
+    ("Check all pensioners entered by worker no. 7", lambda p: by(p) == "Worker 7", True),
+    # who marked them, said in Hindi
+    ("जिन्हें वर्कर 7 ने मृत बताया उनकी जाँच कीजिए", lambda p: by(p) == "Worker 7", True),
+    ("जिन्हें ब्लॉक ऑफिस ने मृत लिखा सब लोगों को फोन कीजिए", lambda p: by(p) == "Block office", True),
+    ("जिन्हें डेटाबेस लिंक ने मृत बताया लोगों के घर फ़ोन लगाइए", lambda p: by(p) == "Database link", True),
+    # two villages that share the other conditions
+    ("Call the families of people in Sundarpur as well as Dhanwar who are women", lambda p: p["village"] in ("Sundarpur", "Dhanwar") and p["sex"] == "F", True),
+    ("Check everybody in Khedi, as well as all people over 85", lambda p: p["village"] == "Khedi" or age(p) > 85, True),
+    # the word "stopped" can tell why, and order nothing
+    ("Please check all pensioners stopped due to a death certificate", lambda p: p["flag"]["kind"] == "certificate", True),
+    ("Call people whose data matched a death record automatically", lambda p: p["flag"]["kind"] == "data_match", True),
+    # "Ram ka" is no village
+    ("Babulal Prasad aur Nathu Ram ka case dekh lo phone mat karna", lambda p: p["name"] in ("Babulal Prasad", "Nathu Ram"), False),
+    ("jo october 2026 mein mark hue logon ka pata karo zinda hain ya nahi", lambda p: p["flag"]["date"][:7] == "2026-10", True),
+]
+
+
+@pytest.mark.parametrize("words, meant, calls", JOBS, ids=[w for w, _, _ in JOBS])
+def test_each_cause(words, meant, calls):
+    task = read_task(words, ALL, TODAY)
+    assert not task["problem"]
+    assert {p["id"] for p in who(task, ALL, TODAY)} == {p["id"] for p in ALL if meant(p)} and task["calls"] == calls
+
+
+@pytest.mark.parametrize("words", ["Stop the pension of everybody in Khedi", "Stop all people who have a death certificate", "Khedi ke logon ki pension band karo", "Close the cases stopped due to a certificate"])
+def test_orders_about_money_are_still_refused(words):
+    assert read_task(words, ALL, TODAY)["problem"]
+
+
+def test_the_officer_reads_one_range():
+    task = read_task("Check the men under 80 and over 70", ALL, TODAY)
+    assert "aged 71 to 79" in sentence(task, who(task, ALL, TODAY), len(ALL))
