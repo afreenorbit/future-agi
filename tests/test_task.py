@@ -184,7 +184,7 @@ def test_a_sentence_it_mostly_does_not_understand_starts_nothing(cases):
 
 
 def test_every_sentence_ever_tried_can_be_shown_to_the_officer(cases):
-    for n in (1, 2, 3, 4):
+    for n in (1, 2, 3, 4, 5):
         for line in (ROOT / f"data/blind_tasks_{n}.jsonl").read_text(encoding="utf-8").splitlines():
             t = json.loads(line)
             task = read_task(t["words"], cases, TODAY)

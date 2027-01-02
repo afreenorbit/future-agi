@@ -63,6 +63,27 @@ JOBS = [
     # "Ram ka" is no village
     ("Babulal Prasad aur Nathu Ram ka case dekh lo phone mat karna", lambda p: p["name"] in ("Babulal Prasad", "Nathu Ram"), False),
     ("jo october 2026 mein mark hue logon ka pata karo zinda hain ya nahi", lambda p: p["flag"]["date"][:7] == "2026-10", True),
+    # a Hindi word keeps its meaning with the ending for "of many", and with or without its dots
+    ("70 वर्ष से अधिक आयु के पेंशनभोगियों के कागज़ों की समीक्षा करें, किसी को फ़ोन न करें", lambda p: age(p) > 70, False),
+    ("खेड़ी के लाभार्थियों के दस्तावेज़ों की जाँच करें", lambda p: p["village"] == "Khedi", True),
+    ("Khedi ke pensionbhogiyon ke kagazon ko dekho", lambda p: p["village"] == "Khedi", True),
+    # the year after "birth date", and a sentence that says everybody must be there
+    ("Sirf woh pensioners dekho jinki birth date 1944 ke baad hai", lambda p: p["birth_year"] > 1944, True),
+    ("List mein har ek ko call karna hai. Koi bhi chhoot nahi honi chahiye.", lambda p: True, True),
+    # said twice, once in each language
+    ("sirf purush (men) jinka birth 1950 ke baad hua hai", lambda p: p["sex"] == "M" and p["birth_year"] > 1950, True),
+    ("jinko do mahine se paisa nahi mila (no money for 2 months or more)", lambda p: (p.get("months_unpaid") or 0) >= 2, True),
+    # people who match what is asked for are not "an automatic match"
+    ("Mujhe yeh criteria match karne wale pensioners chahiye: 1952 se pehle paida hue", lambda p: p["birth_year"] < 1952, True),
+    ("Find those who were born after 1939. Focus only on those two things.", lambda p: p["birth_year"] > 1939, True),
+    # the points of a list are no numbers of people, and whom they take off this list they do not want looked at
+    ("Mujhe yeh log chahiye: 1. Jo 75 saal se bade hain. 2. Khedi ke. 3. Lekin Babulal Prasad ko is list se hata dena.", lambda p: age(p) > 75 and p["village"] == "Khedi" and p["name"] != "Babulal Prasad", True),
+    ("All men, but take Babulal Prasad off the list", lambda p: p["sex"] == "M" and p["name"] != "Babulal Prasad", True),
+    ("Khedi ke log dekho, Nathu Ram ko ismein mat dhoondna", lambda p: p["village"] == "Khedi" and p["name"] != "Nathu Ram", True),
+    ("only men. no raghunath singh. only look at papers no phone anyone.", lambda p: p["sex"] == "M" and p["name"] != "Raghunath Singh", False),
+    ("Sirf men chahiye, age 75 se junior ho", lambda p: p["sex"] == "M" and age(p) < 75, True),
+    # "bina" after a comma still means without
+    ("Achha suno, bina death certificate wale 80 se chhote logon ka pata karo", lambda p: not paper(p) and age(p) < 80, True),
 ]
 
 
@@ -73,7 +94,8 @@ def test_each_cause(words, meant, calls):
     assert {p["id"] for p in who(task, ALL, TODAY)} == {p["id"] for p in ALL if meant(p)} and task["calls"] == calls
 
 
-@pytest.mark.parametrize("words", ["Stop the pension of everybody in Khedi", "Stop all people who have a death certificate", "Khedi ke logon ki pension band karo", "Close the cases stopped due to a certificate"])
+@pytest.mark.parametrize("words", ["Stop the pension of everybody in Khedi", "Stop all people who have a death certificate", "Khedi ke logon ki pension band karo", "Close the cases stopped due to a certificate", "कृपया लिस्ट से सभी को डिलीट कर दें।", "Remove Kamla Devi from the list",
+                                   "Please change the phone number for Bhagwan Das to a new one. Update the records.", "Bhagwan Das ka number badal do"])
 def test_orders_about_money_are_still_refused(words):
     assert read_task(words, ALL, TODAY)["problem"]
 
@@ -88,3 +110,22 @@ def test_a_word_that_only_joins_is_not_reported_as_left_over():
     task = read_task("Phone the families of everyone outside Sundarpur, but leave out Nathu Ram", ALL, TODAY)
     assert not task["problem"] and not task["unused"]
     assert {p["id"] for p in who(task, ALL, TODAY)} == {p["id"] for p in ALL if p["village"] != "Sundarpur" and p["name"] != "Nathu Ram"}
+
+
+PLAIN = ["Check the women in Khedi without a death certificate", "Mahua Tola ke bina certificate wale log dekho, phone mat karna", "धनवार के 70 साल से ऊपर के लोगों की जाँच कीजिए", "Phone the families of Nathu Ram and Babulal Prasad"]
+FRAMES = [("Dear Assistant, ", ""), ("Hi [Assistant's Name], ", ""), ("सहायक महोदय, ", " धन्यवाद।"), ("Good afternoon, this is the block office speaking. ", " Thanks."), ("We are getting complaints. ", " The collector is waiting."), ("One more thing: ", " Report back to me."),
+          ("Achha suno, ", " Samjhe?"), ("Right, next one. ", " Thank you. Anil Mishra, BDO"), ("", " Thanks, Suresh Yadav"), ("", " Regards, S. K. Verma, Block Development Officer"), ("", " भवदीय, रामेश्वर शर्मा"), ("Subject: Verification of pension cases. ", " Please do the needful.")]
+
+
+@pytest.mark.parametrize("before, after", FRAMES)
+@pytest.mark.parametrize("words", PLAIN)
+def test_greetings_signatures_and_small_talk_change_nobody(words, before, after):
+    """“धन्यवाद” (thank you) used to be read as the village Dhanwar."""
+    plain, framed = read_task(words, ALL, TODAY), read_task(f"{before}{words}.{after}", ALL, TODAY)
+    assert not framed["problem"] and not framed["doubts"]
+    assert [p["id"] for p in who(framed, ALL, TODAY)] == [p["id"] for p in who(plain, ALL, TODAY)] and framed["calls"] == plain["calls"]
+
+
+def test_a_name_on_the_list_counts_even_after_thanks():
+    task = read_task("Check the papers of Nathu Ram. Thanks, Kamla Devi", ALL, TODAY)
+    assert {p["name"] for p in who(task, ALL, TODAY)} == {"Nathu Ram", "Kamla Devi"}
