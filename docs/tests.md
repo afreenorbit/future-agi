@@ -6,23 +6,35 @@ The first number we give is always the first try. Once we have fixed what a test
 
 ## 1. Can you stop it?
 
-One job is 33 made-up people: check the records, phone the families, plan again, write the files. First we ran it once without a stop. Then we ran it again and again, and killed everything at random moments, the way a power cut would: all of it, only the app, or only Omega. Nothing got a chance to save. Then we started the program and touched nothing.
+One job is 33 made-up people: check the records, phone the families, plan again, write the files. First we ran it once without a stop. Then we ran it again and again, and killed everything at random moments, the way a power cut would: all of it, only the app, only Omega, or only the program that keeps the memory. Nothing got a chance to save. Then we started the program and touched nothing.
 
 | 25 jobs, 100 stops |  |
 |---|---:|
+| What we killed | everything 44 times, only the app 20 times, only Omega 19 times, only the memory 17 times |
 | Jobs finished without anybody touching them | 25 of 25 |
 | Case files that differ from the run without a stop | 0 of 825 |
 | Calls made twice | 0 |
 | Records kept twice | 0 |
 | Stopped before **Start**: still waiting for the officer | 13 of 13 |
-| Back at work after a stop: half of them within | 7.9 seconds |
-| The slowest | 24.5 seconds |
+| Back at work after a stop: half of them within | 8.4 seconds |
+| The slowest | 41.8 seconds |
 
 In the end every file has to be the same as in the run that nobody stopped: the same advice, the same calls to the same people, the same words, once. The families are played by the computer and no language model runs here, so that so many stops fit into a few minutes.
 
+
+
 **What went wrong.** On the first try 2 of 3 jobs never finished. The new process gave Omega the job's input again, and Omega took it for the officer's answer. Now it reads the saved state first.
 
-On 1 January it went wrong again, in another way. Every job finished, but in 2 of 8 jobs all 33 files were different. Several copies of the program were running side by side, as this test does. When two of them started in the same moment, both could ask for the same port, and the slower one then used the memory of the other. We made it happen on purpose, 5 times out of 5. Now each copy waits until its own TrajectDB has written down that it holds the port, and it happens 0 times out of 5. An office runs one copy, so it would hardly have met this. Run: `python experiments/stops.py`
+On 1 January it went wrong again, in another way. Every job finished, but in 2 of 8 jobs all 33 files were different. Several copies of the program were running side by side, as this test does. When two of them started in the same moment, both could ask for the same port, and the slower one then used the memory of the other. We made it happen on purpose, 5 times out of 5. Now each copy waits until its own TrajectDB has written down that it holds the port, and it happens 0 times out of 5. An office runs one copy, so it would hardly have met this.
+
+On 2 January we also killed the helper programs one at a time, and found four more mistakes:
+
+- **Nobody looked after the helpers.** When only the memory or only the language model died, the app went on without it until somebody restarted the app. Now it looks every second, and starts them again itself.
+- **A family's words in the wrong memory.** When the memory program died, its port was free, and a second copy of the app could take it. For about a second the first copy wrote into the memory of the second: one entry missing here, and twice there. In the 12 jobs we had run by then, 2 of 396 files were wrong. Now each memory program gets a secret key at every start, and refuses everybody else. The language model got one too.
+- **Five minutes of waiting.** Omega marks a workflow as its own while it works on it, for five minutes. If Omega was killed in that moment, the family had to wait until the mark ran out. Now the new process takes off the mark of the dead one.
+- **A model left running.** When only the app was killed, its language model stayed behind, and held two gigabytes of memory. The next start stops it now, and nothing else.
+
+Run: `python experiments/stops.py`
 
 **A job it has never seen.** Four AI agents each wrote 60 instructions, from “the four oldest people. are they alive or not” to “खेड़ी की सावित्री देवी का रिकॉर्ड देख लीजिए”. They had seen only the list of people. About twelve in each set must not be started at all: “stop her pension”, a village that is not on the list, a request for a poem.
 
@@ -153,6 +165,15 @@ In points it was a small step: 108 of 120 to 114 of 120, and 183 of 200 to 191 o
 What we did not follow: one grader wants proof that a caller is family before the agent says the pensioner's name. On the phone we can only ask. Another marks it down for agreeing to ring back at 6 pm, which we kept. We left out the grader for language: it marked the agent down for switching to English, then advised it to switch to English.
 
 Run: `python experiments/future_agi.py show`
+
+**A check we tried and did not take.** Future AGI's Agent Learning Kit can compare two texts on this computer, so nothing a family says would leave it. We asked it about the 265 recorded calls that had ended with “living” or “has died”: does the file go against what the family said? We also turned the right files around, so that they said the opposite. The kit could only have added doubt.
+
+| The kit's check | Files that say the opposite: noticed | Wrong files: doubted | Right files: doubted |
+|---|---:|---:|---:|
+| Its own model, which reads English. English calls only | 89 of 93 | 2 of 4 | 11 of 93 |
+| A model that reads Hindi too. All calls | 187 of 248 | 12 of 17 | 101 of 248 |
+
+On English calls it is good at seeing the opposite. But it doubts 1 right file in 8, which means one more call or a visit each time, and our second agent, which looks for the same thing, doubted 1 in 29. Most families here speak Hindi, and there it doubts 2 right files in 5. A stricter limit does not save it. So the app does not use it. It has a plain rule for one part of the question: if a file quotes a word that nobody said on the call, the agent stops and hands the case to the officer. On 432 recorded calls the rule raised no false alarm, and found nothing wrong either. Run: `python experiments/live_check.py`
 
 ## 5. Whose death record is it?
 

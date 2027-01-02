@@ -5,5 +5,7 @@ __pycache__/
 node_modules/
 dist/
 PLAN.md
+# What the ears wrote down from other people's recordings. Only the counts are published
+data/heard-dialects-*.jsonl
 # The Tests page needs these, whatever a folder above says
 !results/

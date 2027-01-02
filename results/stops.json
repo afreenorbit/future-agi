@@ -1,17 +1,18 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "people": 33,
  "calls": 81,
- "seconds": 35.9,
+ "seconds": 31.2,
  "jobs": 25,
  "finished": 25,
  "stops": 100,
  "killed": {
-  "omega": 21,
-  "everything": 55,
-  "app": 24
+  "omega": 19,
+  "everything": 44,
+  "app": 20,
+  "memory": 17
  },
- "in_a_call": 50,
+ "in_a_call": 31,
  "files_compared": 825,
  "files_different": 0,
  "calls_made_twice": 0,
@@ -19,7 +20,7 @@
  "stopped_before_start": 13,
  "waited_for_the_officer": 13,
  "back_after": {
-  "half": 7.9,
-  "slowest": 24.5
+  "half": 8.4,
+  "slowest": 41.8
  }
 }
