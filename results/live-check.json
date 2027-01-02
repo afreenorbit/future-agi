@@ -1,0 +1,51 @@
+{
+ "date": "2027-01-03",
+ "en": {
+  "seconds_each": 1.76,
+  "setting": null,
+  "learned_on": null,
+  "counted_on": null,
+  "at_half": {
+   "words": {
+    "right": 93,
+    "right_doubted": 26,
+    "turned_round": 93,
+    "turned_round_caught": 84,
+    "wrong": 4,
+    "wrong_caught": 2
+   },
+   "with questions": {
+    "right": 93,
+    "right_doubted": 11,
+    "turned_round": 93,
+    "turned_round_caught": 89,
+    "wrong": 4,
+    "wrong_caught": 2
+   }
+  }
+ },
+ "any": {
+  "seconds_each": 0.58,
+  "setting": null,
+  "learned_on": null,
+  "counted_on": null,
+  "at_half": {
+   "words": {
+    "right": 248,
+    "right_doubted": 94,
+    "turned_round": 248,
+    "turned_round_caught": 182,
+    "wrong": 17,
+    "wrong_caught": 8
+   },
+   "with questions": {
+    "right": 248,
+    "right_doubted": 101,
+    "turned_round": 248,
+    "turned_round_caught": 187,
+    "wrong": 17,
+    "wrong_caught": 12
+   }
+  }
+ }
+}

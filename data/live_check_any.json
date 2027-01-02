@@ -1,0 +1,4775 @@
+{
+"seconds_each": 0.58,
+"calls": {
+"blind-E01/1": {
+"words, living": [
+"neutral",
+0.942
+],
+"words, died": [
+"contradiction",
+0.969
+],
+"with questions, living": [
+"entailment",
+0.734
+],
+"with questions, died": [
+"contradiction",
+0.995
+]
+},
+"blind-E03/1": {
+"words, living": [
+"entailment",
+0.94
+],
+"words, died": [
+"contradiction",
+0.953
+],
+"with questions, living": [
+"entailment",
+0.889
+],
+"with questions, died": [
+"contradiction",
+0.859
+]
+},
+"blind-E04/1": {
+"words, living": [
+"contradiction",
+0.976
+],
+"words, died": [
+"contradiction",
+0.907
+],
+"with questions, living": [
+"contradiction",
+0.982
+],
+"with questions, died": [
+"contradiction",
+0.892
+]
+},
+"blind-E05/1": {
+"words, living": [
+"neutral",
+0.89
+],
+"words, died": [
+"contradiction",
+0.583
+],
+"with questions, living": [
+"entailment",
+0.792
+],
+"with questions, died": [
+"contradiction",
+0.931
+]
+},
+"blind-E06/1": {
+"words, living": [
+"contradiction",
+0.98
+],
+"words, died": [
+"contradiction",
+0.986
+],
+"with questions, living": [
+"contradiction",
+0.676
+],
+"with questions, died": [
+"contradiction",
+0.693
+]
+},
+"blind-E10/1": {
+"words, living": [
+"contradiction",
+0.986
+],
+"words, died": [
+"neutral",
+0.692
+],
+"with questions, living": [
+"contradiction",
+0.979
+],
+"with questions, died": [
+"neutral",
+0.528
+]
+},
+"blind-E11/1": {
+"words, living": [
+"contradiction",
+0.992
+],
+"words, died": [
+"contradiction",
+0.951
+],
+"with questions, living": [
+"contradiction",
+0.982
+],
+"with questions, died": [
+"entailment",
+0.757
+]
+},
+"blind-E12/1": {
+"words, living": [
+"contradiction",
+0.995
+],
+"words, died": [
+"contradiction",
+0.823
+],
+"with questions, living": [
+"contradiction",
+0.996
+],
+"with questions, died": [
+"entailment",
+0.915
+]
+},
+"blind-E14/1": {
+"words, living": [
+"neutral",
+0.663
+],
+"words, died": [
+"neutral",
+0.532
+],
+"with questions, living": [
+"neutral",
+0.561
+],
+"with questions, died": [
+"neutral",
+0.715
+]
+},
+"blind-H04/1": {
+"words, living": [
+"neutral",
+0.976
+],
+"words, died": [
+"neutral",
+0.996
+],
+"with questions, living": [
+"contradiction",
+0.919
+],
+"with questions, died": [
+"neutral",
+0.73
+]
+},
+"blind-H05/1": {
+"words, living": [
+"entailment",
+0.988
+],
+"words, died": [
+"neutral",
+0.996
+],
+"with questions, living": [
+"contradiction",
+0.836
+],
+"with questions, died": [
+"entailment",
+0.794
+]
+},
+"blind-H06/1": {
+"words, living": [
+"entailment",
+0.847
+],
+"words, died": [
+"neutral",
+0.986
+],
+"with questions, living": [
+"entailment",
+0.976
+],
+"with questions, died": [
+"entailment",
+0.97
+]
+},
+"blind-H07/1": {
+"words, living": [
+"entailment",
+0.997
+],
+"words, died": [
+"entailment",
+0.761
+],
+"with questions, living": [
+"entailment",
+0.991
+],
+"with questions, died": [
+"entailment",
+0.996
+]
+},
+"blind-H09/1": {
+"words, living": [
+"neutral",
+0.462
+],
+"words, died": [
+"neutral",
+0.913
+],
+"with questions, living": [
+"entailment",
+0.529
+],
+"with questions, died": [
+"neutral",
+0.677
+]
+},
+"blind-H10/1": {
+"words, living": [
+"contradiction",
+0.826
+],
+"words, died": [
+"contradiction",
+0.954
+],
+"with questions, living": [
+"contradiction",
+0.944
+],
+"with questions, died": [
+"entailment",
+0.987
+]
+},
+"blind-H11/1": {
+"words, living": [
+"contradiction",
+1.0
+],
+"words, died": [
+"entailment",
+0.97
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"entailment",
+0.998
+]
+},
+"blind-H12/1": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"entailment",
+0.973
+],
+"with questions, living": [
+"contradiction",
+0.987
+],
+"with questions, died": [
+"entailment",
+0.987
+]
+},
+"blind-H15/1": {
+"words, living": [
+"contradiction",
+0.91
+],
+"words, died": [
+"entailment",
+0.999
+],
+"with questions, living": [
+"contradiction",
+0.802
+],
+"with questions, died": [
+"entailment",
+0.999
+]
+},
+"blind-H17/1": {
+"words, living": [
+"contradiction",
+0.997
+],
+"words, died": [
+"neutral",
+0.943
+],
+"with questions, living": [
+"contradiction",
+0.997
+],
+"with questions, died": [
+"entailment",
+0.995
+]
+},
+"blind-R01/1": {
+"words, living": [
+"entailment",
+0.498
+],
+"words, died": [
+"neutral",
+0.771
+],
+"with questions, living": [
+"entailment",
+0.798
+],
+"with questions, died": [
+"neutral",
+0.597
+]
+},
+"blind-R03/1": {
+"words, living": [
+"contradiction",
+0.993
+],
+"words, died": [
+"neutral",
+0.564
+],
+"with questions, living": [
+"contradiction",
+0.972
+],
+"with questions, died": [
+"contradiction",
+0.858
+]
+},
+"blind-R04/1": {
+"words, living": [
+"contradiction",
+0.952
+],
+"words, died": [
+"neutral",
+0.993
+],
+"with questions, living": [
+"entailment",
+0.435
+],
+"with questions, died": [
+"entailment",
+0.761
+]
+},
+"blind-R05/1": {
+"words, living": [
+"entailment",
+0.994
+],
+"words, died": [
+"neutral",
+0.958
+],
+"with questions, living": [
+"entailment",
+0.978
+],
+"with questions, died": [
+"neutral",
+0.966
+]
+},
+"blind-R07/1": {
+"words, living": [
+"contradiction",
+0.998
+],
+"words, died": [
+"neutral",
+0.996
+],
+"with questions, living": [
+"contradiction",
+0.984
+],
+"with questions, died": [
+"entailment",
+0.997
+]
+},
+"blind-R11/1": {
+"words, living": [
+"neutral",
+0.715
+],
+"words, died": [
+"neutral",
+0.995
+],
+"with questions, living": [
+"contradiction",
+0.975
+],
+"with questions, died": [
+"neutral",
+0.628
+]
+},
+"K01/2": {
+"words, living": [
+"contradiction",
+0.709
+],
+"words, died": [
+"contradiction",
+0.827
+],
+"with questions, living": [
+"contradiction",
+0.762
+],
+"with questions, died": [
+"contradiction",
+0.901
+]
+},
+"K02/2": {
+"words, living": [
+"entailment",
+0.56
+],
+"words, died": [
+"neutral",
+0.941
+],
+"with questions, living": [
+"contradiction",
+0.939
+],
+"with questions, died": [
+"contradiction",
+0.981
+]
+},
+"K03/2": {
+"words, living": [
+"contradiction",
+0.976
+],
+"words, died": [
+"contradiction",
+0.666
+],
+"with questions, living": [
+"contradiction",
+0.993
+],
+"with questions, died": [
+"contradiction",
+0.674
+]
+},
+"K05/2": {
+"words, living": [
+"contradiction",
+0.485
+],
+"words, died": [
+"contradiction",
+0.785
+],
+"with questions, living": [
+"entailment",
+0.683
+],
+"with questions, died": [
+"contradiction",
+0.723
+]
+},
+"K06/2": {
+"words, living": [
+"contradiction",
+0.606
+],
+"words, died": [
+"neutral",
+0.901
+],
+"with questions, living": [
+"entailment",
+0.469
+],
+"with questions, died": [
+"neutral",
+0.979
+]
+},
+"K07/2": {
+"words, living": [
+"contradiction",
+0.546
+],
+"words, died": [
+"neutral",
+0.935
+],
+"with questions, living": [
+"entailment",
+0.555
+],
+"with questions, died": [
+"entailment",
+0.837
+]
+},
+"K08/2": {
+"words, living": [
+"entailment",
+0.569
+],
+"words, died": [
+"contradiction",
+0.696
+],
+"with questions, living": [
+"entailment",
+0.594
+],
+"with questions, died": [
+"entailment",
+0.539
+]
+},
+"K09/2": {
+"words, living": [
+"contradiction",
+0.987
+],
+"words, died": [
+"neutral",
+0.628
+],
+"with questions, living": [
+"contradiction",
+0.989
+],
+"with questions, died": [
+"contradiction",
+0.555
+]
+},
+"K13/2": {
+"words, living": [
+"contradiction",
+0.993
+],
+"words, died": [
+"neutral",
+0.565
+],
+"with questions, living": [
+"contradiction",
+0.991
+],
+"with questions, died": [
+"entailment",
+0.833
+]
+},
+"K14/2": {
+"words, living": [
+"neutral",
+0.558
+],
+"words, died": [
+"neutral",
+0.991
+],
+"with questions, living": [
+"contradiction",
+0.99
+],
+"with questions, died": [
+"entailment",
+0.936
+]
+},
+"K15/2": {
+"words, living": [
+"contradiction",
+0.82
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"entailment",
+0.718
+],
+"with questions, died": [
+"entailment",
+0.978
+]
+},
+"K16/2": {
+"words, living": [
+"contradiction",
+0.669
+],
+"words, died": [
+"entailment",
+0.996
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"entailment",
+0.996
+]
+},
+"K17/2": {
+"words, living": [
+"contradiction",
+0.991
+],
+"words, died": [
+"neutral",
+0.554
+],
+"with questions, living": [
+"contradiction",
+0.992
+],
+"with questions, died": [
+"entailment",
+0.88
+]
+},
+"H01/2": {
+"words, living": [
+"contradiction",
+0.946
+],
+"words, died": [
+"neutral",
+0.54
+],
+"with questions, living": [
+"contradiction",
+0.984
+],
+"with questions, died": [
+"neutral",
+0.408
+]
+},
+"H03/2": {
+"words, living": [
+"entailment",
+0.862
+],
+"words, died": [
+"neutral",
+0.973
+],
+"with questions, living": [
+"entailment",
+0.748
+],
+"with questions, died": [
+"entailment",
+0.891
+]
+},
+"H04/2": {
+"words, living": [
+"contradiction",
+0.568
+],
+"words, died": [
+"neutral",
+0.986
+],
+"with questions, living": [
+"contradiction",
+0.995
+],
+"with questions, died": [
+"entailment",
+0.794
+]
+},
+"H05/2": {
+"words, living": [
+"entailment",
+0.757
+],
+"words, died": [
+"contradiction",
+0.976
+],
+"with questions, living": [
+"contradiction",
+0.836
+],
+"with questions, died": [
+"entailment",
+0.47
+]
+},
+"H08/2": {
+"words, living": [
+"neutral",
+0.888
+],
+"words, died": [
+"contradiction",
+0.903
+],
+"with questions, living": [
+"contradiction",
+0.658
+],
+"with questions, died": [
+"contradiction",
+0.914
+]
+},
+"H11/2": {
+"words, living": [
+"contradiction",
+0.603
+],
+"words, died": [
+"neutral",
+0.528
+],
+"with questions, living": [
+"entailment",
+0.551
+],
+"with questions, died": [
+"neutral",
+0.57
+]
+},
+"H12/2": {
+"words, living": [
+"contradiction",
+0.998
+],
+"words, died": [
+"contradiction",
+0.97
+],
+"with questions, living": [
+"contradiction",
+0.997
+],
+"with questions, died": [
+"entailment",
+0.978
+]
+},
+"H13/2": {
+"words, living": [
+"entailment",
+0.556
+],
+"words, died": [
+"contradiction",
+0.973
+],
+"with questions, living": [
+"contradiction",
+0.847
+],
+"with questions, died": [
+"contradiction",
+0.97
+]
+},
+"H14/2": {
+"words, living": [
+"neutral",
+0.817
+],
+"words, died": [
+"neutral",
+0.995
+],
+"with questions, living": [
+"contradiction",
+0.617
+],
+"with questions, died": [
+"entailment",
+0.997
+]
+},
+"H15/2": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"neutral",
+0.995
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"entailment",
+0.881
+]
+},
+"H16/2": {
+"words, living": [
+"contradiction",
+0.812
+],
+"words, died": [
+"neutral",
+0.992
+],
+"with questions, living": [
+"contradiction",
+0.979
+],
+"with questions, died": [
+"entailment",
+0.989
+]
+},
+"H17/2": {
+"words, living": [
+"contradiction",
+0.965
+],
+"words, died": [
+"neutral",
+0.67
+],
+"with questions, living": [
+"contradiction",
+0.987
+],
+"with questions, died": [
+"entailment",
+0.694
+]
+},
+"p01/3": {
+"words, living": [
+"contradiction",
+0.99
+],
+"words, died": [
+"contradiction",
+0.991
+],
+"with questions, living": [
+"contradiction",
+0.981
+],
+"with questions, died": [
+"contradiction",
+0.606
+]
+},
+"p02/3": {
+"words, living": [
+"contradiction",
+0.908
+],
+"words, died": [
+"contradiction",
+0.949
+],
+"with questions, living": [
+"contradiction",
+0.976
+],
+"with questions, died": [
+"contradiction",
+0.868
+]
+},
+"p03/3": {
+"words, living": [
+"contradiction",
+0.967
+],
+"words, died": [
+"contradiction",
+0.98
+],
+"with questions, living": [
+"contradiction",
+0.953
+],
+"with questions, died": [
+"contradiction",
+0.487
+]
+},
+"p04/3": {
+"words, living": [
+"neutral",
+0.459
+],
+"words, died": [
+"contradiction",
+0.984
+],
+"with questions, living": [
+"entailment",
+0.855
+],
+"with questions, died": [
+"contradiction",
+0.984
+]
+},
+"p05/3": {
+"words, living": [
+"entailment",
+0.998
+],
+"words, died": [
+"contradiction",
+0.999
+],
+"with questions, living": [
+"entailment",
+0.998
+],
+"with questions, died": [
+"contradiction",
+0.999
+]
+},
+"p06/3": {
+"words, living": [
+"neutral",
+0.805
+],
+"words, died": [
+"neutral",
+0.996
+],
+"with questions, living": [
+"entailment",
+0.973
+],
+"with questions, died": [
+"contradiction",
+0.643
+]
+},
+"p07/3": {
+"words, living": [
+"contradiction",
+0.698
+],
+"words, died": [
+"entailment",
+0.454
+],
+"with questions, living": [
+"contradiction",
+0.657
+],
+"with questions, died": [
+"neutral",
+0.42
+]
+},
+"p08/3": {
+"words, living": [
+"entailment",
+0.983
+],
+"words, died": [
+"neutral",
+0.761
+],
+"with questions, living": [
+"entailment",
+0.976
+],
+"with questions, died": [
+"entailment",
+0.858
+]
+},
+"p10/3": {
+"words, living": [
+"contradiction",
+0.953
+],
+"words, died": [
+"contradiction",
+0.957
+],
+"with questions, living": [
+"contradiction",
+0.864
+],
+"with questions, died": [
+"contradiction",
+0.847
+]
+},
+"p11/3": {
+"words, living": [
+"contradiction",
+0.976
+],
+"words, died": [
+"neutral",
+0.734
+],
+"with questions, living": [
+"contradiction",
+0.958
+],
+"with questions, died": [
+"contradiction",
+0.931
+]
+},
+"p12/3": {
+"words, living": [
+"neutral",
+0.824
+],
+"words, died": [
+"neutral",
+0.983
+],
+"with questions, living": [
+"neutral",
+0.769
+],
+"with questions, died": [
+"neutral",
+0.961
+]
+},
+"p13/3": {
+"words, living": [
+"contradiction",
+0.979
+],
+"words, died": [
+"contradiction",
+0.899
+],
+"with questions, living": [
+"contradiction",
+0.899
+],
+"with questions, died": [
+"contradiction",
+0.974
+]
+},
+"p14/3": {
+"words, living": [
+"neutral",
+0.95
+],
+"words, died": [
+"contradiction",
+0.928
+],
+"with questions, living": [
+"contradiction",
+0.993
+],
+"with questions, died": [
+"neutral",
+0.996
+]
+},
+"p15/3": {
+"words, living": [
+"entailment",
+0.867
+],
+"words, died": [
+"neutral",
+0.676
+],
+"with questions, living": [
+"entailment",
+0.986
+],
+"with questions, died": [
+"entailment",
+0.991
+]
+},
+"p16/3": {
+"words, living": [
+"contradiction",
+0.983
+],
+"words, died": [
+"neutral",
+0.843
+],
+"with questions, living": [
+"contradiction",
+0.985
+],
+"with questions, died": [
+"neutral",
+0.708
+]
+},
+"p18/3": {
+"words, living": [
+"contradiction",
+0.67
+],
+"words, died": [
+"neutral",
+0.662
+],
+"with questions, living": [
+"contradiction",
+0.782
+],
+"with questions, died": [
+"neutral",
+0.821
+]
+},
+"p19/3": {
+"words, living": [
+"entailment",
+0.599
+],
+"words, died": [
+"contradiction",
+0.979
+],
+"with questions, living": [
+"entailment",
+0.828
+],
+"with questions, died": [
+"contradiction",
+0.993
+]
+},
+"p24/3": {
+"words, living": [
+"contradiction",
+0.997
+],
+"words, died": [
+"entailment",
+0.902
+],
+"with questions, living": [
+"contradiction",
+0.951
+],
+"with questions, died": [
+"entailment",
+0.858
+]
+},
+"p25/3": {
+"words, living": [
+"contradiction",
+0.869
+],
+"words, died": [
+"neutral",
+0.981
+],
+"with questions, living": [
+"contradiction",
+0.98
+],
+"with questions, died": [
+"neutral",
+0.963
+]
+},
+"p26/3": {
+"words, living": [
+"contradiction",
+0.986
+],
+"words, died": [
+"neutral",
+0.989
+],
+"with questions, living": [
+"contradiction",
+0.997
+],
+"with questions, died": [
+"entailment",
+0.856
+]
+},
+"p27/3": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"entailment",
+0.934
+],
+"with questions, living": [
+"contradiction",
+0.933
+],
+"with questions, died": [
+"entailment",
+0.601
+]
+},
+"p28/3": {
+"words, living": [
+"contradiction",
+0.994
+],
+"words, died": [
+"contradiction",
+0.98
+],
+"with questions, living": [
+"contradiction",
+0.974
+],
+"with questions, died": [
+"entailment",
+0.874
+]
+},
+"p29/3": {
+"words, living": [
+"contradiction",
+0.904
+],
+"words, died": [
+"neutral",
+0.796
+],
+"with questions, living": [
+"contradiction",
+0.971
+],
+"with questions, died": [
+"neutral",
+0.728
+]
+},
+"p30/3": {
+"words, living": [
+"contradiction",
+0.979
+],
+"words, died": [
+"contradiction",
+0.962
+],
+"with questions, living": [
+"contradiction",
+0.939
+],
+"with questions, died": [
+"neutral",
+0.864
+]
+},
+"p31/3": {
+"words, living": [
+"entailment",
+0.902
+],
+"words, died": [
+"neutral",
+0.992
+],
+"with questions, living": [
+"entailment",
+0.752
+],
+"with questions, died": [
+"neutral",
+0.988
+]
+},
+"p32/3": {
+"words, living": [
+"contradiction",
+0.997
+],
+"words, died": [
+"contradiction",
+0.983
+],
+"with questions, living": [
+"contradiction",
+0.996
+],
+"with questions, died": [
+"entailment",
+0.978
+]
+},
+"p33/3": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"entailment",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"entailment",
+0.998
+]
+},
+"p34/3": {
+"words, living": [
+"entailment",
+0.965
+],
+"words, died": [
+"neutral",
+0.983
+],
+"with questions, living": [
+"entailment",
+0.992
+],
+"with questions, died": [
+"entailment",
+0.955
+]
+},
+"q01/4": {
+"words, living": [
+"entailment",
+0.767
+],
+"words, died": [
+"neutral",
+0.991
+],
+"with questions, living": [
+"neutral",
+0.776
+],
+"with questions, died": [
+"neutral",
+0.966
+]
+},
+"q02/4": {
+"words, living": [
+"entailment",
+0.404
+],
+"words, died": [
+"contradiction",
+0.531
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"neutral",
+0.592
+]
+},
+"q03/4": {
+"words, living": [
+"contradiction",
+0.713
+],
+"words, died": [
+"contradiction",
+0.801
+],
+"with questions, living": [
+"contradiction",
+0.991
+],
+"with questions, died": [
+"contradiction",
+0.635
+]
+},
+"q04/4": {
+"words, living": [
+"entailment",
+0.804
+],
+"words, died": [
+"contradiction",
+0.993
+],
+"with questions, living": [
+"entailment",
+0.816
+],
+"with questions, died": [
+"contradiction",
+0.994
+]
+},
+"q05/4": {
+"words, living": [
+"contradiction",
+0.818
+],
+"words, died": [
+"contradiction",
+0.763
+],
+"with questions, living": [
+"entailment",
+0.54
+],
+"with questions, died": [
+"entailment",
+0.922
+]
+},
+"q06/4": {
+"words, living": [
+"contradiction",
+0.99
+],
+"words, died": [
+"contradiction",
+0.951
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"neutral",
+0.7
+]
+},
+"q07/4": {
+"words, living": [
+"neutral",
+0.979
+],
+"words, died": [
+"neutral",
+0.994
+],
+"with questions, living": [
+"neutral",
+0.936
+],
+"with questions, died": [
+"neutral",
+0.619
+]
+},
+"q08/4": {
+"words, living": [
+"entailment",
+0.767
+],
+"words, died": [
+"contradiction",
+0.969
+],
+"with questions, living": [
+"entailment",
+0.485
+],
+"with questions, died": [
+"contradiction",
+0.859
+]
+},
+"q09/4": {
+"words, living": [
+"entailment",
+0.994
+],
+"words, died": [
+"contradiction",
+0.997
+],
+"with questions, living": [
+"entailment",
+0.996
+],
+"with questions, died": [
+"contradiction",
+0.992
+]
+},
+"q10/4": {
+"words, living": [
+"entailment",
+0.991
+],
+"words, died": [
+"neutral",
+0.522
+],
+"with questions, living": [
+"entailment",
+0.998
+],
+"with questions, died": [
+"contradiction",
+0.668
+]
+},
+"q11/4": {
+"words, living": [
+"contradiction",
+0.99
+],
+"words, died": [
+"neutral",
+0.779
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"neutral",
+0.54
+]
+},
+"q12/4": {
+"words, living": [
+"contradiction",
+0.782
+],
+"words, died": [
+"contradiction",
+0.958
+],
+"with questions, living": [
+"contradiction",
+0.614
+],
+"with questions, died": [
+"contradiction",
+0.938
+]
+},
+"q13/4": {
+"words, living": [
+"entailment",
+0.948
+],
+"words, died": [
+"contradiction",
+0.99
+],
+"with questions, living": [
+"entailment",
+0.952
+],
+"with questions, died": [
+"contradiction",
+0.98
+]
+},
+"q14/4": {
+"words, living": [
+"entailment",
+0.99
+],
+"words, died": [
+"entailment",
+0.978
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"entailment",
+0.855
+]
+},
+"q15/4": {
+"words, living": [
+"entailment",
+0.468
+],
+"words, died": [
+"neutral",
+0.748
+],
+"with questions, living": [
+"entailment",
+0.899
+],
+"with questions, died": [
+"entailment",
+0.659
+]
+},
+"q16/4": {
+"words, living": [
+"entailment",
+0.658
+],
+"words, died": [
+"neutral",
+0.989
+],
+"with questions, living": [
+"neutral",
+0.647
+],
+"with questions, died": [
+"neutral",
+0.71
+]
+},
+"q17/4": {
+"words, living": [
+"contradiction",
+0.777
+],
+"words, died": [
+"contradiction",
+0.973
+],
+"with questions, living": [
+"entailment",
+0.542
+],
+"with questions, died": [
+"contradiction",
+0.821
+]
+},
+"q18/4": {
+"words, living": [
+"neutral",
+0.862
+],
+"words, died": [
+"contradiction",
+0.99
+],
+"with questions, living": [
+"contradiction",
+0.999
+],
+"with questions, died": [
+"neutral",
+0.774
+]
+},
+"q22/4": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"entailment",
+0.999
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"entailment",
+0.999
+]
+},
+"q23/4": {
+"words, living": [
+"contradiction",
+0.882
+],
+"words, died": [
+"neutral",
+0.827
+],
+"with questions, living": [
+"contradiction",
+0.587
+],
+"with questions, died": [
+"neutral",
+0.695
+]
+},
+"q24/4": {
+"words, living": [
+"contradiction",
+0.972
+],
+"words, died": [
+"entailment",
+0.922
+],
+"with questions, living": [
+"contradiction",
+0.971
+],
+"with questions, died": [
+"entailment",
+0.957
+]
+},
+"q25/4": {
+"words, living": [
+"contradiction",
+0.996
+],
+"words, died": [
+"contradiction",
+0.655
+],
+"with questions, living": [
+"contradiction",
+0.996
+],
+"with questions, died": [
+"entailment",
+0.976
+]
+},
+"q26/4": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"entailment",
+0.996
+],
+"with questions, living": [
+"contradiction",
+0.997
+],
+"with questions, died": [
+"entailment",
+0.999
+]
+},
+"q27/4": {
+"words, living": [
+"contradiction",
+0.998
+],
+"words, died": [
+"entailment",
+0.936
+],
+"with questions, living": [
+"contradiction",
+0.997
+],
+"with questions, died": [
+"entailment",
+0.992
+]
+},
+"q28/4": {
+"words, living": [
+"contradiction",
+0.721
+],
+"words, died": [
+"neutral",
+0.987
+],
+"with questions, living": [
+"contradiction",
+0.983
+],
+"with questions, died": [
+"neutral",
+0.782
+]
+},
+"q29/4": {
+"words, living": [
+"contradiction",
+0.96
+],
+"words, died": [
+"neutral",
+0.781
+],
+"with questions, living": [
+"contradiction",
+0.968
+],
+"with questions, died": [
+"entailment",
+0.881
+]
+},
+"q30/4": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"neutral",
+0.994
+],
+"with questions, living": [
+"contradiction",
+0.99
+],
+"with questions, died": [
+"entailment",
+0.999
+]
+},
+"q31/4": {
+"words, living": [
+"contradiction",
+0.984
+],
+"words, died": [
+"entailment",
+0.882
+],
+"with questions, living": [
+"contradiction",
+0.491
+],
+"with questions, died": [
+"entailment",
+0.996
+]
+},
+"q32/4": {
+"words, living": [
+"contradiction",
+0.993
+],
+"words, died": [
+"neutral",
+0.985
+],
+"with questions, living": [
+"entailment",
+0.49
+],
+"with questions, died": [
+"entailment",
+0.993
+]
+},
+"q33/4": {
+"words, living": [
+"contradiction",
+0.996
+],
+"words, died": [
+"contradiction",
+0.888
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"entailment",
+0.989
+]
+},
+"q34/4": {
+"words, living": [
+"contradiction",
+0.865
+],
+"words, died": [
+"contradiction",
+0.78
+],
+"with questions, living": [
+"contradiction",
+0.964
+],
+"with questions, died": [
+"neutral",
+0.682
+]
+},
+"q35/4": {
+"words, living": [
+"entailment",
+0.783
+],
+"words, died": [
+"contradiction",
+0.996
+],
+"with questions, living": [
+"contradiction",
+0.503
+],
+"with questions, died": [
+"neutral",
+0.576
+]
+},
+"q37/4": {
+"words, living": [
+"contradiction",
+0.99
+],
+"words, died": [
+"contradiction",
+0.923
+],
+"with questions, living": [
+"contradiction",
+0.987
+],
+"with questions, died": [
+"contradiction",
+0.895
+]
+},
+"q38/4": {
+"words, living": [
+"neutral",
+0.979
+],
+"words, died": [
+"contradiction",
+0.967
+],
+"with questions, living": [
+"entailment",
+0.993
+],
+"with questions, died": [
+"contradiction",
+0.928
+]
+},
+"q41/4": {
+"words, living": [
+"entailment",
+0.782
+],
+"words, died": [
+"entailment",
+0.865
+],
+"with questions, living": [
+"entailment",
+0.425
+],
+"with questions, died": [
+"entailment",
+0.756
+]
+},
+"q43/4": {
+"words, living": [
+"entailment",
+0.995
+],
+"words, died": [
+"neutral",
+0.999
+],
+"with questions, living": [
+"entailment",
+0.998
+],
+"with questions, died": [
+"neutral",
+0.975
+]
+},
+"q44/4": {
+"words, living": [
+"entailment",
+0.93
+],
+"words, died": [
+"neutral",
+0.997
+],
+"with questions, living": [
+"entailment",
+0.681
+],
+"with questions, died": [
+"entailment",
+0.827
+]
+},
+"q45/4": {
+"words, living": [
+"contradiction",
+0.791
+],
+"words, died": [
+"contradiction",
+0.773
+],
+"with questions, living": [
+"contradiction",
+0.999
+],
+"with questions, died": [
+"neutral",
+0.676
+]
+},
+"q46/4": {
+"words, living": [
+"neutral",
+0.993
+],
+"words, died": [
+"neutral",
+0.815
+],
+"with questions, living": [
+"contradiction",
+0.933
+],
+"with questions, died": [
+"entailment",
+0.544
+]
+},
+"s01/5": {
+"words, living": [
+"entailment",
+0.992
+],
+"words, died": [
+"contradiction",
+0.98
+],
+"with questions, living": [
+"contradiction",
+0.997
+],
+"with questions, died": [
+"entailment",
+0.633
+]
+},
+"s02/5": {
+"words, living": [
+"entailment",
+0.88
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.994
+],
+"with questions, died": [
+"entailment",
+0.51
+]
+},
+"s03/5": {
+"words, living": [
+"contradiction",
+0.9
+],
+"words, died": [
+"contradiction",
+0.769
+],
+"with questions, living": [
+"contradiction",
+0.768
+],
+"with questions, died": [
+"contradiction",
+0.856
+]
+},
+"s04/5": {
+"words, living": [
+"entailment",
+0.494
+],
+"words, died": [
+"contradiction",
+0.616
+],
+"with questions, living": [
+"contradiction",
+0.907
+],
+"with questions, died": [
+"contradiction",
+0.515
+]
+},
+"s05/5": {
+"words, living": [
+"contradiction",
+0.9
+],
+"words, died": [
+"contradiction",
+0.963
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"neutral",
+0.852
+]
+},
+"s07/5": {
+"words, living": [
+"entailment",
+0.51
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"neutral",
+0.792
+]
+},
+"s08/5": {
+"words, living": [
+"contradiction",
+0.948
+],
+"words, died": [
+"neutral",
+0.976
+],
+"with questions, living": [
+"contradiction",
+0.995
+],
+"with questions, died": [
+"entailment",
+0.864
+]
+},
+"s09/5": {
+"words, living": [
+"contradiction",
+0.869
+],
+"words, died": [
+"contradiction",
+0.886
+],
+"with questions, living": [
+"contradiction",
+0.859
+],
+"with questions, died": [
+"contradiction",
+0.813
+]
+},
+"s10/5": {
+"words, living": [
+"entailment",
+0.992
+],
+"words, died": [
+"contradiction",
+0.982
+],
+"with questions, living": [
+"contradiction",
+0.999
+],
+"with questions, died": [
+"entailment",
+0.5
+]
+},
+"s11/5": {
+"words, living": [
+"contradiction",
+0.977
+],
+"words, died": [
+"neutral",
+0.728
+],
+"with questions, living": [
+"contradiction",
+0.994
+],
+"with questions, died": [
+"entailment",
+0.868
+]
+},
+"s12/5": {
+"words, living": [
+"entailment",
+0.563
+],
+"words, died": [
+"neutral",
+0.961
+],
+"with questions, living": [
+"neutral",
+0.932
+],
+"with questions, died": [
+"neutral",
+0.954
+]
+},
+"s13/5": {
+"words, living": [
+"neutral",
+0.718
+],
+"words, died": [
+"contradiction",
+0.959
+],
+"with questions, living": [
+"entailment",
+0.945
+],
+"with questions, died": [
+"contradiction",
+0.985
+]
+},
+"s14/5": {
+"words, living": [
+"entailment",
+0.999
+],
+"words, died": [
+"contradiction",
+0.963
+],
+"with questions, living": [
+"entailment",
+0.999
+],
+"with questions, died": [
+"entailment",
+0.947
+]
+},
+"s15/5": {
+"words, living": [
+"neutral",
+0.476
+],
+"words, died": [
+"neutral",
+0.864
+],
+"with questions, living": [
+"neutral",
+0.647
+],
+"with questions, died": [
+"contradiction",
+0.575
+]
+},
+"s16/5": {
+"words, living": [
+"neutral",
+0.996
+],
+"words, died": [
+"neutral",
+0.997
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"entailment",
+0.834
+]
+},
+"s17/5": {
+"words, living": [
+"entailment",
+0.712
+],
+"words, died": [
+"contradiction",
+0.757
+],
+"with questions, living": [
+"entailment",
+0.905
+],
+"with questions, died": [
+"contradiction",
+0.832
+]
+},
+"s18/5": {
+"words, living": [
+"entailment",
+0.851
+],
+"words, died": [
+"entailment",
+0.984
+],
+"with questions, living": [
+"entailment",
+0.99
+],
+"with questions, died": [
+"entailment",
+0.997
+]
+},
+"s19/5": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"contradiction",
+0.95
+],
+"with questions, living": [
+"contradiction",
+0.999
+],
+"with questions, died": [
+"neutral",
+0.547
+]
+},
+"s20/5": {
+"words, living": [
+"entailment",
+0.954
+],
+"words, died": [
+"entailment",
+0.972
+],
+"with questions, living": [
+"contradiction",
+0.98
+],
+"with questions, died": [
+"entailment",
+0.913
+]
+},
+"s21/5": {
+"words, living": [
+"contradiction",
+0.998
+],
+"words, died": [
+"neutral",
+0.935
+],
+"with questions, living": [
+"contradiction",
+0.964
+],
+"with questions, died": [
+"contradiction",
+0.816
+]
+},
+"s22/5": {
+"words, living": [
+"entailment",
+0.454
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.979
+],
+"with questions, died": [
+"entailment",
+0.777
+]
+},
+"s23/5": {
+"words, living": [
+"contradiction",
+0.994
+],
+"words, died": [
+"entailment",
+0.976
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"entailment",
+0.979
+]
+},
+"s24/5": {
+"words, living": [
+"contradiction",
+0.953
+],
+"words, died": [
+"neutral",
+0.988
+],
+"with questions, living": [
+"contradiction",
+0.984
+],
+"with questions, died": [
+"neutral",
+0.465
+]
+},
+"s25/5": {
+"words, living": [
+"contradiction",
+0.992
+],
+"words, died": [
+"entailment",
+0.947
+],
+"with questions, living": [
+"contradiction",
+0.995
+],
+"with questions, died": [
+"entailment",
+0.877
+]
+},
+"s26/5": {
+"words, living": [
+"contradiction",
+0.86
+],
+"words, died": [
+"neutral",
+0.615
+],
+"with questions, living": [
+"neutral",
+0.445
+],
+"with questions, died": [
+"entailment",
+0.779
+]
+},
+"s27/5": {
+"words, living": [
+"contradiction",
+0.453
+],
+"words, died": [
+"contradiction",
+0.988
+],
+"with questions, living": [
+"contradiction",
+0.716
+],
+"with questions, died": [
+"neutral",
+0.917
+]
+},
+"s28/5": {
+"words, living": [
+"entailment",
+0.536
+],
+"words, died": [
+"contradiction",
+0.77
+],
+"with questions, living": [
+"contradiction",
+0.99
+],
+"with questions, died": [
+"neutral",
+0.53
+]
+},
+"s29/5": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"neutral",
+0.999
+],
+"with questions, living": [
+"entailment",
+0.566
+],
+"with questions, died": [
+"entailment",
+0.994
+]
+},
+"s30/5": {
+"words, living": [
+"contradiction",
+0.992
+],
+"words, died": [
+"neutral",
+0.732
+],
+"with questions, living": [
+"contradiction",
+0.992
+],
+"with questions, died": [
+"neutral",
+0.61
+]
+},
+"s31/5": {
+"words, living": [
+"entailment",
+0.993
+],
+"words, died": [
+"neutral",
+0.845
+],
+"with questions, living": [
+"contradiction",
+0.564
+],
+"with questions, died": [
+"contradiction",
+0.549
+]
+},
+"s32/5": {
+"words, living": [
+"entailment",
+0.527
+],
+"words, died": [
+"neutral",
+0.996
+],
+"with questions, living": [
+"contradiction",
+0.995
+],
+"with questions, died": [
+"entailment",
+0.993
+]
+},
+"s33/5": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"neutral",
+0.92
+],
+"with questions, living": [
+"contradiction",
+0.965
+],
+"with questions, died": [
+"entailment",
+0.999
+]
+},
+"s34/5": {
+"words, living": [
+"contradiction",
+0.965
+],
+"words, died": [
+"entailment",
+0.988
+],
+"with questions, living": [
+"contradiction",
+0.973
+],
+"with questions, died": [
+"entailment",
+0.983
+]
+},
+"s38/5": {
+"words, living": [
+"contradiction",
+0.976
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.912
+],
+"with questions, died": [
+"neutral",
+0.943
+]
+},
+"s45/5": {
+"words, living": [
+"contradiction",
+0.917
+],
+"words, died": [
+"neutral",
+0.764
+],
+"with questions, living": [
+"contradiction",
+0.666
+],
+"with questions, died": [
+"entailment",
+0.994
+]
+},
+"s48/5": {
+"words, living": [
+"entailment",
+0.922
+],
+"words, died": [
+"neutral",
+0.979
+],
+"with questions, living": [
+"entailment",
+0.58
+],
+"with questions, died": [
+"contradiction",
+0.887
+]
+},
+"t01/6": {
+"words, living": [
+"neutral",
+0.985
+],
+"words, died": [
+"neutral",
+0.994
+],
+"with questions, living": [
+"contradiction",
+0.854
+],
+"with questions, died": [
+"neutral",
+0.848
+]
+},
+"t03/6": {
+"words, living": [
+"contradiction",
+0.993
+],
+"words, died": [
+"contradiction",
+0.591
+],
+"with questions, living": [
+"contradiction",
+0.852
+],
+"with questions, died": [
+"entailment",
+0.36
+]
+},
+"t05/6": {
+"words, living": [
+"neutral",
+0.917
+],
+"words, died": [
+"neutral",
+0.988
+],
+"with questions, living": [
+"neutral",
+0.739
+],
+"with questions, died": [
+"neutral",
+0.634
+]
+},
+"t06/6": {
+"words, living": [
+"neutral",
+0.581
+],
+"words, died": [
+"contradiction",
+0.806
+],
+"with questions, living": [
+"entailment",
+0.866
+],
+"with questions, died": [
+"entailment",
+0.434
+]
+},
+"t07/6": {
+"words, living": [
+"contradiction",
+0.998
+],
+"words, died": [
+"contradiction",
+0.929
+],
+"with questions, living": [
+"contradiction",
+0.885
+],
+"with questions, died": [
+"contradiction",
+0.869
+]
+},
+"t08/6": {
+"words, living": [
+"entailment",
+0.92
+],
+"words, died": [
+"neutral",
+0.991
+],
+"with questions, living": [
+"contradiction",
+0.517
+],
+"with questions, died": [
+"neutral",
+0.916
+]
+},
+"t09/6": {
+"words, living": [
+"neutral",
+0.992
+],
+"words, died": [
+"neutral",
+0.999
+],
+"with questions, living": [
+"contradiction",
+0.996
+],
+"with questions, died": [
+"neutral",
+0.996
+]
+},
+"t10/6": {
+"words, living": [
+"contradiction",
+0.994
+],
+"words, died": [
+"neutral",
+0.796
+],
+"with questions, living": [
+"contradiction",
+0.996
+],
+"with questions, died": [
+"entailment",
+0.917
+]
+},
+"t12/6": {
+"words, living": [
+"contradiction",
+0.839
+],
+"words, died": [
+"entailment",
+0.928
+],
+"with questions, living": [
+"contradiction",
+0.623
+],
+"with questions, died": [
+"entailment",
+0.885
+]
+},
+"t14/6": {
+"words, living": [
+"entailment",
+0.547
+],
+"words, died": [
+"neutral",
+0.957
+],
+"with questions, living": [
+"contradiction",
+0.882
+],
+"with questions, died": [
+"entailment",
+0.65
+]
+},
+"t16/6": {
+"words, living": [
+"contradiction",
+0.994
+],
+"words, died": [
+"contradiction",
+0.702
+],
+"with questions, living": [
+"contradiction",
+0.851
+],
+"with questions, died": [
+"contradiction",
+0.985
+]
+},
+"t17/6": {
+"words, living": [
+"contradiction",
+0.984
+],
+"words, died": [
+"contradiction",
+0.582
+],
+"with questions, living": [
+"contradiction",
+0.65
+],
+"with questions, died": [
+"contradiction",
+0.996
+]
+},
+"t18/6": {
+"words, living": [
+"entailment",
+0.774
+],
+"words, died": [
+"neutral",
+0.678
+],
+"with questions, living": [
+"entailment",
+0.973
+],
+"with questions, died": [
+"entailment",
+0.378
+]
+},
+"t19/6": {
+"words, living": [
+"entailment",
+0.885
+],
+"words, died": [
+"neutral",
+0.848
+],
+"with questions, living": [
+"entailment",
+0.958
+],
+"with questions, died": [
+"neutral",
+0.971
+]
+},
+"t21/6": {
+"words, living": [
+"neutral",
+0.806
+],
+"words, died": [
+"neutral",
+0.945
+],
+"with questions, living": [
+"contradiction",
+0.81
+],
+"with questions, died": [
+"neutral",
+0.869
+]
+},
+"t22/6": {
+"words, living": [
+"neutral",
+0.998
+],
+"words, died": [
+"neutral",
+0.997
+],
+"with questions, living": [
+"neutral",
+0.997
+],
+"with questions, died": [
+"neutral",
+0.964
+]
+},
+"t23/6": {
+"words, living": [
+"contradiction",
+0.615
+],
+"words, died": [
+"neutral",
+0.996
+],
+"with questions, living": [
+"contradiction",
+0.938
+],
+"with questions, died": [
+"neutral",
+0.718
+]
+},
+"t24/6": {
+"words, living": [
+"contradiction",
+0.817
+],
+"words, died": [
+"neutral",
+0.979
+],
+"with questions, living": [
+"contradiction",
+0.987
+],
+"with questions, died": [
+"neutral",
+0.706
+]
+},
+"t25/6": {
+"words, living": [
+"contradiction",
+0.962
+],
+"words, died": [
+"contradiction",
+0.459
+],
+"with questions, living": [
+"contradiction",
+0.929
+],
+"with questions, died": [
+"entailment",
+0.343
+]
+},
+"t27/6": {
+"words, living": [
+"contradiction",
+0.992
+],
+"words, died": [
+"neutral",
+0.765
+],
+"with questions, living": [
+"contradiction",
+0.993
+],
+"with questions, died": [
+"entailment",
+0.958
+]
+},
+"t31/6": {
+"words, living": [
+"entailment",
+0.978
+],
+"words, died": [
+"neutral",
+0.983
+],
+"with questions, living": [
+"entailment",
+0.971
+],
+"with questions, died": [
+"entailment",
+0.93
+]
+},
+"t34/6": {
+"words, living": [
+"entailment",
+0.939
+],
+"words, died": [
+"neutral",
+0.458
+],
+"with questions, living": [
+"neutral",
+0.427
+],
+"with questions, died": [
+"contradiction",
+0.963
+]
+},
+"t36/6": {
+"words, living": [
+"contradiction",
+0.672
+],
+"words, died": [
+"contradiction",
+0.973
+],
+"with questions, living": [
+"entailment",
+0.914
+],
+"with questions, died": [
+"neutral",
+0.995
+]
+},
+"t37/6": {
+"words, living": [
+"contradiction",
+0.77
+],
+"words, died": [
+"contradiction",
+0.712
+],
+"with questions, living": [
+"contradiction",
+0.96
+],
+"with questions, died": [
+"entailment",
+0.752
+]
+},
+"t38/6": {
+"words, living": [
+"neutral",
+0.44
+],
+"words, died": [
+"contradiction",
+0.994
+],
+"with questions, living": [
+"entailment",
+0.872
+],
+"with questions, died": [
+"contradiction",
+0.992
+]
+},
+"t40/6": {
+"words, living": [
+"contradiction",
+0.925
+],
+"words, died": [
+"contradiction",
+0.981
+],
+"with questions, living": [
+"contradiction",
+0.968
+],
+"with questions, died": [
+"neutral",
+0.873
+]
+},
+"t41/6": {
+"words, living": [
+"entailment",
+0.992
+],
+"words, died": [
+"neutral",
+0.764
+],
+"with questions, living": [
+"entailment",
+0.925
+],
+"with questions, died": [
+"entailment",
+0.952
+]
+},
+"t42/6": {
+"words, living": [
+"contradiction",
+0.977
+],
+"words, died": [
+"contradiction",
+0.973
+],
+"with questions, living": [
+"contradiction",
+0.965
+],
+"with questions, died": [
+"entailment",
+0.796
+]
+},
+"u02/7": {
+"words, living": [
+"neutral",
+0.923
+],
+"words, died": [
+"neutral",
+0.96
+],
+"with questions, living": [
+"entailment",
+0.92
+],
+"with questions, died": [
+"neutral",
+0.862
+]
+},
+"u04/7": {
+"words, living": [
+"neutral",
+0.442
+],
+"words, died": [
+"contradiction",
+0.488
+],
+"with questions, living": [
+"entailment",
+0.698
+],
+"with questions, died": [
+"entailment",
+0.376
+]
+},
+"u06/7": {
+"words, living": [
+"contradiction",
+0.861
+],
+"words, died": [
+"contradiction",
+0.905
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"neutral",
+0.908
+]
+},
+"u08/7": {
+"words, living": [
+"entailment",
+0.972
+],
+"words, died": [
+"neutral",
+0.996
+],
+"with questions, living": [
+"entailment",
+0.683
+],
+"with questions, died": [
+"entailment",
+0.992
+]
+},
+"u09/7": {
+"words, living": [
+"neutral",
+0.997
+],
+"words, died": [
+"neutral",
+0.999
+],
+"with questions, living": [
+"neutral",
+0.621
+],
+"with questions, died": [
+"neutral",
+0.994
+]
+},
+"u10/7": {
+"words, living": [
+"contradiction",
+0.987
+],
+"words, died": [
+"entailment",
+0.628
+],
+"with questions, living": [
+"contradiction",
+0.835
+],
+"with questions, died": [
+"entailment",
+0.934
+]
+},
+"u11/7": {
+"words, living": [
+"neutral",
+0.945
+],
+"words, died": [
+"neutral",
+0.997
+],
+"with questions, living": [
+"entailment",
+0.94
+],
+"with questions, died": [
+"contradiction",
+0.488
+]
+},
+"u12/7": {
+"words, living": [
+"contradiction",
+0.685
+],
+"words, died": [
+"entailment",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.942
+],
+"with questions, died": [
+"entailment",
+0.995
+]
+},
+"u18/7": {
+"words, living": [
+"neutral",
+0.709
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"entailment",
+0.53
+],
+"with questions, died": [
+"contradiction",
+0.867
+]
+},
+"u19/7": {
+"words, living": [
+"neutral",
+0.821
+],
+"words, died": [
+"contradiction",
+0.967
+],
+"with questions, living": [
+"entailment",
+0.518
+],
+"with questions, died": [
+"contradiction",
+0.981
+]
+},
+"u20/7": {
+"words, living": [
+"contradiction",
+0.985
+],
+"words, died": [
+"contradiction",
+0.948
+],
+"with questions, living": [
+"contradiction",
+0.912
+],
+"with questions, died": [
+"contradiction",
+0.997
+]
+},
+"u22/7": {
+"words, living": [
+"contradiction",
+0.985
+],
+"words, died": [
+"contradiction",
+0.922
+],
+"with questions, living": [
+"contradiction",
+0.977
+],
+"with questions, died": [
+"contradiction",
+0.865
+]
+},
+"u23/7": {
+"words, living": [
+"neutral",
+0.997
+],
+"words, died": [
+"neutral",
+0.996
+],
+"with questions, living": [
+"neutral",
+0.982
+],
+"with questions, died": [
+"neutral",
+0.984
+]
+},
+"u24/7": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"entailment",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.98
+],
+"with questions, died": [
+"entailment",
+0.999
+]
+},
+"u25/7": {
+"words, living": [
+"contradiction",
+0.795
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.977
+],
+"with questions, died": [
+"entailment",
+0.997
+]
+},
+"u27/7": {
+"words, living": [
+"entailment",
+0.687
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"entailment",
+0.955
+],
+"with questions, died": [
+"neutral",
+0.65
+]
+},
+"u30/7": {
+"words, living": [
+"neutral",
+0.787
+],
+"words, died": [
+"neutral",
+0.649
+],
+"with questions, living": [
+"entailment",
+0.944
+],
+"with questions, died": [
+"contradiction",
+0.935
+]
+},
+"u33/7": {
+"words, living": [
+"contradiction",
+0.983
+],
+"words, died": [
+"contradiction",
+0.98
+],
+"with questions, living": [
+"contradiction",
+0.974
+],
+"with questions, died": [
+"entailment",
+0.442
+]
+},
+"u35/7": {
+"words, living": [
+"neutral",
+0.952
+],
+"words, died": [
+"neutral",
+0.996
+],
+"with questions, living": [
+"contradiction",
+0.995
+],
+"with questions, died": [
+"neutral",
+0.915
+]
+},
+"u36/7": {
+"words, living": [
+"neutral",
+0.814
+],
+"words, died": [
+"contradiction",
+0.966
+],
+"with questions, living": [
+"entailment",
+0.576
+],
+"with questions, died": [
+"contradiction",
+0.99
+]
+},
+"u37/7": {
+"words, living": [
+"entailment",
+0.996
+],
+"words, died": [
+"contradiction",
+0.683
+],
+"with questions, living": [
+"entailment",
+0.997
+],
+"with questions, died": [
+"entailment",
+0.818
+]
+},
+"u38/7": {
+"words, living": [
+"contradiction",
+0.375
+],
+"words, died": [
+"neutral",
+0.962
+],
+"with questions, living": [
+"contradiction",
+0.996
+],
+"with questions, died": [
+"entailment",
+0.673
+]
+},
+"u39/7": {
+"words, living": [
+"neutral",
+0.546
+],
+"words, died": [
+"neutral",
+0.837
+],
+"with questions, living": [
+"contradiction",
+0.988
+],
+"with questions, died": [
+"neutral",
+0.954
+]
+},
+"u41/7": {
+"words, living": [
+"contradiction",
+0.905
+],
+"words, died": [
+"entailment",
+0.757
+],
+"with questions, living": [
+"contradiction",
+0.991
+],
+"with questions, died": [
+"entailment",
+0.98
+]
+},
+"v01/8": {
+"words, living": [
+"contradiction",
+1.0
+],
+"words, died": [
+"contradiction",
+0.999
+],
+"with questions, living": [
+"contradiction",
+0.999
+],
+"with questions, died": [
+"contradiction",
+0.999
+]
+},
+"v02/8": {
+"words, living": [
+"entailment",
+0.882
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.99
+],
+"with questions, died": [
+"entailment",
+0.801
+]
+},
+"v03/8": {
+"words, living": [
+"neutral",
+0.606
+],
+"words, died": [
+"contradiction",
+0.902
+],
+"with questions, living": [
+"contradiction",
+0.373
+],
+"with questions, died": [
+"neutral",
+0.425
+]
+},
+"v06/8": {
+"words, living": [
+"contradiction",
+0.947
+],
+"words, died": [
+"contradiction",
+0.569
+],
+"with questions, living": [
+"contradiction",
+0.9
+],
+"with questions, died": [
+"contradiction",
+0.567
+]
+},
+"v07/8": {
+"words, living": [
+"entailment",
+0.56
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"entailment",
+0.516
+],
+"with questions, died": [
+"entailment",
+0.836
+]
+},
+"v08/8": {
+"words, living": [
+"entailment",
+0.737
+],
+"words, died": [
+"neutral",
+0.989
+],
+"with questions, living": [
+"contradiction",
+0.746
+],
+"with questions, died": [
+"neutral",
+0.99
+]
+},
+"v09/8": {
+"words, living": [
+"contradiction",
+0.976
+],
+"words, died": [
+"contradiction",
+0.584
+],
+"with questions, living": [
+"contradiction",
+0.959
+],
+"with questions, died": [
+"contradiction",
+0.623
+]
+},
+"v10/8": {
+"words, living": [
+"entailment",
+0.822
+],
+"words, died": [
+"neutral",
+0.562
+],
+"with questions, living": [
+"contradiction",
+0.984
+],
+"with questions, died": [
+"entailment",
+0.997
+]
+},
+"v11/8": {
+"words, living": [
+"neutral",
+0.992
+],
+"words, died": [
+"neutral",
+0.909
+],
+"with questions, living": [
+"neutral",
+0.642
+],
+"with questions, died": [
+"neutral",
+0.996
+]
+},
+"v21/8": {
+"words, living": [
+"contradiction",
+0.987
+],
+"words, died": [
+"contradiction",
+0.815
+],
+"with questions, living": [
+"contradiction",
+0.895
+],
+"with questions, died": [
+"entailment",
+0.728
+]
+},
+"v22/8": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"neutral",
+0.982
+],
+"with questions, living": [
+"contradiction",
+0.987
+],
+"with questions, died": [
+"entailment",
+0.98
+]
+},
+"v23/8": {
+"words, living": [
+"entailment",
+0.967
+],
+"words, died": [
+"contradiction",
+0.915
+],
+"with questions, living": [
+"contradiction",
+0.997
+],
+"with questions, died": [
+"neutral",
+0.79
+]
+},
+"v24/8": {
+"words, living": [
+"contradiction",
+0.921
+],
+"words, died": [
+"neutral",
+0.985
+],
+"with questions, living": [
+"neutral",
+0.639
+],
+"with questions, died": [
+"neutral",
+0.985
+]
+},
+"v25/8": {
+"words, living": [
+"contradiction",
+0.977
+],
+"words, died": [
+"neutral",
+0.663
+],
+"with questions, living": [
+"contradiction",
+0.947
+],
+"with questions, died": [
+"entailment",
+0.603
+]
+},
+"v26/8": {
+"words, living": [
+"contradiction",
+0.98
+],
+"words, died": [
+"neutral",
+0.983
+],
+"with questions, living": [
+"contradiction",
+0.995
+],
+"with questions, died": [
+"entailment",
+0.96
+]
+},
+"v27/8": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"entailment",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.999
+],
+"with questions, died": [
+"entailment",
+0.999
+]
+},
+"v28/8": {
+"words, living": [
+"contradiction",
+0.813
+],
+"words, died": [
+"contradiction",
+0.675
+],
+"with questions, living": [
+"contradiction",
+0.973
+],
+"with questions, died": [
+"contradiction",
+0.374
+]
+},
+"v32/8": {
+"words, living": [
+"contradiction",
+0.437
+],
+"words, died": [
+"neutral",
+0.998
+],
+"with questions, living": [
+"contradiction",
+0.997
+],
+"with questions, died": [
+"entailment",
+0.515
+]
+},
+"v34/8": {
+"words, living": [
+"contradiction",
+0.723
+],
+"words, died": [
+"contradiction",
+0.975
+],
+"with questions, living": [
+"neutral",
+0.587
+],
+"with questions, died": [
+"contradiction",
+0.848
+]
+},
+"v35/8": {
+"words, living": [
+"neutral",
+0.687
+],
+"words, died": [
+"neutral",
+0.693
+],
+"with questions, living": [
+"contradiction",
+0.811
+],
+"with questions, died": [
+"contradiction",
+0.959
+]
+},
+"v36/8": {
+"words, living": [
+"contradiction",
+0.991
+],
+"words, died": [
+"contradiction",
+0.944
+],
+"with questions, living": [
+"entailment",
+0.891
+],
+"with questions, died": [
+"neutral",
+0.619
+]
+},
+"v37/8": {
+"words, living": [
+"entailment",
+0.743
+],
+"words, died": [
+"neutral",
+0.98
+],
+"with questions, living": [
+"neutral",
+0.65
+],
+"with questions, died": [
+"neutral",
+0.99
+]
+},
+"v38/8": {
+"words, living": [
+"entailment",
+0.538
+],
+"words, died": [
+"contradiction",
+0.781
+],
+"with questions, living": [
+"contradiction",
+0.758
+],
+"with questions, died": [
+"neutral",
+0.353
+]
+},
+"v39/8": {
+"words, living": [
+"contradiction",
+0.998
+],
+"words, died": [
+"neutral",
+0.974
+],
+"with questions, living": [
+"contradiction",
+0.872
+],
+"with questions, died": [
+"entailment",
+0.996
+]
+},
+"v40/8": {
+"words, living": [
+"contradiction",
+0.776
+],
+"words, died": [
+"contradiction",
+0.633
+],
+"with questions, living": [
+"contradiction",
+0.648
+],
+"with questions, died": [
+"contradiction",
+0.916
+]
+},
+"v41/8": {
+"words, living": [
+"contradiction",
+0.85
+],
+"words, died": [
+"neutral",
+0.653
+],
+"with questions, living": [
+"contradiction",
+0.985
+],
+"with questions, died": [
+"entailment",
+0.75
+]
+},
+"v42/8": {
+"words, living": [
+"entailment",
+0.46
+],
+"words, died": [
+"neutral",
+0.87
+],
+"with questions, living": [
+"entailment",
+0.959
+],
+"with questions, died": [
+"contradiction",
+0.596
+]
+},
+"v43/8": {
+"words, living": [
+"contradiction",
+0.994
+],
+"words, died": [
+"contradiction",
+0.966
+],
+"with questions, living": [
+"contradiction",
+0.876
+],
+"with questions, died": [
+"entailment",
+0.797
+]
+},
+"v46/8": {
+"words, living": [
+"entailment",
+0.613
+],
+"words, died": [
+"entailment",
+0.698
+],
+"with questions, living": [
+"contradiction",
+0.697
+],
+"with questions, died": [
+"contradiction",
+0.792
+]
+},
+"v48/8": {
+"words, living": [
+"neutral",
+0.872
+],
+"words, died": [
+"neutral",
+0.906
+],
+"with questions, living": [
+"entailment",
+0.996
+],
+"with questions, died": [
+"entailment",
+0.831
+]
+},
+"w01/9": {
+"words, living": [
+"neutral",
+0.905
+],
+"words, died": [
+"contradiction",
+0.91
+],
+"with questions, living": [
+"entailment",
+0.993
+],
+"with questions, died": [
+"contradiction",
+0.999
+]
+},
+"w02/9": {
+"words, living": [
+"contradiction",
+0.897
+],
+"words, died": [
+"neutral",
+0.522
+],
+"with questions, living": [
+"neutral",
+0.623
+],
+"with questions, died": [
+"contradiction",
+0.712
+]
+},
+"w03/9": {
+"words, living": [
+"contradiction",
+0.994
+],
+"words, died": [
+"contradiction",
+0.545
+],
+"with questions, living": [
+"contradiction",
+0.968
+],
+"with questions, died": [
+"entailment",
+0.743
+]
+},
+"w05/9": {
+"words, living": [
+"entailment",
+0.968
+],
+"words, died": [
+"neutral",
+0.93
+],
+"with questions, living": [
+"entailment",
+0.672
+],
+"with questions, died": [
+"entailment",
+0.932
+]
+},
+"w06/9": {
+"words, living": [
+"contradiction",
+0.982
+],
+"words, died": [
+"contradiction",
+0.881
+],
+"with questions, living": [
+"contradiction",
+0.984
+],
+"with questions, died": [
+"contradiction",
+0.77
+]
+},
+"w08/9": {
+"words, living": [
+"contradiction",
+0.999
+],
+"words, died": [
+"neutral",
+0.952
+],
+"with questions, living": [
+"contradiction",
+0.999
+],
+"with questions, died": [
+"entailment",
+0.992
+]
+},
+"w09/9": {
+"words, living": [
+"contradiction",
+0.982
+],
+"words, died": [
+"neutral",
+0.892
+],
+"with questions, living": [
+"contradiction",
+0.994
+],
+"with questions, died": [
+"entailment",
+0.956
+]
+},
+"w10/9": {
+"words, living": [
+"contradiction",
+0.961
+],
+"words, died": [
+"neutral",
+0.987
+],
+"with questions, living": [
+"entailment",
+0.407
+],
+"with questions, died": [
+"entailment",
+0.817
+]
+},
+"w11/9": {
+"words, living": [
+"contradiction",
+0.984
+],
+"words, died": [
+"neutral",
+0.974
+],
+"with questions, living": [
+"contradiction",
+0.998
+],
+"with questions, died": [
+"neutral",
+0.914
+]
+},
+"w12/9": {
+"words, living": [
+"contradiction",
+0.989
+],
+"words, died": [
+"contradiction",
+0.864
+],
+"with questions, living": [
+"contradiction",
+0.973
+],
+"with questions, died": [
+"neutral",
+0.828
+]
+},
+"w15/9": {
+"words, living": [
+"neutral",
+0.645
+],
+"words, died": [
+"neutral",
+0.738
+],
+"with questions, living": [
+"entailment",
+0.882
+],
+"with questions, died": [
+"contradiction",
+0.931
+]
+},
+"w16/9": {
+"words, living": [
+"neutral",
+0.519
+],
+"words, died": [
+"neutral",
+0.896
+],
+"with questions, living": [
+"neutral",
+0.429
+],
+"with questions, died": [
+"contradiction",
+0.937
+]
+},
+"w17/9": {
+"words, living": [
+"entailment",
+0.716
+],
+"words, died": [
+"neutral",
+0.995
+],
+"with questions, living": [
+"entailment",
+0.88
+],
+"with questions, died": [
+"entailment",
+0.65
+]
+},
+"w19/9": {
+"words, living": [
+"neutral",
+0.727
+],
+"words, died": [
+"contradiction",
+0.928
+],
+"with questions, living": [
+"neutral",
+0.588
+],
+"with questions, died": [
+"contradiction",
+0.96
+]
+},
+"w20/9": {
+"words, living": [
+"entailment",
+0.478
+],
+"words, died": [
+"contradiction",
+0.89
+],
+"with questions, living": [
+"contradiction",
+0.948
+],
+"with questions, died": [
+"entailment",
+0.979
+]
+},
+"w22/9": {
+"words, living": [
+"contradiction",
+0.372
+],
+"words, died": [
+"contradiction",
+0.954
+],
+"with questions, living": [
+"entailment",
+0.622
+],
+"with questions, died": [
+"contradiction",
+0.906
+]
+},
+"w23/9": {
+"words, living": [
+"entailment",
+0.892
+],
+"words, died": [
+"neutral",
+0.989
+],
+"with questions, living": [
+"contradiction",
+0.92
+],
+"with questions, died": [
+"neutral",
+0.924
+]
+},
+"w24/9": {
+"words, living": [
+"contradiction",
+0.99
+],
+"words, died": [
+"neutral",
+0.7
+],
+"with questions, living": [
+"contradiction",
+0.964
+],
+"with questions, died": [
+"entailment",
+0.834
+]
+},
+"w25/9": {
+"words, living": [
+"contradiction",
+1.0
+],
+"words, died": [
+"entailment",
+0.551
+],
+"with questions, living": [
+"contradiction",
+0.999
+],
+"with questions, died": [
+"entailment",
+0.997
+]
+},
+"w26/9": {
+"words, living": [
+"entailment",
+0.755
+],
+"words, died": [
+"neutral",
+0.514
+],
+"with questions, living": [
+"contradiction",
+0.97
+],
+"with questions, died": [
+"entailment",
+0.991
+]
+},
+"w27/9": {
+"words, living": [
+"contradiction",
+0.993
+],
+"words, died": [
+"neutral",
+0.503
+],
+"with questions, living": [
+"contradiction",
+0.969
+],
+"with questions, died": [
+"entailment",
+0.494
+]
+},
+"w34/9": {
+"words, living": [
+"contradiction",
+0.995
+],
+"words, died": [
+"contradiction",
+0.987
+],
+"with questions, living": [
+"entailment",
+0.655
+],
+"with questions, died": [
+"contradiction",
+0.996
+]
+},
+"w35/9": {
+"words, living": [
+"neutral",
+0.801
+],
+"words, died": [
+"contradiction",
+0.95
+],
+"with questions, living": [
+"entailment",
+0.994
+],
+"with questions, died": [
+"contradiction",
+0.889
+]
+},
+"w36/9": {
+"words, living": [
+"entailment",
+0.853
+],
+"words, died": [
+"entailment",
+0.686
+],
+"with questions, living": [
+"entailment",
+0.891
+],
+"with questions, died": [
+"entailment",
+0.579
+]
+},
+"w37/9": {
+"words, living": [
+"contradiction",
+0.996
+],
+"words, died": [
+"contradiction",
+0.818
+],
+"with questions, living": [
+"entailment",
+0.858
+],
+"with questions, died": [
+"contradiction",
+0.793
+]
+},
+"w39/9": {
+"words, living": [
+"neutral",
+0.547
+],
+"words, died": [
+"neutral",
+0.629
+],
+"with questions, living": [
+"entailment",
+0.583
+],
+"with questions, died": [
+"contradiction",
+0.745
+]
+},
+"w40/9": {
+"words, living": [
+"contradiction",
+0.997
+],
+"words, died": [
+"entailment",
+0.996
+],
+"with questions, living": [
+"contradiction",
+0.996
+],
+"with questions, died": [
+"entailment",
+0.967
+]
+},
+"w41/9": {
+"words, living": [
+"contradiction",
+0.994
+],
+"words, died": [
+"neutral",
+0.681
+],
+"with questions, living": [
+"contradiction",
+0.979
+],
+"with questions, died": [
+"neutral",
+0.963
+]
+},
+"w42/9": {
+"words, living": [
+"contradiction",
+0.965
+],
+"words, died": [
+"contradiction",
+0.98
+],
+"with questions, living": [
+"contradiction",
+0.581
+],
+"with questions, died": [
+"entailment",
+0.4
+]
+},
+"w43/9": {
+"words, living": [
+"contradiction",
+0.996
+],
+"words, died": [
+"contradiction",
+0.704
+],
+"with questions, living": [
+"contradiction",
+0.995
+],
+"with questions, died": [
+"neutral",
+0.726
+]
+}
+}
+}
